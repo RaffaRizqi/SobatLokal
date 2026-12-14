@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+        <pattern id="batik" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M-16 32C0 16 16 16 32 32S64 48 80 32" fill="none" stroke="#2DD4BF" stroke-width="1.4" opacity="0.35" />
+            <path d="M-16 62C0 46 16 46 32 62S64 78 80 62" fill="none" stroke="#2DD4BF" stroke-width="1.4" opacity="0.2" />
+            <circle cx="32" cy="32" r="2" fill="#2DD4BF" opacity="0.5" />
+        </pattern>
+        <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827" />
+            <stop offset="100%" stop-color="#0B1120" />
+        </linearGradient>
+        <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B1120" stop-opacity="0" />
+            <stop offset="100%" stop-color="#0B1120" stop-opacity="0.9" />
+        </linearGradient>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#deep)" />
+    <rect x="0" y="0" width="300" height="1350" fill="#0F766E" />
+    <rect x="0" y="0" width="300" height="1350" fill="url(#batik)" />
+    <rect x="300" y="0" width="4" height="1350" fill="#FACC15" />
+    <circle cx="880" cy="300" r="360" fill="none" stroke="#2DD4BF" stroke-width="2" opacity="0.3" />
+    <circle cx="880" cy="300" r="280" fill="none" stroke="#2DD4BF" stroke-width="1" opacity="0.2" stroke-dasharray="3 12" />
+    <rect x="470" y="190" width="440" height="560" fill="#0F172A" opacity="0.55" />
+    <rect x="470" y="190" width="440" height="560" fill="none" stroke="#2DD4BF" stroke-width="2" opacity="0.5" />
+    <path d="M470 750h440" stroke="#FACC15" stroke-width="8" />
+    <g opacity="0.9">
+        <rect x="820" y="900" width="120" height="10" fill="#2DD4BF" />
+        <rect x="820" y="930" width="76" height="10" fill="#FACC15" />
+        <rect x="820" y="960" width="98" height="10" fill="#475569" />
+    </g>
+    <g opacity="0.35" stroke="#2DD4BF" fill="none" stroke-width="2">
+        <path d="M360 1080h240M360 1110h180M360 1140h210" />
+    </g>
+    <rect y="920" width="1080" height="430" fill="url(#shadow)" />
+
+<g font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif">
+    <rect x="0" y="950" width="1080" height="400" fill="#111113" opacity="0.9" />
+    <rect x="80" y="1000" width="920" height="2" fill="#FFFFFF" opacity="0.16" />
+    <text x="80" y="1066" fill="#FACC15" font-size="26" font-weight="700" letter-spacing="5">KOPI SUDUT GANG — DAGO</text>
+    <text x="80" y="1160" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="-1.5">Americano + Croissant</text>
+    <text x="80" y="1222" fill="#E7E5E4" font-size="30" font-weight="500">Paket hemat sampai jam 11 siang.</text>
+    <rect x="80" y="1262" width="250" height="62" rx="31" fill="#0F766E" />
+    <text x="205" y="1303" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="1.5">PAKET PAGI</text>
+    <text x="1000" y="1303" text-anchor="end" fill="#FFFFFF" font-size="44" font-weight="800">Rp30.000</text>
+</g>
+</svg>

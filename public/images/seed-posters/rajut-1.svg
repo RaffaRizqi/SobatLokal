@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+        <pattern id="weave" width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M0 14h28M14 0v28" stroke="#B07C63" stroke-width="1" opacity="0.14" />
+        </pattern>
+        <pattern id="dots4" width="26" height="26" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.2" fill="#A66A50" opacity="0.16" />
+        </pattern>
+    </defs>
+    <rect width="1080" height="1350" fill="#F8EEE8" />
+    <rect width="1080" height="1350" fill="url(#weave)" />
+    <rect width="1080" height="1350" fill="url(#dots4)" />
+    <path d="M190 640V440c0-193 157-350 350-350s350 157 350 350v200" fill="#F3DCD0" />
+    <path d="M190 640V440c0-193 157-350 350-350s350 157 350 350v200" fill="none" stroke="#C96B4A" stroke-width="8" />
+    <path d="M250 640V450c0-160 130-290 290-290s290 130 290 290v190" fill="none" stroke="#C96B4A" stroke-width="2" opacity="0.45" stroke-dasharray="2 12" />
+    <circle cx="540" cy="660" r="290" fill="#FFFFFF" opacity="0.5" />
+    <g fill="none" stroke="#C96B4A" stroke-width="3" opacity="0.6">
+        <path d="M120 1130c60-50 130-50 190 0s130 50 190 0" />
+        <path d="M120 1160c60-50 130-50 190 0s130 50 190 0" opacity="0.5" />
+    </g>
+    <g transform="translate(880 1030)">
+        <circle r="92" fill="#D98C6F" opacity="0.8" />
+        <circle r="92" fill="none" stroke="#B85E40" stroke-width="3" opacity="0.6" />
+        <g fill="none" stroke="#F8EEE8" stroke-width="4" opacity="0.8">
+            <path d="M-70 20C-40 -40 40 -40 70 20" />
+            <path d="M-60 -20C-20 40 30 40 64 -14" />
+            <path d="M-30 -70C10 -20 14 30 40 66" />
+        </g>
+    </g>
+    <g transform="translate(786 1150)">
+        <circle r="54" fill="#C96B4A" opacity="0.55" />
+        <g fill="none" stroke="#F8EEE8" stroke-width="3" opacity="0.7">
+            <path d="M-40 12C-20 -22 20 -22 40 12" />
+            <path d="M-34 -12C-10 22 14 22 36 -10" />
+        </g>
+    </g>
+    <g opacity="0.95">
+        <circle cx="930" cy="230" r="16" fill="#B07C63" />
+        <circle cx="972" cy="268" r="12" fill="#C96B4A" />
+        <circle cx="914" cy="286" r="9" fill="#8C5A43" />
+        <path d="M930 246c20 20 30 40 26 62" fill="none" stroke="#8C5A43" stroke-width="2" opacity="0.5" />
+    </g>
+    <g opacity="0.6" fill="none" stroke="#C96B4A" stroke-width="2">
+        <path d="M120 1112h120M120 1090h80" />
+    </g>
+    <circle cx="540" cy="120" r="5" fill="#C96B4A" />
+
+<g font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif">
+    <rect x="0" y="950" width="1080" height="400" fill="#111113" opacity="0.9" />
+    <rect x="80" y="1000" width="920" height="2" fill="#FFFFFF" opacity="0.16" />
+    <text x="80" y="1066" fill="#FACC15" font-size="26" font-weight="700" letter-spacing="5">RAJUT RASA — CIBIRU</text>
+    <text x="80" y="1160" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="-1.5">Boneka Rajut Custom</text>
+    <text x="80" y="1222" fill="#E7E5E4" font-size="30" font-weight="500">Bisa request warna dan nama.</text>
+    <rect x="80" y="1262" width="325" height="62" rx="31" fill="#B45309" />
+    <text x="242.5" y="1303" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="1.5">HADIAH PERSONAL</text>
+    <text x="1000" y="1303" text-anchor="end" fill="#FFFFFF" font-size="44" font-weight="800">Rp85.000</text>
+</g>
+</svg>

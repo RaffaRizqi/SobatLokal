@@ -1,0 +1,141 @@
+import Alpine from 'alpinejs';
+import { initPosterStudio } from './poster-studio';
+import { initQrCard } from './qr-card';
+
+window.Alpine = Alpine;
+
+document.addEventListener('alpine:init', () => {
+    Alpine.data('toast', () => ({
+        visible: true,
+        init() {
+            setTimeout(() => (this.visible = false), 5200);
+        },
+        close() {
+            this.visible = false;
+        },
+    }));
+
+    Alpine.data('locationFilter', () => ({
+        busy: false,
+        message: '',
+        locate(url) {
+            if (!navigator.geolocation) {
+                this.message = 'Perangkat ini belum mendukung lokasi.';
+                return;
+            }
+            this.busy = true;
+            this.message = 'Mencari lokasi…';
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const target = new URL(url, window.location.origin);
+                    target.searchParams.set('lat', position.coords.latitude.toFixed(6));
+                    target.searchParams.set('lng', position.coords.longitude.toFixed(6));
+                    window.location.href = target.toString() + '#direktori';
+                },
+                () => {
+                    this.busy = false;
+                    this.message = 'Lokasi tidak bisa dibaca. Cek izin lokasi di browser.';
+                },
+                { enableHighAccuracy: false, timeout: 8000 },
+            );
+        },
+    }));
+
+    Alpine.data('copyText', () => ({
+        copied: false,
+        async copy(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                area.remove();
+            }
+            this.copied = true;
+            setTimeout(() => (this.copied = false), 2000);
+        },
+    }));
+
+    Alpine.data('reviewGuard', (slug) => ({
+        alreadyReviewed: false,
+        init() {
+            this.alreadyReviewed = localStorage.getItem('sl_review_' + slug) !== null;
+        },
+        markReviewed() {
+            localStorage.setItem('sl_review_' + slug, String(Date.now()));
+            this.alreadyReviewed = true;
+        },
+    }));
+
+    Alpine.data('imagePreview', (initial = null) => ({
+        preview: initial,
+        onChange(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (this.preview && this.preview.startsWith('blob:')) URL.revokeObjectURL(this.preview);
+            this.preview = URL.createObjectURL(file);
+        },
+    }));
+
+    Alpine.data('themePicker', (initial) => ({
+        selected: initial,
+        choose(value) {
+            this.selected = value;
+        },
+    }));
+
+    Alpine.data('posterLightbox', () => ({
+        open: false,
+        poster: null,
+        tab: 'whatsapp',
+        copied: false,
+        show(poster) {
+            this.poster = poster;
+            this.tab = 'whatsapp';
+            this.open = true;
+        },
+        async copy() {
+            const text = this.poster?.captions?.[this.tab] || this.poster?.caption || '';
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch {
+                const area = document.createElement('textarea');
+                area.value = text;
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                area.remove();
+            }
+            this.copied = true;
+            setTimeout(() => (this.copied = false), 2000);
+        },
+    }));
+});
+
+Alpine.start();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const studio = document.querySelector('[data-poster-studio]');
+    if (studio) initPosterStudio(studio);
+
+    const qr = document.querySelector('[data-qr-card]');
+    if (qr) initQrCard(qr);
+
+    document.querySelectorAll('[data-track]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const url = link.getAttribute('data-track');
+            if (!url) return;
+            const token = document.querySelector('meta[name="csrf-token"]')?.content;
+            fetch(url, {
+                method: 'POST',
+                keepalive: true,
+                headers: { 'X-CSRF-TOKEN': token ?? '', Accept: 'application/json' },
+            }).catch(() => {});
+        });
+    });
+});

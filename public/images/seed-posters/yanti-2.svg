@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+        <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="3" r="1" fill="#7A5C43" opacity="0.16" />
+            <circle cx="14" cy="17" r="0.8" fill="#7A5C43" opacity="0.12" />
+            <circle cx="21" cy="7" r="1.2" fill="#7A5C43" opacity="0.08" />
+        </pattern>
+        <pattern id="lines" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="36" stroke="#B98A6A" stroke-width="1" opacity="0.16" />
+        </pattern>
+    </defs>
+    <rect width="1080" height="1350" fill="#FBF6EC" />
+    <rect width="1080" height="1350" fill="url(#grain)" />
+    <rect x="0" y="0" width="1080" height="1350" fill="url(#lines)" opacity="0.5" />
+    <path d="M170 610V400c0-204 166-370 370-370s370 166 370 370v210" fill="#F1DFCB" opacity="0.55" />
+    <path d="M170 610V400c0-204 166-370 370-370s370 166 370 370v210" fill="none" stroke="#D95D39" stroke-width="10" />
+    <path d="M240 610V410c0-166 134-300 300-300s300 134 300 300v200" fill="none" stroke="#D95D39" stroke-width="2" opacity="0.4" stroke-dasharray="2 14" stroke-linecap="round" />
+    <circle cx="540" cy="640" r="300" fill="#FFFFFF" opacity="0.55" />
+    <g opacity="0.85">
+        <g transform="translate(160 850) rotate(-24)">
+            <ellipse rx="34" ry="50" fill="#5A3825" />
+            <path d="M0 -42C-14 -18 -14 18 0 42" fill="none" stroke="#F1DFCB" stroke-width="4" />
+        </g>
+        <g transform="translate(905 250) rotate(32)">
+            <ellipse rx="28" ry="42" fill="#5A3825" />
+            <path d="M0 -35C-12 -14 -12 14 0 35" fill="none" stroke="#F1DFCB" stroke-width="3" />
+        </g>
+        <g transform="translate(940 870) rotate(12)">
+            <ellipse rx="24" ry="36" fill="#7A4A2E" />
+            <path d="M0 -30C-10 -12 -10 12 0 30" fill="none" stroke="#F1DFCB" stroke-width="3" />
+        </g>
+    </g>
+    <g stroke="#C6A27E" stroke-width="3" opacity="0.55" stroke-linecap="round">
+        <path d="M96 1180c110-40 210-46 300-8" fill="none" />
+        <path d="M96 1204c90-30 170-34 246-8" fill="none" opacity="0.6" />
+        <path d="M984 1180c-110-40-210-46-300-8" fill="none" />
+    </g>
+    <circle cx="540" cy="112" r="5" fill="#D95D39" />
+    <path d="M120 1262h840" stroke="#D8C5AE" stroke-width="2" />
+
+<g font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif">
+    <rect x="0" y="950" width="1080" height="400" fill="#111113" opacity="0.9" />
+    <rect x="80" y="1000" width="920" height="2" fill="#FFFFFF" opacity="0.16" />
+    <text x="80" y="1066" fill="#FACC15" font-size="26" font-weight="700" letter-spacing="5">DAPUR BU YANTI — ANTAPANI</text>
+    <text x="80" y="1160" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="-1.5">Katering Rumahan</text>
+    <text x="80" y="1222" fill="#E7E5E4" font-size="30" font-weight="500">Minimal 10 porsi. Menu bisa dipilih.</text>
+    <rect x="80" y="1262" width="250" height="62" rx="31" fill="#0F766E" />
+    <text x="205" y="1303" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="1.5">PESAN H-1</text>
+    <text x="1000" y="1303" text-anchor="end" fill="#FFFFFF" font-size="44" font-weight="800">Rp25.000 / porsi</text>
+</g>
+</svg>
