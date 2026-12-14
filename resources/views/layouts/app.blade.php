@@ -17,7 +17,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-screen bg-canvas">
+<body class="min-h-screen bg-canvas pb-20 lg:pb-0">
     <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white">
         Lompat ke konten
     </a>
@@ -37,7 +37,7 @@
                 </span>
             </a>
 
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+            <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}#direktori" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Jelajah UMKM</a>
                 <a href="{{ route('home') }}#cara-kerja" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Cara kerja</a>
                 <a href="{{ route('home') }}#poster-studio" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Bikin poster</a>
@@ -57,14 +57,14 @@
                     <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar gratis</a>
                 @endauth
 
-                <button type="button" @click="open = !open" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink md:hidden" :aria-expanded="open" aria-label="Buka menu">
+                <button type="button" @click="open = !open" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink lg:hidden" :aria-expanded="open" aria-label="Buka menu">
                     <x-icon name="menu" class="h-5 w-5" x-show="!open" />
                     <x-icon name="x" class="h-5 w-5" x-show="open" x-cloak />
                 </button>
             </div>
         </div>
 
-        <div x-show="open" x-cloak x-transition.opacity class="border-t border-line bg-white md:hidden">
+        <div x-show="open" x-cloak x-transition.opacity class="border-t border-line bg-white lg:hidden">
             <div class="section flex flex-col gap-1 py-4">
                 <a href="{{ route('home') }}#direktori" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Jelajah UMKM</a>
                 <a href="{{ route('home') }}#cara-kerja" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Cara kerja</a>
@@ -82,7 +82,7 @@
 
     <x-flash />
 
-    <main id="konten" class="pb-24 md:pb-0">
+    <main id="konten">
         @yield('content')
     </main>
 
