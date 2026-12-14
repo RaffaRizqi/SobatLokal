@@ -18,9 +18,8 @@
             <div class="relative flex h-full flex-col justify-between p-10 text-white">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                     </svg>
                     <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
@@ -37,7 +36,7 @@
 
                 <div class="flex items-center gap-3 text-xs text-white/50">
                     <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-jade"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
                         Dipakai UMKM di Bandung
                     </span>
                     <span>Techcomfest 2027</span>
@@ -49,7 +48,7 @@
             <div class="flex items-center justify-between lg:justify-end">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 lg:hidden">
                     <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>

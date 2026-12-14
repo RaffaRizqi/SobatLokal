@@ -15,148 +15,165 @@
 @endphp
 
 @section('content')
-    <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(70%_100%_at_50%_0%,#F3EDE2_0%,rgba(250,249,246,0)_72%)]"></div>
+    <section class="section pt-5 md:pt-9">
+        <div class="grid gap-4 lg:grid-cols-[1.06fr_0.94fr] lg:gap-6">
+            <div class="card relative overflow-hidden p-5 sm:p-7 md:p-8">
+                <div class="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-brand-soft" aria-hidden="true"></div>
 
-        <div class="section relative grid items-center gap-12 pb-14 pt-10 md:pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pb-20">
-            <div>
-                <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-                    <span class="h-1.5 w-1.5 rounded-full bg-jade"></span>
-                    Direktori UMKM lokal · Bandung
-                </p>
+                <div class="relative">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1.5 text-[11px] font-semibold tracking-[0.02em] text-ink-soft">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+                        Direktori UMKM lokal · Bandung
+                    </p>
 
-                <h1 class="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-6xl">
-                    Yang kamu cari,<br>
-                    mungkin ada di
-                    <span class="relative inline-block whitespace-nowrap text-brand">
-                        ujung gang.
-                        <svg class="absolute -bottom-1 left-0 h-2.5 w-full text-brand/45" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
-                            <path d="M2 7c38-5 84-6 196-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                        </svg>
-                    </span>
-                </h1>
+                    <h1 class="mt-4 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.045em] sm:text-[2.6rem] lg:text-[2.9rem]">
+                        Cari UMKM di sini,
+                        <span class="block text-brand">atau tambahkan UMKMmu.</span>
+                    </h1>
 
-                <p class="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-[17px]">
-                    Warung kopi, jasa jahit, sampai rajutan tangan—semuanya dari tetangga sendiri.
-                    Lihat etalase, cek harga, lalu pesan langsung lewat WhatsApp. Tanpa aplikasi tambahan.
-                </p>
+                    <p class="mt-3 max-w-lg text-sm leading-relaxed text-muted md:text-[15px]">
+                        Warung kopi, jasa jahit, sampai rajutan tangan—semuanya dari tetangga sendiri. Cek etalase, lalu pesan langsung lewat WhatsApp.
+                    </p>
 
-                <form action="{{ route('home') }}#direktori" method="GET" class="mt-7 max-w-xl">
-                    <div class="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2 shadow-soft sm:flex-row sm:items-center">
-                        <div class="flex flex-1 items-center gap-2.5 px-2">
-                            <x-icon name="search" class="h-5 w-5 shrink-0 text-muted" />
+                    <form action="{{ route('home') }}#direktori" method="GET" class="mt-5">
+                        <div class="flex items-center gap-1.5 rounded-full border border-line bg-white p-1.5 shadow-soft focus-within:border-brand/40 focus-within:ring-4 focus-within:ring-brand/10">
+                            <span class="pl-2.5 text-muted">
+                                <x-icon name="search" class="h-4.5 w-4.5" />
+                            </span>
                             <input
                                 type="search"
                                 name="q"
                                 value="{{ $search }}"
-                                placeholder="Cari bakso, jahit, atau nama toko…"
-                                class="w-full border-0 bg-transparent py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none"
+                                placeholder="Cari UMKM atau daerah…"
+                                class="min-w-0 flex-1 border-0 bg-transparent py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none"
                                 aria-label="Cari UMKM atau produk"
                             >
+                            @if ($category)
+                                <input type="hidden" name="kategori" value="{{ $category }}">
+                            @endif
+                            @if ($onlyPromo)
+                                <input type="hidden" name="promo" value="1">
+                            @endif
+                            @if ($onlyOpen)
+                                <input type="hidden" name="buka" value="1">
+                            @endif
+                            @if ($lat && $lng)
+                                <input type="hidden" name="lat" value="{{ $lat }}">
+                                <input type="hidden" name="lng" value="{{ $lng }}">
+                            @endif
+                            <button type="submit" class="btn btn-primary min-h-10 shrink-0 px-4 text-xs sm:px-5 sm:text-sm">
+                                Cari
+                            </button>
                         </div>
-                        @if ($category)
-                            <input type="hidden" name="kategori" value="{{ $category }}">
-                        @endif
-                        @if ($onlyPromo)
-                            <input type="hidden" name="promo" value="1">
-                        @endif
-                        @if ($onlyOpen)
-                            <input type="hidden" name="buka" value="1">
-                        @endif
-                        @if ($lat && $lng)
-                            <input type="hidden" name="lat" value="{{ $lat }}">
-                            <input type="hidden" name="lng" value="{{ $lng }}">
-                        @endif
-                        <button type="submit" class="btn btn-primary sm:w-auto">
-                            Cari UMKM
-                            <x-icon name="arrow-right" class="h-4 w-4" />
+                    </form>
+
+                    <div class="mt-3 flex flex-wrap items-center gap-2" x-data="locationFilter">
+                        <button
+                            type="button"
+                            @click="locate('{{ route('home') }}')"
+                            :disabled="busy"
+                            class="pill border-transparent bg-brand-soft text-brand hover:border-brand/20 hover:text-brand"
+                        >
+                            <x-icon name="map-pin" class="h-3.5 w-3.5" />
+                            <span x-show="!busy">{{ $lat && $lng ? 'Lokasi aktif' : 'Dekat saya' }}</span>
+                            <span x-show="busy" x-cloak>Mencari…</span>
                         </button>
+                        @if ($lat && $lng)
+                            <a href="{{ $toggleLink(['lat' => null, 'lng' => null]) }}" class="text-xs font-medium text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">Hapus lokasi</a>
+                        @endif
+                        <span class="text-xs text-muted" x-show="message" x-text="message" x-cloak></span>
+                        @if (! $lat)
+                            <span class="hidden text-xs text-muted sm:inline">Izinkan lokasi untuk melihat jarak ke toko.</span>
+                        @endif
                     </div>
-                </form>
 
-                <div class="mt-5 flex flex-wrap items-center gap-2" x-data="locationFilter">
-                    <button
-                        type="button"
-                        @click="locate('{{ route('home') }}')"
-                        :disabled="busy"
-                        class="pill disabled:opacity-60"
-                    >
-                        <x-icon name="map-pin" class="h-3.5 w-3.5 text-brand" />
-                        <span x-show="!busy">{{ $lat && $lng ? 'Lokasi aktif' : 'Dekat saya' }}</span>
-                        <span x-show="busy" x-cloak>Mencari…</span>
-                    </button>
-                    @if ($lat && $lng)
-                        <a href="{{ $toggleLink(['lat' => null, 'lng' => null]) }}" class="text-xs font-medium text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">Hapus lokasi</a>
-                    @endif
-                    <span class="text-xs text-muted" x-show="message" x-text="message" x-cloak></span>
-                    @if (! $lat)
-                        <span class="hidden text-xs text-muted sm:inline">Izinkan lokasi untuk melihat jarak ke toko.</span>
-                    @endif
+                    <dl class="mt-6 grid grid-cols-3 divide-x divide-line border-t border-line pt-4">
+                        <div class="pr-3">
+                            <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Usaha</dt>
+                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['shops'] }}</dd>
+                        </div>
+                        <div class="px-3">
+                            <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Produk</dt>
+                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['products'] }}</dd>
+                        </div>
+                        <div class="pl-3">
+                            <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Ulasan</dt>
+                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['reviews'] }}</dd>
+                        </div>
+                    </dl>
                 </div>
-
-                <dl class="mt-9 grid max-w-lg grid-cols-3 divide-x divide-line border-t border-line pt-5">
-                    <div class="pr-4">
-                        <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">Usaha terdaftar</dt>
-                        <dd class="mt-1 stat-num">{{ $stats['shops'] }}</dd>
-                    </div>
-                    <div class="px-4">
-                        <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">Produk lokal</dt>
-                        <dd class="mt-1 stat-num">{{ $stats['products'] }}</dd>
-                    </div>
-                    <div class="pl-4">
-                        <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">Ulasan pembeli</dt>
-                        <dd class="mt-1 stat-num">{{ $stats['reviews'] }}</dd>
-                    </div>
-                </dl>
             </div>
 
-            @if ($heroShop)
-                <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-                    <div class="absolute -left-4 -top-4 hidden h-full w-full rounded-[2rem] border border-line-strong/60 sm:block" aria-hidden="true"></div>
-                    <figure class="relative overflow-hidden rounded-[2rem] border border-line bg-white p-2 shadow-soft">
-                        <img
-                            src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}"
-                            alt="Suasana {{ $heroShop->shop_name }}"
-                            class="aspect-[4/5] w-full rounded-[1.6rem] object-cover"
-                            loading="eager"
-                        >
-                    </figure>
+            <div class="relative isolate overflow-hidden rounded-[24px] bg-brand p-5 text-white sm:p-7">
+                @if ($heroShop)
+                    <img src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager">
+                    <div class="absolute inset-0 -z-10 bg-[linear-gradient(160deg,rgba(217,35,50,0.96)_0%,rgba(185,28,28,0.9)_55%,rgba(24,24,27,0.92)_100%)]"></div>
+                @else
+                    <div class="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#d92332_0%,#b91c1c_60%,#18181b_100%)]"></div>
+                @endif
+                <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/15" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full border border-white/10" aria-hidden="true"></div>
 
-                    <a href="{{ route('storefront', $heroShop) }}" class="absolute inset-x-4 bottom-5 rounded-2xl border border-line bg-white/95 p-4 shadow-lift backdrop-blur transition-transform hover:-translate-y-0.5">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Lagi buka di sekitar</p>
-                                <p class="mt-1 font-display text-base font-bold leading-tight">{{ $heroShop->shop_name }}</p>
-                            </div>
-                            <span class="badge {{ $heroShop->is_open ? 'badge-open' : 'badge-closed' }}">
-                                <span class="h-1.5 w-1.5 rounded-full {{ $heroShop->is_open ? 'bg-jade' : 'bg-red-600' }}"></span>
-                                {{ $heroShop->is_open ? 'Buka' : 'Tutup' }}
+                <div class="relative flex h-full min-h-[260px] flex-col justify-between gap-6">
+                    <div>
+                        <p class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] backdrop-blur">
+                            <x-icon name="sparkles" class="h-3 w-3" />
+                            Pilihan minggu ini
+                        </p>
+                        <h2 class="mt-3 max-w-xs font-display text-2xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[1.75rem]">
+                            Dukung UMKM lokal untuk Indonesia lebih maju.
+                        </h2>
+                        <p class="mt-2 max-w-xs text-xs leading-relaxed text-white/75">
+                            Setiap pesanan lewat WhatsApp langsung sampai ke pemilik usahanya.
+                        </p>
+                    </div>
+
+                    @if ($heroShop)
+                        <a href="{{ route('storefront', $heroShop) }}" class="group flex items-center gap-3 rounded-2xl bg-white/95 p-2.5 text-ink shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)] backdrop-blur transition-transform hover:-translate-y-0.5">
+                            <img src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="{{ $heroShop->shop_name }}" class="h-14 w-14 shrink-0 rounded-xl object-cover">
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-[10px] font-semibold uppercase tracking-[0.1em] text-brand">{{ $heroShop->is_open ? 'Buka sekarang' : 'Tutup sementara' }}</span>
+                                <span class="mt-0.5 block truncate font-display text-sm font-bold">{{ $heroShop->shop_name }}</span>
+                                <span class="mt-0.5 block truncate text-[11px] text-muted">
+                                    @if ($heroPromo)
+                                        {{ $heroPromo->name }} · {{ rupiah($heroPromo->discount_price) }}
+                                    @else
+                                        {{ $heroShop->address ?: area_name($heroShop->address) }}
+                                    @endif
+                                </span>
                             </span>
-                        </div>
-                        <div class="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
-                            <div class="min-w-0">
-                                @if ($heroPromo)
-                                    <p class="truncate text-xs text-muted">Promo {{ $heroPromo->name }}</p>
-                                    <p class="mt-0.5 text-sm font-semibold tabular-nums">
-                                        {{ rupiah($heroPromo->discount_price) }}
-                                        <span class="ml-1 text-xs font-normal text-muted line-through">{{ rupiah($heroPromo->price) }}</span>
-                                    </p>
-                                @else
-                                    <p class="truncate text-xs text-muted">{{ $heroShop->products->count() }} produk siap dipesan</p>
-                                    <p class="mt-0.5 text-sm font-semibold">Lihat etalase</p>
-                                @endif
-                            </div>
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                                 <x-icon name="arrow-right" class="h-4 w-4" />
                             </span>
-                        </div>
-                    </a>
+                        </a>
+                        <a href="{{ route('home') }}#direktori" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white">
+                            Jelajahi sekarang
+                            <x-icon name="arrow-right" class="h-3.5 w-3.5" />
+                        </a>
+                    @else
+                        <a href="{{ route('home') }}#direktori" class="btn bg-white text-brand hover:bg-white/90">Jelajahi sekarang</a>
+                    @endif
                 </div>
-            @endif
+            </div>
+        </div>
+
+        <div id="kategori" class="mt-5 grid grid-cols-2 gap-3 scroll-mt-20 md:grid-cols-4">
+            @foreach ($categories as $key => $item)
+                <a href="{{ $toggleLink(['kategori' => $category === $key ? null : $key]) }}" class="group flex min-h-[92px] flex-col items-start justify-between rounded-[20px] border p-4 transition-colors {{ $category === $key ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand/30 hover:bg-brand-soft/40' }}">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full {{ $category === $key ? 'bg-white/15 text-white' : 'bg-brand-soft text-brand' }}">
+                        <x-icon :name="$item['icon']" class="h-4.5 w-4.5" />
+                    </span>
+                    <span class="mt-3">
+                        <span class="block text-sm font-semibold">{{ $item['label'] }}</span>
+                        <span class="mt-0.5 block text-[11px] leading-snug {{ $category === $key ? 'text-white/70' : 'text-muted' }}">{{ $item['desc'] }}</span>
+                    </span>
+                </a>
+            @endforeach
         </div>
     </section>
 
-    <section id="direktori" class="section scroll-mt-20">
+
+    <section id="direktori" class="section mt-8 scroll-mt-20 md:mt-12">
         <div class="flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
             <div>
                 <p class="eyebrow">Direktori</p>
@@ -210,9 +227,9 @@
                         $rating = $shop->averageRating();
                         $discount = $promo && $promo->discount_price ? round((1 - $promo->discount_price / $promo->price) * 100) : null;
                     @endphp
-                    <article class="group">
+                    <article class="group overflow-hidden rounded-[20px] border border-line bg-white shadow-soft transition-shadow hover:shadow-lift">
                         <a href="{{ route('storefront', $shop) }}" class="block">
-                            <div class="relative overflow-hidden rounded-2xl border border-line bg-white">
+                            <div class="relative overflow-hidden bg-white">
                                 <img
                                     src="{{ $shop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}"
                                     alt="Produk {{ $shop->shop_name }}"
@@ -225,8 +242,8 @@
                                         <span class="badge badge-new">Baru</span>
                                     @endif
                                 </div>
-                                <span class="absolute right-3 top-3 badge {{ $shop->is_open ? 'bg-white/95 text-jade' : 'bg-white/95 text-red-700' }} shadow-sm">
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $shop->is_open ? 'bg-jade' : 'bg-red-600' }}"></span>
+                                <span class="absolute right-3 top-3 badge {{ $shop->is_open ? 'bg-white/95 text-brand' : 'bg-white/95 text-red-700' }} shadow-sm">
+                                    <span class="h-1.5 w-1.5 rounded-full {{ $shop->is_open ? 'bg-brand' : 'bg-red-600' }}"></span>
                                     {{ $shop->is_open ? 'Buka' : 'Tutup' }}
                                 </span>
                                 @if ($promo)
@@ -237,7 +254,7 @@
                                 @endif
                             </div>
 
-                            <div class="pt-4">
+                            <div class="p-4">
                                 <div class="flex items-start justify-between gap-3">
                                     <h3 class="font-display text-[17px] font-bold leading-snug tracking-[-0.02em] group-hover:text-brand">{{ $shop->shop_name }}</h3>
                                     <span class="mt-0.5 flex shrink-0 items-center gap-1 text-xs font-semibold text-ink">
@@ -389,15 +406,15 @@
                 </p>
                 <ul class="mt-6 space-y-3 text-sm">
                     <li class="flex items-start gap-3">
-                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade" />
+                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                         <span>Hasil bisa diunduh sebagai PNG dan diterbitkan ke etalase.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade" />
+                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                         <span>Caption WhatsApp, Instagram, dan TikTok dibuat sekaligus.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade" />
+                        <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                         <span>Teks bisa kamu ganti sendiri sebelum diunduh.</span>
                     </li>
                 </ul>

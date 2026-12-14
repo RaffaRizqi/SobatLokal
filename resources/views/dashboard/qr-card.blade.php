@@ -40,7 +40,7 @@
                         <div class="flex items-center gap-2">
                             <svg viewBox="0 0 36 36" class="h-7 w-7" aria-hidden="true">
                                 <rect width="36" height="36" rx="11" fill="#fff" />
-                                <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#C8452B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#D92332" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                             <span class="font-display text-sm font-extrabold tracking-[-0.03em]">SobatLokal</span>
                         </div>

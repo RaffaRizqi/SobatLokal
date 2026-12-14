@@ -44,7 +44,7 @@
     <text x="80" y="1066" fill="#FACC15" font-size="26" font-weight="700" letter-spacing="5">DAPUR BU YANTI — ANTAPANI</text>
     <text x="80" y="1160" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="-1.5">Katering Rumahan</text>
     <text x="80" y="1222" fill="#E7E5E4" font-size="30" font-weight="500">Minimal 10 porsi. Menu bisa dipilih.</text>
-    <rect x="80" y="1262" width="250" height="62" rx="31" fill="#0F766E" />
+    <rect x="80" y="1262" width="250" height="62" rx="31" fill="#7F1D1D" />
     <text x="205" y="1303" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="1.5">PESAN H-1</text>
     <text x="1000" y="1303" text-anchor="end" fill="#FFFFFF" font-size="44" font-weight="800">Rp25.000 / porsi</text>
 </g>

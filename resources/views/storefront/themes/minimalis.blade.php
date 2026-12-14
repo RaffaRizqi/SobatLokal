@@ -19,9 +19,8 @@
             <div class="section flex h-16 items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                     </svg>
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
@@ -61,7 +60,7 @@
                             <span class="badge badge-new">Baru terdaftar</span>
                         @endif
                         <span class="badge {{ $umkm->is_open ? 'badge-open' : 'badge-closed' }}">
-                            <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-jade' : 'bg-red-600' }}"></span>
+                            <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-brand' : 'bg-red-600' }}"></span>
                             {{ $umkm->is_open ? 'Sedang buka' : 'Tutup sementara' }}
                         </span>
                     </div>
@@ -117,7 +116,7 @@
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Dikelola langsung oleh</p>
                             <p class="mt-0.5 truncate text-xs font-semibold">{{ $umkm->user->name }}</p>
                         </div>
-                        <span class="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-jade">
+                        <span class="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-brand">
                             <x-icon name="shield" class="h-3.5 w-3.5" />
                             Terverifikasi
                         </span>

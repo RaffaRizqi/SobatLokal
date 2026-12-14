@@ -15,7 +15,7 @@
         class="fixed inset-x-4 bottom-24 z-[70] mx-auto flex max-w-lg items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 shadow-lift md:bottom-6"
         role="status"
     >
-        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-jade-soft text-jade">
+        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
             <x-icon name="check" class="h-3.5 w-3.5" />
         </span>
         <p class="flex-1 text-sm leading-relaxed text-ink-soft">{{ $message }}</p>

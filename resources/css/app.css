@@ -8,23 +8,19 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-    --color-canvas: #faf9f6;
+    --color-canvas: #faf9f7;
     --color-ink: #18181b;
     --color-ink-soft: #3f3f46;
-    --color-muted: #6f6b63;
-    --color-line: #e9e4da;
-    --color-line-strong: #d9d2c4;
+    --color-muted: #6f6b66;
+    --color-line: #eee9e2;
+    --color-line-strong: #ded7cc;
 
-    --color-brand: #c8452b;
-    --color-brand-dark: #a5361f;
-    --color-brand-soft: #fbeae4;
-
-    --color-jade: #0f766e;
-    --color-jade-dark: #0b5f59;
-    --color-jade-soft: #e6f2ef;
+    --color-brand: #d92332;
+    --color-brand-dark: #b91c1c;
+    --color-brand-soft: #fef2f2;
 
     --color-promo: #b45309;
-    --color-promo-soft: #fdf3d7;
+    --color-promo-soft: #fef3c7;
 
     --shadow-soft: 0 1px 2px rgb(24 24 27 / 0.04), 0 12px 32px -18px rgb(24 24 27 / 0.18);
     --shadow-lift: 0 2px 6px rgb(24 24 27 / 0.05), 0 26px 50px -28px rgb(24 24 27 / 0.28);
@@ -54,7 +50,7 @@
     }
 
     ::selection {
-        background: #f2c7b9;
+        background: #fbd5d5;
         color: #18181b;
     }
 
@@ -80,7 +76,7 @@
     }
 
     .btn {
-        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .btn-primary {
@@ -100,7 +96,7 @@
     }
 
     .btn-wa {
-        @apply bg-jade text-white hover:bg-jade-dark;
+        @apply bg-brand text-white hover:bg-brand-dark;
     }
 
     .btn-sm {
@@ -116,7 +112,7 @@
     }
 
     .card {
-        @apply rounded-2xl border border-line bg-white;
+        @apply rounded-[20px] border border-line bg-white;
     }
 
     .label {
@@ -140,7 +136,7 @@
     }
 
     .badge-open {
-        @apply bg-jade-soft text-jade;
+        @apply bg-brand-soft text-brand;
     }
 
     .badge-closed {
@@ -173,6 +169,23 @@
 
     .sticky-mobile {
         @apply fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden;
+    }
+
+    .bottom-nav {
+        @apply fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden;
+    }
+
+    .bottom-nav-link {
+        @apply flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold text-muted transition-colors;
+    }
+
+    .bottom-nav-link:hover,
+    .bottom-nav-link[aria-current='page'] {
+        @apply text-brand;
+    }
+
+    .bottom-nav-add {
+        @apply -mt-6 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-brand text-white shadow-[0_10px_24px_-8px_rgba(217,35,50,0.65)] ring-[5px] ring-canvas transition-transform active:scale-95;
     }
 
     .scroll-thin {

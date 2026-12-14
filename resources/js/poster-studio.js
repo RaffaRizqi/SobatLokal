@@ -216,12 +216,12 @@ export function initPosterStudio(root) {
                 isActive
                     ? 'border-ink bg-ink text-white'
                     : isDone
-                      ? 'border-jade bg-jade-soft text-jade'
+                      ? 'border-brand bg-brand-soft text-brand'
                       : 'border-line-strong bg-white text-muted'
             }`;
             circle.textContent = isDone ? '✓' : String(number);
             label.className = `truncate text-[11px] font-semibold transition-colors ${
-                isActive ? 'text-ink' : isDone ? 'text-jade' : 'text-muted'
+                isActive ? 'text-ink' : isDone ? 'text-brand' : 'text-muted'
             }`;
         });
 

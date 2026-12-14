@@ -28,8 +28,8 @@
         <circle cx="540" cy="640" r="330" fill="none" stroke="#F5C86B" stroke-width="2" opacity="0.35" stroke-dasharray="4 16" />
     </g>
     <g opacity="0.9">
-        <path d="M146 980c36 0 60 22 60 58 0 40-30 66-70 66-42 0-72-28-72-68 0-34 26-56 82-56Z" fill="#C8452B" />
-        <path d="M1008 1080c30 0 50 18 50 48 0 34-26 56-58 56-36 0-60-24-60-58 0-28 22-46 68-46Z" fill="#C8452B" opacity="0.8" />
+        <path d="M146 980c36 0 60 22 60 58 0 40-30 66-70 66-42 0-72-28-72-68 0-34 26-56 82-56Z" fill="#D92332" />
+        <path d="M1008 1080c30 0 50 18 50 48 0 34-26 56-58 56-36 0-60-24-60-58 0-28 22-46 68-46Z" fill="#D92332" opacity="0.8" />
         <path d="M1040 640c-30 10-50 38-50 70 0 40 28 66 64 66 8 0 16-2 22-4-30-10-52-36-52-70 0-24 8-46 16-62Z" fill="#F2B33D" opacity="0.55" />
     </g>
     <g stroke="#5E4630" stroke-width="3" opacity="0.6">
@@ -45,7 +45,7 @@
     <text x="80" y="1066" fill="#FACC15" font-size="26" font-weight="700" letter-spacing="5">SATE &amp; LONTONG PAK IWAN — UJUNG BERUNG</text>
     <text x="80" y="1160" fill="#FFFFFF" font-size="64" font-weight="800" letter-spacing="-1.5">Sate Ayam 10 Tusuk</text>
     <text x="80" y="1222" fill="#E7E5E4" font-size="30" font-weight="500">Sambal kacang resep keluarga sejak 2009.</text>
-    <rect x="80" y="1262" width="325" height="62" rx="31" fill="#C8452B" />
+    <rect x="80" y="1262" width="325" height="62" rx="31" fill="#D92332" />
     <text x="242.5" y="1303" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="1.5">BAKAR DI TEMPAT</text>
     <text x="1000" y="1303" text-anchor="end" fill="#FFFFFF" font-size="44" font-weight="800">Rp22.000</text>
 </g>

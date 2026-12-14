@@ -38,14 +38,14 @@ return [
         'modern' => [
             'label' => 'Modern Tegas',
             'desc' => 'Header gelap dan aksen tegas. Cocok untuk produk kreatif.',
-            'swatch' => ['#0F172A', '#0D9488', '#FACC15'],
+            'swatch' => ['#0F172A', '#D92332', '#FACC15'],
         ],
     ],
 
     'accents' => [
         '#C8452B' => 'Terracotta',
         '#D92332' => 'Merah Nusantara',
-        '#0F766E' => 'Hijau Zamrud',
+        '#BE123C' => 'Merah Tua',
         '#B45309' => 'Amber Tua',
         '#18181B' => 'Arang',
     ],

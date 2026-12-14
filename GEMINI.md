@@ -54,7 +54,8 @@ Konfigurasi AI:
 
 ```env
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.0-flash
+AI_TEXT_MODEL=gemini-2.5-flash
+AI_IMAGE_MODEL=gemini-2.5-flash-image
 ```
 
 Jika `GEMINI_API_KEY` kosong, aplikasi tetap berjalan penuh: poster memakai template SVG lokal dan caption memakai fallback bahasa Indonesia. API key tidak boleh pernah dikirim ke browser.
@@ -126,7 +127,9 @@ Jika mengubah prompt AI, perbarui juga `app/Services/AiPosterService.php` dan fa
 
 Sudah selesai dan teruji: direktori + filter, etalase 3 tema, ulasan + balasan, auth demo, dashboard, produk CRUD, pengaturan/tema, QR, Poster Studio generate/publish, feature test, README.
 
-Rencana penyempurnaan: menyamakan seluruh UI dengan mockup referensi (merah, tanpa hijau, bottom nav mobile), audit responsif 360–1440px, hapus sisa aksen hijau di semua view, lalu finalisasi demo + deploy (deadline 18 Desember 2026).
+Pembaruan UI: palet merah Nusantara (`#D92332`) dengan blush `#FEF2F2`, seluruh aksen hijau dihapus, navigasi bawah muncul di mobile untuk halaman publik dan dashboard, kartu dibuat membulat, dan layout diuji tanpa overflow horizontal pada 360/390/430/768/1280/1440px.
+
+Langkah berikutnya: finalisasi konten demo, uji perangkat nyata, lalu deploy ke hosting (deadline 18 Desember 2026).
 
 ## 9. Konvensi Kerja
 

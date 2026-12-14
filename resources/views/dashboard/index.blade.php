@@ -23,7 +23,7 @@
             @csrf
             @method('PATCH')
             <button type="submit" class="group flex items-center gap-3 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-soft transition hover:border-ink/25" title="Klik untuk mengubah status toko">
-                <span class="relative h-7 w-11 rounded-full transition-colors {{ $profile->is_open ? 'bg-jade' : 'bg-line-strong' }}">
+                <span class="relative h-7 w-11 rounded-full transition-colors {{ $profile->is_open ? 'bg-brand' : 'bg-line-strong' }}">
                     <span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all {{ $profile->is_open ? 'left-[22px]' : 'left-1' }}"></span>
                 </span>
                 <span class="text-xs font-semibold">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</span>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <div class="h-1.5 w-28 overflow-hidden rounded-full bg-line">
-                        <div class="h-full rounded-full bg-jade transition-all" style="width: {{ (int) ($doneSteps / count($steps) * 100) }}%"></div>
+                        <div class="h-full rounded-full bg-brand transition-all" style="width: {{ (int) ($doneSteps / count($steps) * 100) }}%"></div>
                     </div>
                     <span class="text-xs font-semibold tabular-nums">{{ (int) ($doneSteps / count($steps) * 100) }}%</span>
                 </div>
@@ -49,7 +49,7 @@
                 @foreach ($steps as $index => $step)
                     <li class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-start gap-3.5">
-                            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold {{ $step['done'] ? 'bg-jade text-white' : 'border border-line-strong text-muted' }}">
+                            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold {{ $step['done'] ? 'bg-brand text-white' : 'border border-line-strong text-muted' }}">
                                 @if ($step['done'])
                                     <x-icon name="check" class="h-3.5 w-3.5" />
                                 @else
@@ -69,13 +69,13 @@
             </ol>
         </div>
     @else
-        <div class="mt-7 flex items-center gap-3 rounded-2xl border border-jade/20 bg-jade-soft px-5 py-4">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-jade text-white">
+        <div class="mt-7 flex items-center gap-3 rounded-2xl border border-brand/20 bg-brand-soft px-5 py-4">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white">
                 <x-icon name="check" class="h-4 w-4" />
             </span>
             <div>
-                <p class="text-sm font-semibold text-jade">Toko Aktif — semua langkah awal sudah beres.</p>
-                <p class="text-xs text-jade/80">Tinggal rutin perbarui promo dan balas ulasan supaya pembeli makin percaya.</p>
+                <p class="text-sm font-semibold text-brand">Toko Aktif — semua langkah awal sudah beres.</p>
+                <p class="text-xs text-brand/80">Tinggal rutin perbarui promo dan balas ulasan supaya pembeli makin percaya.</p>
             </div>
         </div>
     @endif
@@ -94,7 +94,7 @@
         <div class="card p-5">
             <div class="flex items-center justify-between">
                 <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Klik pesan WA</p>
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-jade-soft text-jade">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
                     <x-icon name="whatsapp" class="h-4 w-4" />
                 </span>
             </div>
@@ -158,14 +158,14 @@
                                         </div>
                                     </div>
                                 </div>
-                                <span class="badge {{ $review->seller_reply ? 'bg-jade-soft text-jade' : 'bg-promo-soft text-promo' }}">
+                                <span class="badge {{ $review->seller_reply ? 'bg-brand-soft text-brand' : 'bg-promo-soft text-promo' }}">
                                     {{ $review->seller_reply ? 'Sudah dibalas' : 'Perlu balasan' }}
                                 </span>
                             </div>
                             <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-ink-soft">{{ $review->comment }}</p>
                             @if ($review->seller_reply)
-                                <p class="mt-2.5 line-clamp-1 border-l-2 border-jade/30 pl-3 text-xs text-muted">
-                                    <span class="font-semibold text-jade">Balasanmu:</span> {{ $review->seller_reply }}
+                                <p class="mt-2.5 line-clamp-1 border-l-2 border-brand/30 pl-3 text-xs text-muted">
+                                    <span class="font-semibold text-brand">Balasanmu:</span> {{ $review->seller_reply }}
                                 </p>
                             @endif
                         </li>

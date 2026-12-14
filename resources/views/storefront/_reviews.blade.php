@@ -3,7 +3,7 @@
     $accent = $umkm->accent_color;
     $submitClasses = match ($variant) {
         'hangat' => 'bg-[#EA580C] text-white hover:bg-[#C2410C]',
-        'modern' => 'bg-[#0D9488] text-white hover:bg-[#0F766E]',
+        'modern' => 'bg-brand text-white hover:bg-brand',
         default => 'bg-brand text-white hover:bg-brand-dark',
     };
     $avg = $umkm->reviews_avg_rating ? round((float) $umkm->reviews_avg_rating, 1) : null;
@@ -32,7 +32,7 @@
     </div>
 
     @if (session('review_status'))
-        <div class="mt-5 flex items-start gap-2.5 rounded-xl border border-jade/20 bg-jade-soft px-4 py-3 text-sm text-jade">
+        <div class="mt-5 flex items-start gap-2.5 rounded-xl border border-brand/20 bg-brand-soft px-4 py-3 text-sm text-brand">
             <x-icon name="check-circle" class="mt-0.5 h-4 w-4 shrink-0" />
             <span>{{ session('review_status') }}</span>
         </div>
@@ -61,8 +61,8 @@
                     </div>
                     <p class="mt-3 text-sm leading-relaxed text-ink-soft">{{ $review->comment }}</p>
                     @if ($review->seller_reply)
-                        <div class="mt-3 rounded-lg border-l-2 border-jade/40 bg-canvas px-3.5 py-2.5">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-jade">Balasan pemilik toko</p>
+                        <div class="mt-3 rounded-lg border-l-2 border-brand/40 bg-canvas px-3.5 py-2.5">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-brand">Balasan pemilik toko</p>
                             <p class="mt-1 text-xs leading-relaxed text-ink-soft">{{ $review->seller_reply }}</p>
                         </div>
                     @endif
@@ -80,7 +80,7 @@
 
         <div x-data="reviewGuard('{{ $umkm->slug }}')" class="rounded-2xl border border-line bg-white p-5">
             <div x-show="alreadyReviewed" x-cloak>
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-jade-soft text-jade">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-brand">
                     <x-icon name="check" class="h-4 w-4" />
                 </span>
                 <h3 class="mt-3 font-display text-base font-bold">Ulasanmu sudah terkirim</h3>

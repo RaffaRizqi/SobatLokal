@@ -6,6 +6,8 @@ Pembeli bisa menemukan warung, jasa, dan kerajinan di sekitar Bandung, melihat k
 
 ## Fitur
 
+Tampilan mobile-first dengan navigasi bawah, palet merah Nusantara, dan kartu yang ramah sentuh. Semua halaman responsif dari 360px sampai desktop.
+
 **Untuk pembeli**
 - Direktori UMKM dengan pencarian, filter kategori, `Lagi promo`, dan `Sedang buka`.
 - Urutan pintar: promo aktif, jarak (jika lokasi diizinkan), rating, dan usaha baru.

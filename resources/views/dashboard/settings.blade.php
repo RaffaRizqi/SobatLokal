@@ -140,7 +140,7 @@
                         Cari koordinat di Google Maps
                         <x-icon name="external" class="h-3 w-3" />
                     </a>
-                    <span class="text-xs text-jade" x-show="message" x-text="message" x-cloak></span>
+                    <span class="text-xs text-brand" x-show="message" x-text="message" x-cloak></span>
                 </div>
 
                 <div class="mt-4">
@@ -196,11 +196,11 @@
                             <p class="text-[9px] uppercase tracking-[0.14em] opacity-60">Pratinjau</p>
                             <p class="mt-0.5 font-display text-sm font-bold">{{ $profile->shop_name }}</p>
                         </div>
-                        <span class="rounded-full px-2 py-0.5 text-[9px] font-semibold" :class="selected === 'modern' ? 'bg-white/15' : 'bg-jade-soft text-jade'">Buka</span>
+                        <span class="rounded-full px-2 py-0.5 text-[9px] font-semibold" :class="selected === 'modern' ? 'bg-white/15' : 'bg-brand-soft text-brand'">Buka</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 p-3" :class="selected === 'hangat' ? 'bg-[#FFFBF5]' : selected === 'modern' ? 'bg-[#0F172A]' : 'bg-white'">
                         <div class="overflow-hidden rounded-lg" :class="selected === 'modern' ? 'bg-white/10' : 'border border-line bg-white'">
-                            <div class="h-12" :class="selected === 'hangat' ? 'bg-[#FFD60A]/30' : selected === 'modern' ? 'bg-[#0D9488]/40' : 'bg-[#FEF2F2]'"></div>
+                            <div class="h-12" :class="selected === 'hangat' ? 'bg-[#FFD60A]/30' : selected === 'modern' ? 'bg-brand/40' : 'bg-[#FEF2F2]'"></div>
                             <div class="space-y-1 p-1.5">
                                 <div class="h-1.5 w-3/4 rounded-full" :class="selected === 'modern' ? 'bg-white/30' : 'bg-line'"></div>
                                 <div class="h-1.5 w-1/2 rounded-full" :class="selected === 'modern' ? 'bg-white/20' : 'bg-line'"></div>

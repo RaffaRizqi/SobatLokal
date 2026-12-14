@@ -18,9 +18,8 @@
             <div class="section flex h-16 items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="8" fill="#0D9488" />
+                        <rect width="36" height="36" rx="8" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#0D9488" stroke-width="1.6" />
                     </svg>
                     <span class="font-display text-base font-extrabold tracking-[-0.03em] text-white">SobatLokal</span>
                 </a>
@@ -39,7 +38,7 @@
                         <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-[#FACC15]' : 'bg-red-400' }}"></span>
                         {{ $umkm->is_open ? 'Buka' : 'Tutup sementara' }}
                     </span>
-                    <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn btn-sm bg-[#0D9488] text-white hover:bg-[#0F766E]">
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn btn-sm bg-brand text-white hover:bg-brand">
                         <x-icon name="whatsapp" class="h-3.5 w-3.5" />
                         Pesan
                     </a>
@@ -58,7 +57,7 @@
                 <div class="mt-7 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="rounded-sm bg-[#0D9488] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{{ $categoryLabel }}</span>
+                            <span class="rounded-sm bg-brand px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{{ $categoryLabel }}</span>
                             @if ($umkm->isNew())
                                 <span class="rounded-sm border border-[#FACC15]/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FACC15]">Baru</span>
                             @endif
@@ -87,7 +86,7 @@
                         </dl>
 
                         <div class="mt-7 flex flex-wrap gap-3">
-                            <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn bg-[#0D9488] text-white hover:bg-[#0F766E]">
+                            <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn bg-brand text-white hover:bg-brand">
                                 <x-icon name="whatsapp" class="h-4 w-4" />
                                 Pesan via WhatsApp
                             </a>
@@ -119,13 +118,13 @@
 
         @if ($promo)
             <div class="section mt-8">
-                <div class="flex flex-col gap-4 border-l-4 border-[#0D9488] bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-4 border-l-4 border-[#D92332] bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-4">
                         <span class="flex h-10 w-10 items-center justify-center rounded-sm bg-[#FACC15] text-[#0F172A]">
                             <x-icon name="zap" class="h-4 w-4" />
                         </span>
                         <div>
-                            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#0D9488]">Penawaran minggu ini</p>
+                            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#D92332]">Penawaran minggu ini</p>
                             <p class="mt-0.5 text-sm font-bold">{{ $promo->name }} · <span class="tabular-nums">{{ rupiah($promo->discount_price) }}</span></p>
                         </div>
                     </div>
@@ -140,7 +139,7 @@
         <section id="katalog" class="section mt-14 scroll-mt-24">
             <div class="flex flex-col gap-3 border-b border-[#DDE1E7] pb-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0D9488]">Katalog</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D92332]">Katalog</p>
                     <h2 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">Pilih, lalu pesan langsung.</h2>
                 </div>
                 <p class="text-xs text-[#64748B]">{{ $umkm->products->count() }} produk · tanpa keranjang, langsung ke WhatsApp.</p>
@@ -150,7 +149,7 @@
                 <div class="mt-6 border border-dashed border-[#CBD5E1] bg-white px-6 py-12 text-center">
                     <p class="font-display text-base font-bold">Katalog belum diisi</p>
                     <p class="mt-1 text-sm text-[#64748B]">Hubungi pemilik untuk menanyakan stok terbaru.</p>
-                    <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn mt-4 bg-[#0D9488] text-white hover:bg-[#0F766E]">Tanya stok</a>
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn mt-4 bg-brand text-white hover:bg-brand">Tanya stok</a>
                 </div>
             @else
                 <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,7 +168,7 @@
                                 @endif
                                 <div class="mt-auto flex items-end justify-between gap-3 pt-4">
                                     <div>
-                                        <p class="font-display text-base font-extrabold tabular-nums text-[#0D9488]">{{ rupiah($product->final_price) }}</p>
+                                        <p class="font-display text-base font-extrabold tabular-nums text-[#D92332]">{{ rupiah($product->final_price) }}</p>
                                         @if ($product->is_promo && $product->discount_price)
                                             <p class="text-[10px] text-[#94A3B8] line-through tabular-nums">{{ rupiah($product->price) }}</p>
                                         @endif
@@ -203,11 +202,11 @@
                     <h2 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em]">Mampir atau minta diantar.</h2>
                     <div class="mt-5 space-y-3 text-sm text-white/60">
                         <p class="flex items-start gap-2.5">
-                            <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" />
+                            <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#D92332]" />
                             {{ $umkm->address ?: 'Alamat belum diisi. Hubungi pemilik lewat WhatsApp.' }}
                         </p>
                         <p class="flex items-start gap-2.5">
-                            <x-icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" />
+                            <x-icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-[#D92332]" />
                             {{ $umkm->open_hours ?: 'Jam fleksibel' }}
                         </p>
                     </div>
@@ -251,7 +250,7 @@
                     <x-icon name="navigation" class="h-4 w-4" />
                     Rute
                 </a>
-                <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn flex-[1.5] bg-[#0D9488] text-white hover:bg-[#0F766E]">
+                <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn flex-[1.5] bg-brand text-white hover:bg-brand">
                     <x-icon name="whatsapp" class="h-4 w-4" />
                     Pesan sekarang
                 </a>

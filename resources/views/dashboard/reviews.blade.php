@@ -48,7 +48,7 @@
                                 </div>
                             </div>
                         </div>
-                        <span class="badge w-fit {{ $review->seller_reply ? 'bg-jade-soft text-jade' : 'bg-promo-soft text-promo' }}">
+                        <span class="badge w-fit {{ $review->seller_reply ? 'bg-brand-soft text-brand' : 'bg-promo-soft text-promo' }}">
                             {{ $review->seller_reply ? 'Sudah dibalas' : 'Belum dibalas' }}
                         </span>
                     </div>
@@ -56,8 +56,8 @@
                     <p class="mt-4 text-sm leading-relaxed text-ink-soft">{{ $review->comment }}</p>
 
                     @if ($review->seller_reply)
-                        <div class="mt-4 rounded-xl border border-jade/15 bg-jade-soft/60 px-4 py-3">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-jade">Balasan toko · {{ $review->replied_at?->translatedFormat('j M Y') }}</p>
+                        <div class="mt-4 rounded-xl border border-brand/15 bg-brand-soft/60 px-4 py-3">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand">Balasan toko · {{ $review->replied_at?->translatedFormat('j M Y') }}</p>
                             <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{{ $review->seller_reply }}</p>
                         </div>
                     @else

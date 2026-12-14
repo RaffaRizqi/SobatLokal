@@ -26,11 +26,10 @@
         <div class="section flex h-[68px] items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="SobatLokal, kembali ke beranda">
                 <svg viewBox="0 0 36 36" class="h-9 w-9 shrink-0" aria-hidden="true">
-                    <rect width="36" height="36" rx="11" fill="#C8452B" />
+                    <rect width="36" height="36" rx="11" fill="#D92332" />
                     <path d="M10 15.2 11.5 10h13l1.5 5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M11.5 15.2V26h13V15.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                 </svg>
                 <span class="leading-none">
                     <span class="block font-display text-[19px] font-extrabold tracking-[-0.04em]">SobatLokal</span>
@@ -83,19 +82,18 @@
 
     <x-flash />
 
-    <main id="konten">
+    <main id="konten" class="pb-24 md:pb-0">
         @yield('content')
     </main>
 
-    <footer class="mt-24 border-t border-line bg-white">
+    <footer class="mt-16 border-t border-line bg-white md:mt-24">
         <div class="section py-12">
             <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
                 <div>
                     <div class="flex items-center gap-2.5">
                         <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                            <rect width="36" height="36" rx="11" fill="#C8452B" />
+                            <rect width="36" height="36" rx="11" fill="#D92332" />
                             <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                         </svg>
                         <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                     </div>
@@ -126,6 +124,8 @@
             </div>
         </div>
     </footer>
+
+    @include('layouts._bottom-nav')
 
     @stack('scripts')
 </body>

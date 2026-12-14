@@ -19,7 +19,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 @if ($aiReady)
                     <span class="badge badge-open">
-                        <span class="h-1.5 w-1.5 rounded-full bg-jade"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
                         AI aktif
                     </span>
                 @else
@@ -121,7 +121,7 @@
                                     <span class="min-w-0">
                                         <span class="block text-sm font-semibold">Pilih foto produk</span>
                                         <span class="mt-0.5 block text-[11px] leading-relaxed text-muted">JPG, PNG, atau WebP. Maksimal 5 MB. Foto tegak paling pas.</span>
-                                        <span id="ps-photo-name" class="mt-1 block truncate text-[11px] font-medium text-jade"></span>
+                                        <span id="ps-photo-name" class="mt-1 block truncate text-[11px] font-medium text-brand"></span>
                                     </span>
                                     <input id="product_photo" name="product_photo" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" required>
                                 </label>
@@ -248,7 +248,7 @@
                 </div>
 
                 <p class="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-muted">
-                    <x-icon name="shield" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-jade" />
+                    <x-icon name="shield" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                     Foto hanya dipakai untuk poster tokomu. Tidak ditampilkan di direktori sampai kamu menerbitkannya.
                 </p>
             </div>

@@ -19,9 +19,8 @@
             <div class="flex h-full flex-col overflow-y-auto p-5">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-1">
                     <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                     </svg>
                     <span class="leading-none">
                         <span class="block font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
@@ -36,7 +35,7 @@
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-semibold leading-tight">{{ $profile->shop_name }}</p>
                                 <p class="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $profile->is_open ? 'bg-jade' : 'bg-red-500' }}"></span>
+                                    <span class="h-1.5 w-1.5 rounded-full {{ $profile->is_open ? 'bg-brand' : 'bg-red-500' }}"></span>
                                     {{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}
                                 </p>
                             </div>
@@ -78,7 +77,7 @@
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-5 backdrop-blur lg:hidden">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                     <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
@@ -105,7 +104,7 @@
                 </div>
             </div>
 
-            <main class="px-5 py-7 md:px-8 lg:px-10 lg:py-9">
+            <main class="px-4 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pb-9 lg:pt-9">
                 <x-flash />
                 @yield('content')
             </main>
@@ -141,6 +140,8 @@
                 </div>
             </div>
         </div>
+
+        @include('layouts._dashboard-bottom-nav')
     </div>
 
     @stack('scripts')

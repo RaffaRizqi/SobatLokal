@@ -18,9 +18,8 @@
             <div class="section flex h-[68px] items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#C8452B" />
+                        <rect width="36" height="36" rx="11" fill="#D92332" />
                         <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="27.3" cy="8.7" r="3.1" fill="#FACC15" stroke="#C8452B" stroke-width="1.6" />
                     </svg>
                     <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
@@ -35,7 +34,7 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <span class="hidden badge {{ $umkm->is_open ? 'bg-[#0F766E] text-white' : 'bg-red-100 text-red-700' }} sm:inline-flex">
+                    <span class="hidden badge {{ $umkm->is_open ? 'bg-brand text-white' : 'bg-red-100 text-red-700' }} sm:inline-flex">
                         <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-white' : 'bg-red-600' }}"></span>
                         {{ $umkm->is_open ? 'Buka sekarang' : 'Tutup sementara' }}
                     </span>
@@ -182,7 +181,7 @@
                                             <p class="text-[11px] text-[#9A8B78] line-through tabular-nums">{{ rupiah($product->price) }}</p>
                                         @endif
                                     </div>
-                                    <a href="{{ $product->waLink() }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F766E] text-white transition-transform group-hover:scale-105" title="Pesan {{ $product->name }} lewat WhatsApp">
+                                    <a href="{{ $product->waLink() }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:scale-105" title="Pesan {{ $product->name }} lewat WhatsApp">
                                         <x-icon name="whatsapp" class="h-4 w-4" />
                                     </a>
                                 </div>

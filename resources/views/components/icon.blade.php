@@ -185,6 +185,23 @@
         @case('filter')
             <path d="M4 5h16M7 12h10M10 19h4" />
             @break
+        @case('home')
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z" />
+            @break
+        @case('grid')
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+            @break
+        @case('user')
+            <circle cx="12" cy="8" r="3.6" />
+            <path d="M5 20c.6-3.4 3.4-5.4 7-5.4s6.4 2 7 5.4" />
+            @break
+        @case('bell')
+            <path d="M6 9a6 6 0 0 1 12 0c0 4.2 1.2 5.4 1.8 6.2.4.5 0 1.2-.6 1.2H4.8c-.7 0-1-.7-.6-1.2C4.8 14.4 6 13.2 6 9Z" />
+            <path d="M10 19a2 2 0 0 0 4 0" />
+            @break
         @default
             <circle cx="12" cy="12" r="9" />
     @endswitch
