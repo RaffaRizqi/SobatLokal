@@ -17,10 +17,7 @@
         <header class="sticky top-0 z-40 border-b border-[#F1E4D4] bg-[#FFFBF5]/95 backdrop-blur">
             <div class="section flex h-[68px] items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-9 w-9" />
                     <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
 
@@ -52,7 +49,7 @@
                 Kembali ke direktori
             </a>
 
-            <div class="mt-4 overflow-hidden rounded-[2rem] border border-[#F1E4D4] bg-white p-4 shadow-soft md:p-7">
+            <div class="animate-rise mt-4 overflow-hidden rounded-[2rem] border border-[#F1E4D4] bg-white p-4 shadow-soft md:p-7">
                 <div class="grid gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
                     <div class="order-2 lg:order-1">
                         <div class="flex flex-wrap items-center gap-2">
@@ -160,7 +157,7 @@
             @else
                 <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($umkm->products as $product)
-                        <article class="group overflow-hidden rounded-[1.4rem] border border-[#F1E4D4] bg-white transition-shadow hover:shadow-soft">
+                        <article data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms" class="card-lift group overflow-hidden rounded-[1.4rem] border border-[#F1E4D4] bg-white transition-shadow hover:shadow-soft">
                             <div class="relative p-2.5">
                                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="aspect-[4/3] w-full rounded-[1rem] object-cover" loading="lazy">
                                 @if ($product->is_promo && $product->discount_price)

@@ -17,12 +17,12 @@
 @section('content')
     <section class="section pt-5 md:pt-9">
         <div class="grid gap-4 lg:grid-cols-[1.06fr_0.94fr] lg:gap-6">
-            <div class="card relative overflow-hidden p-5 sm:p-7 md:p-8">
+            <div class="card animate-rise relative overflow-hidden p-5 sm:p-7 md:p-8">
                 <div class="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-brand-soft" aria-hidden="true"></div>
 
                 <div class="relative">
                     <p class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1.5 text-[11px] font-semibold tracking-[0.02em] text-ink-soft">
-                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+                        <span class="live-dot"></span>
                         Direktori UMKM lokal · Bandung
                     </p>
 
@@ -104,7 +104,7 @@
                 </div>
             </div>
 
-            <div class="relative isolate overflow-hidden rounded-[24px] bg-brand p-5 text-white sm:p-7">
+            <div class="animate-rise animate-rise-delay-1 relative isolate overflow-hidden rounded-[24px] bg-brand p-5 text-white sm:p-7">
                 @if ($heroShop)
                     <img src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager">
                     <div class="absolute inset-0 -z-10 bg-[linear-gradient(160deg,rgba(217,35,50,0.96)_0%,rgba(185,28,28,0.9)_55%,rgba(24,24,27,0.92)_100%)]"></div>
@@ -146,9 +146,9 @@
                                 <x-icon name="arrow-right" class="h-4 w-4" />
                             </span>
                         </a>
-                        <a href="{{ route('home') }}#direktori" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white">
+                        <a href="{{ route('home') }}#direktori" class="link-arrow inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white">
                             Jelajahi sekarang
-                            <x-icon name="arrow-right" class="h-3.5 w-3.5" />
+                            <x-icon name="arrow-right" class="icon-arrow h-3.5 w-3.5" />
                         </a>
                     @else
                         <a href="{{ route('home') }}#direktori" class="btn bg-white text-brand hover:bg-white/90">Jelajahi sekarang</a>
@@ -159,8 +159,8 @@
 
         <div id="kategori" class="mt-5 grid grid-cols-2 gap-3 scroll-mt-20 md:grid-cols-4">
             @foreach ($categories as $key => $item)
-                <a href="{{ $toggleLink(['kategori' => $category === $key ? null : $key]) }}" class="group flex min-h-[92px] flex-col items-start justify-between rounded-[20px] border p-4 transition-colors {{ $category === $key ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand/30 hover:bg-brand-soft/40' }}">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full {{ $category === $key ? 'bg-white/15 text-white' : 'bg-brand-soft text-brand' }}">
+                <a href="{{ $toggleLink(['kategori' => $category === $key ? null : $key]) }}" style="--reveal-delay: {{ ($loop->index % 4) * 70 }}ms" data-reveal class="card-lift group flex min-h-[92px] flex-col items-start justify-between rounded-[20px] border p-4 {{ $category === $key ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand/30 hover:bg-brand-soft/40' }}">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 {{ $category === $key ? 'bg-white/15 text-white' : 'bg-brand-soft text-brand group-hover:bg-brand group-hover:text-white' }}">
                         <x-icon :name="$item['icon']" class="h-4.5 w-4.5" />
                     </span>
                     <span class="mt-3">
@@ -220,14 +220,14 @@
                 <a href="{{ route('home') }}#direktori" class="btn btn-outline mt-5">Tampilkan semua UMKM</a>
             </div>
         @else
-            <div class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($shops as $shop)
                     @php
                         $promo = $shop->promoProduct();
                         $rating = $shop->averageRating();
                         $discount = $promo && $promo->discount_price ? round((1 - $promo->discount_price / $promo->price) * 100) : null;
                     @endphp
-                    <article class="group overflow-hidden rounded-[20px] border border-line bg-white shadow-soft transition-shadow hover:shadow-lift">
+                    <article data-reveal style="--reveal-delay: {{ ($loop->index % 4) * 60 }}ms" class="card-lift group overflow-hidden rounded-[20px] border border-line bg-white shadow-soft">
                         <a href="{{ route('storefront', $shop) }}" class="block">
                             <div class="relative overflow-hidden bg-white">
                                 <img
@@ -296,9 +296,9 @@
                                                 {{ number_format($shop->distance_km, 1, ',', '.') }} km
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center gap-1 font-semibold text-ink group-hover:text-brand">
+                                            <span class="link-arrow inline-flex items-center gap-1 font-semibold text-ink group-hover:text-brand">
                                                 Lihat etalase
-                                                <x-icon name="arrow-right" class="h-3 w-3" />
+                                                <x-icon name="arrow-right" class="icon-arrow h-3 w-3" />
                                             </span>
                                         @endif
                                     </div>
@@ -311,7 +311,7 @@
         @endif
     </section>
 
-    <section id="cara-kerja" class="section mt-24 scroll-mt-20">
+    <section id="cara-kerja" data-reveal class="section mt-20 scroll-mt-20 md:mt-28">
         <div class="grid gap-10 border-y border-line py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
                 <p class="eyebrow">Cara kerja</p>
@@ -392,7 +392,7 @@
         </div>
     </section>
 
-    <section id="poster-studio" class="section mt-20 scroll-mt-20">
+    <section id="poster-studio" data-reveal class="section mt-20 scroll-mt-20 md:mt-28">
         <div class="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div class="relative mx-auto w-full max-w-sm">
                 <img src="{{ asset('images/poster-ref/ref-2.svg') }}" alt="Contoh poster promosi buatan Poster Studio" class="w-full rounded-2xl border border-line shadow-soft">
@@ -426,7 +426,7 @@
         </div>
     </section>
 
-    <section class="section mt-24">
+    <section data-reveal class="section mt-20 md:mt-28">
         <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-white px-6 py-8 md:flex-row md:items-center md:px-10">
             <div>
                 <h2 class="font-display text-xl font-bold md:text-2xl">Punya usaha yang belum dikenal?</h2>

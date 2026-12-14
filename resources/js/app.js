@@ -126,6 +126,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const qr = document.querySelector('[data-qr-card]');
     if (qr) initQrCard(qr);
 
+    const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (revealItems.length) {
+        if (!('IntersectionObserver' in window)) {
+            revealItems.forEach((item) => item.classList.add('is-visible'));
+        } else {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    });
+                },
+                { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+            );
+            revealItems.forEach((item) => observer.observe(item));
+        }
+    }
+
     document.querySelectorAll('[data-track]').forEach((link) => {
         link.addEventListener('click', () => {
             const url = link.getAttribute('data-track');

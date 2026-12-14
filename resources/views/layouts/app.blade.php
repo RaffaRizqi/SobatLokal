@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+    <script>document.documentElement.classList.add('js');</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -22,15 +23,16 @@
         Lompat ke konten
     </a>
 
-    <header x-data="{ open: false }" class="sticky top-0 z-50 border-b border-line/80 bg-canvas/90 backdrop-blur-md">
+    <header
+        x-data="{ open: false, stuck: false }"
+        x-init="stuck = window.scrollY > 6"
+        @scroll.window.passive="stuck = window.scrollY > 6"
+        :class="stuck ? 'bg-canvas/95 shadow-[0_14px_34px_-28px_rgba(24,24,27,0.55)]' : 'bg-canvas/90'"
+        class="sticky top-0 z-50 border-b border-line/80 backdrop-blur-md transition-[background-color,box-shadow] duration-300"
+    >
         <div class="section flex h-[68px] items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="SobatLokal, kembali ke beranda">
-                <svg viewBox="0 0 36 36" class="h-9 w-9 shrink-0" aria-hidden="true">
-                    <rect width="36" height="36" rx="11" fill="#D92332" />
-                    <path d="M10 15.2 11.5 10h13l1.5 5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M11.5 15.2V26h13V15.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <x-logo class="h-9 w-9 shrink-0" />
                 <span class="leading-none">
                     <span class="block font-display text-[19px] font-extrabold tracking-[-0.04em]">SobatLokal</span>
                     <span class="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted sm:block">Etalase UMKM sekitar</span>
@@ -38,9 +40,9 @@
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
-                <a href="{{ route('home') }}#direktori" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Jelajah UMKM</a>
-                <a href="{{ route('home') }}#cara-kerja" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Cara kerja</a>
-                <a href="{{ route('home') }}#poster-studio" class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink">Bikin poster</a>
+                <a href="{{ route('home') }}#direktori" class="nav-link">Jelajah UMKM</a>
+                <a href="{{ route('home') }}#cara-kerja" class="nav-link">Cara kerja</a>
+                <a href="{{ route('home') }}#poster-studio" class="nav-link">Bikin poster</a>
             </nav>
 
             <div class="flex items-center gap-2">
@@ -91,10 +93,7 @@
             <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
                 <div>
                     <div class="flex items-center gap-2.5">
-                        <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                            <rect width="36" height="36" rx="11" fill="#D92332" />
-                            <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
+                        <x-logo class="h-8 w-8" />
                         <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                     </div>
                     <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">

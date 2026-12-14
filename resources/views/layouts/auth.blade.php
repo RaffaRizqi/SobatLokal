@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+    <script>document.documentElement.classList.add('js');</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -17,10 +18,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/20"></div>
             <div class="relative flex h-full flex-col justify-between p-10 text-white">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-9 w-9" />
                     <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
 
@@ -47,10 +45,7 @@
         <main class="flex min-h-screen flex-col px-5 py-8 sm:px-10">
             <div class="flex items-center justify-between lg:justify-end">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 lg:hidden">
-                    <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-8 w-8" />
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">

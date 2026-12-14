@@ -17,10 +17,7 @@
         <header class="sticky top-0 z-40 bg-[#0F172A]">
             <div class="section flex h-16 items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="8" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-8 w-8" />
                     <span class="font-display text-base font-extrabold tracking-[-0.03em] text-white">SobatLokal</span>
                 </a>
 
@@ -54,7 +51,7 @@
                     Direktori UMKM
                 </a>
 
-                <div class="mt-7 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+                <div class="animate-rise mt-7 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="rounded-sm bg-brand px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{{ $categoryLabel }}</span>
@@ -154,7 +151,7 @@
             @else
                 <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($umkm->products as $product)
-                        <article class="group flex flex-col bg-white transition-colors hover:bg-[#FBFCFD]">
+                        <article data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms" class="card-lift group flex flex-col bg-white transition-colors hover:bg-[#FBFCFD]">
                             <div class="relative overflow-hidden border border-[#E2E8F0]">
                                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
                                 @if ($product->is_promo && $product->discount_price)

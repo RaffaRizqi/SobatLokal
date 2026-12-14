@@ -18,10 +18,7 @@
         <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
             <div class="section flex h-16 items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-8 w-8" />
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
 
@@ -52,7 +49,7 @@
                 Semua UMKM
             </a>
 
-            <div class="mt-5 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-14">
+            <div class="animate-rise mt-5 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-14">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="badge" style="background: {{ $accent }}14; color: {{ $accent }}">{{ $categoryLabel }}</span>
@@ -167,7 +164,7 @@
             @else
                 <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
                     @foreach ($umkm->products as $product)
-                        <article class="group overflow-hidden rounded-xl border border-line bg-white transition-colors hover:border-line-strong">
+                        <article data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms" class="card-lift group overflow-hidden rounded-xl border border-line bg-white transition-colors hover:border-line-strong">
                             <div class="relative">
                                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="aspect-square w-full object-cover" loading="lazy">
                                 @if ($product->is_promo && $product->discount_price)

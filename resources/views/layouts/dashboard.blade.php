@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+    <script>document.documentElement.classList.add('js');</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -18,10 +19,7 @@
         <aside class="sticky top-0 hidden h-screen border-r border-line bg-white lg:flex lg:flex-col">
             <div class="flex h-full flex-col overflow-y-auto p-5">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-1">
-                    <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-9 w-9" />
                     <span class="leading-none">
                         <span class="block font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
                         <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.14em] text-muted">Dashboard penjual</span>
@@ -76,10 +74,7 @@
         <div class="min-w-0">
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-5 backdrop-blur lg:hidden">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
-                    <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true">
-                        <rect width="36" height="36" rx="11" fill="#D92332" />
-                        <path d="M10 15.2 11.5 10h13l1.5 5.2M11.5 15.2V26h13V15.2M15.2 26v-5.6h5.6V26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <x-logo class="h-8 w-8" />
                     <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
                 </a>
                 <button type="button" @click="nav = true" class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink" aria-label="Buka menu dashboard">
@@ -104,7 +99,7 @@
                 </div>
             </div>
 
-            <main class="px-4 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pb-9 lg:pt-9">
+            <main class="animate-rise px-4 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pb-9 lg:pt-9">
                 <x-flash />
                 @yield('content')
             </main>
