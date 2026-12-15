@@ -183,12 +183,18 @@ export default function Login() {
                             <span className="h-px flex-1 bg-line" />
                         </div>
 
-                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                             <a
                                 href="/masuk-demo"
                                 className="btn btn-outline min-h-[44px] w-full text-center"
                             >
                                 Demo UMKM
+                            </a>
+                            <a
+                                href="/masuk-demo-kasir"
+                                className="btn btn-outline min-h-[44px] w-full text-center"
+                            >
+                                Demo Kasir
                             </a>
                             <a
                                 href="/masuk-demo-user"
@@ -199,6 +205,7 @@ export default function Login() {
                         </div>
                         <p className="mt-2.5 text-center text-[11px] leading-relaxed text-muted">
                             UMKM: <span className="font-medium text-ink">demo@sobatlokal.id</span>{' '}
+                            · Kasir: <span className="font-medium text-ink">kasir@sobatlokal.id</span>{' '}
                             · Pembeli:{' '}
                             <span className="font-medium text-ink">pembeli@sobatlokal.id</span>{' '}
                             (sandi: <span className="font-medium text-ink">demo1234</span>)

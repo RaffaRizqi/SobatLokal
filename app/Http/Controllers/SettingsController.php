@@ -48,6 +48,10 @@ class SettingsController extends Controller
             'categories' => config('umkm.categories'),
             'themes' => config('umkm.themes'),
             'accents' => config('umkm.accents'),
+            'kasirAccounts' => $profile->cashiers()
+                ->select('id', 'name', 'email', 'created_at')
+                ->latest()
+                ->get(),
         ]);
     }
 

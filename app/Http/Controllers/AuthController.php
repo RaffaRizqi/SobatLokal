@@ -42,6 +42,11 @@ class AuthController extends Controller
                 ->with('status', 'Selamat datang kembali, Developer.');
         }
 
+        if ($request->user()?->isKasir()) {
+            return redirect()->intended(route('kasir.index'))
+                ->with('status', 'Selamat datang kembali, Kasir. Siap melayani transaksi.');
+        }
+
         if ($request->user()?->role === 'pembeli') {
             return redirect()->intended(route('favorites'))
                 ->with('status', 'Selamat datang kembali. Favorit kamu siap dilihat.');
@@ -160,6 +165,19 @@ class AuthController extends Controller
 
         return redirect()->route('favorites')
             ->with('status', 'Kamu masuk sebagai Sari Wulandari (akun demo pembeli).');
+    }
+
+    public function demoKasir(): RedirectResponse
+    {
+        abort_unless(config('app.demo_enabled'), 404);
+
+        $user = User::where('email', 'kasir@sobatlokal.id')->firstOrFail();
+
+        Auth::login($user);
+        request()->session()->regenerate();
+
+        return redirect()->route('kasir.index')
+            ->with('status', 'Kamu masuk sebagai Kasir Kopi Sudut Gang (akun demo kasir).');
     }
 
     public function logout(Request $request): RedirectResponse

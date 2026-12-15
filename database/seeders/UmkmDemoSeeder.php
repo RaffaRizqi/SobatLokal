@@ -14,21 +14,29 @@ class UmkmDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin SobatLokal',
-            'email' => 'dev@sobatlokal.id',
-            'password' => 'dev1234',
-            'role' => 'developer',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'dev@sobatlokal.id'],
+            [
+                'name' => 'Admin SobatLokal',
+                'password' => 'dev1234',
+                'role' => 'developer',
+            ]
+        );
 
         $shops = $this->shops();
 
         foreach ($shops as $index => $shop) {
-            $user = User::create([
-                'name' => $shop['owner'],
-                'email' => $shop['email'],
-                'password' => 'demo1234',
-            ]);
+            $user = User::firstOrCreate(
+                ['email' => $shop['email']],
+                [
+                    'name' => $shop['owner'],
+                    'password' => 'demo1234',
+                ]
+            );
+
+            if (UmkmProfile::where('user_id', $user->id)->exists()) {
+                continue;
+            }
 
             $profile = UmkmProfile::create([
                 'user_id' => $user->id,
@@ -116,6 +124,21 @@ class UmkmDemoSeeder extends Seeder
             ->whereIn('slug', ['kopi-sudut-gang', 'dapur-bu-yanti'])
             ->pluck('id');
         $buyer->favorites()->syncWithoutDetaching($sampleFavoriteIds);
+
+        $kopiProfile = UmkmProfile::whereHas('user', fn ($q) => $q->where('email', 'demo@sobatlokal.id'))->first()
+            ?? UmkmProfile::where('slug', 'kopi-sudut-gang')->first();
+
+        if ($kopiProfile) {
+            User::updateOrCreate(
+                ['email' => 'kasir@sobatlokal.id'],
+                [
+                    'name' => 'Raka Pratama',
+                    'password' => 'kasir1234',
+                    'role' => 'kasir',
+                    'umkm_id' => $kopiProfile->id,
+                ]
+            );
+        }
     }
 
     /**

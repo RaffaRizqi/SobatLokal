@@ -51,6 +51,8 @@ class SaleController extends Controller
             'paymentMethods' => collect(Sale::PAYMENT_LABELS)
                 ->map(fn (string $label, string $value) => ['value' => $value, 'label' => $label])
                 ->values(),
+            'isKasirRole' => $request->user()->isKasir(),
+            'canManageStore' => ! $request->user()->isKasir(),
         ]);
     }
 
@@ -165,7 +167,7 @@ class SaleController extends Controller
         });
 
         return redirect()
-            ->route('sales.receipt', $sale)
+            ->route('kasir.receipt', $sale)
             ->with('status', 'Transaksi tersimpan.');
     }
 
@@ -188,6 +190,8 @@ class SaleController extends Controller
                 ])->values(),
                 'cashier_name' => $sale->cashier?->name,
             ],
+            'isKasirRole' => $request->user()->isKasir(),
+            'canManageStore' => ! $request->user()->isKasir(),
         ]);
     }
 
@@ -322,7 +326,10 @@ class SaleController extends Controller
 
     private function profile(Request $request): UmkmProfile
     {
-        return $request->user()->profile()->firstOrFail();
+        $profile = $request->user()?->operatedProfile();
+        abort_if(! $profile, 403, 'Akun kamu belum terhubung ke toko UMKM.');
+
+        return $profile;
     }
 
     /**

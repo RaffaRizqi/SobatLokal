@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import {
     AlertCircle,
     ArrowDown,
@@ -11,6 +11,9 @@ import {
     Info,
     MapPin,
     QrCode,
+    Trash2,
+    UserPlus,
+    Users,
 } from 'lucide-react';
 import DashboardLayout from '../../Components/DashboardLayout';
 import ImageDropzone from '../../Components/ImageDropzone';
@@ -75,7 +78,13 @@ function normalizeLayoutConfig(raw) {
     };
 }
 
-export default function Settings({ profile, categories = {}, themes = {}, accents = {} }) {
+export default function Settings({
+    profile,
+    categories = {},
+    themes = {},
+    accents = {},
+    kasirAccounts = [],
+}) {
     const [geoBusy, setGeoBusy] = useState(false);
     const [geoMessage, setGeoMessage] = useState('');
 
@@ -1192,6 +1201,202 @@ export default function Settings({ profile, categories = {}, themes = {}, accent
                     </div>
                 </div>
             </form>
+
+            <KasirAccountsCard kasirAccounts={kasirAccounts} />
         </DashboardLayout>
+    );
+}
+
+function KasirAccountsCard({ kasirAccounts = [] }) {
+    const [showPassword, setShowPassword] = useState(false);
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: '',
+        email: '',
+        password: '',
+    });
+
+    const handleAddKasir = (e) => {
+        e.preventDefault();
+        post('/dashboard/kasir-akun', {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    const handleDeleteKasir = (account) => {
+        if (window.confirm(`Hapus akun kasir ${account.name} (${account.email})?`)) {
+            router.delete(`/dashboard/kasir-akun/${account.id}`, {
+                preserveScroll: true,
+            });
+        }
+    };
+
+    return (
+        <section id="akun-kasir" className="card mt-6 scroll-mt-24 p-5" aria-label="Akun Kasir Toko">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                        <Users className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                        <h2 className="font-display text-base font-bold text-ink">
+                            Akun Kasir Toko
+                        </h2>
+                        <p className="mt-0.5 text-xs text-muted">
+                            Tambahkan akun khusus kasir agar pegawai bisa mencatat penjualan di{' '}
+                            <Link href="/kasir" className="font-semibold text-brand hover:underline">
+                                /kasir
+                            </Link>{' '}
+                            tanpa mengakses pengaturan tokomu.
+                        </p>
+                    </div>
+                </div>
+                <span className="rounded-full border border-line bg-canvas px-3 py-1 text-[11px] font-semibold tabular-nums text-muted">
+                    {kasirAccounts.length} akun
+                </span>
+            </div>
+
+            <div className="mt-5 grid gap-6 lg:grid-cols-2">
+                <form onSubmit={handleAddKasir} className="space-y-3.5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                        Tambah akun kasir baru
+                    </p>
+
+                    <div>
+                        <label htmlFor="kasir_name" className="label">
+                            Nama kasir
+                        </label>
+                        <input
+                            id="kasir_name"
+                            name="name"
+                            type="text"
+                            required
+                            maxLength={100}
+                            value={data.name}
+                            onChange={(e) => setData('name', e.target.value)}
+                            className={`field h-11 min-h-11 ${errors.name ? 'field-error' : ''}`}
+                            placeholder="Contoh: Budi Kasir"
+                        />
+                        {errors.name ? (
+                            <p className="mt-1 text-xs font-medium text-red-600">{errors.name}</p>
+                        ) : null}
+                    </div>
+
+                    <div>
+                        <label htmlFor="kasir_email" className="label">
+                            Email kasir
+                        </label>
+                        <input
+                            id="kasir_email"
+                            name="email"
+                            type="email"
+                            required
+                            maxLength={120}
+                            value={data.email}
+                            onChange={(e) => setData('email', e.target.value)}
+                            className={`field h-11 min-h-11 ${errors.email ? 'field-error' : ''}`}
+                            placeholder="kasir.toko@email.com"
+                        />
+                        {errors.email ? (
+                            <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>
+                        ) : null}
+                    </div>
+
+                    <div>
+                        <label htmlFor="kasir_password" className="label">
+                            Kata sandi awal
+                        </label>
+                        <div className="relative">
+                            <input
+                                id="kasir_password"
+                                name="password"
+                                type={showPassword ? 'text' : 'password'}
+                                required
+                                minLength={8}
+                                value={data.password}
+                                onChange={(e) => setData('password', e.target.value)}
+                                className={`field h-11 min-h-11 pr-12 ${
+                                    errors.password ? 'field-error' : ''
+                                }`}
+                                placeholder="Minimal 8 karakter"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword((prev) => !prev)}
+                                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+                                aria-label={
+                                    showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+                                }
+                            >
+                                {showPassword ? (
+                                    <EyeOff className="h-4 w-4" />
+                                ) : (
+                                    <Eye className="h-4 w-4" />
+                                )}
+                            </button>
+                        </div>
+                        {errors.password ? (
+                            <p className="mt-1 text-xs font-medium text-red-600">
+                                {errors.password}
+                            </p>
+                        ) : null}
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={processing}
+                        className="btn btn-primary min-h-11 w-full sm:w-auto"
+                    >
+                        <UserPlus className="h-4 w-4" aria-hidden="true" />
+                        <span>{processing ? 'Menambahkan…' : 'Tambah akun kasir'}</span>
+                    </button>
+                </form>
+
+                <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                        Daftar akun kasir aktif
+                    </p>
+
+                    {kasirAccounts.length === 0 ? (
+                        <div className="mt-2.5 rounded-xl border border-dashed border-line-strong bg-canvas/60 px-4 py-8 text-center">
+                            <p className="text-sm font-semibold text-ink">
+                                Belum ada akun kasir
+                            </p>
+                            <p className="mt-1 text-xs text-muted">
+                                Kamu tetap bisa membuka kasir sendiri, atau tambahkan akun pegawai
+                                di sebelah.
+                            </p>
+                        </div>
+                    ) : (
+                        <ul className="mt-2.5 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
+                            {kasirAccounts.map((account) => (
+                                <li
+                                    key={account.id}
+                                    className="flex items-center justify-between gap-3 px-4 py-3"
+                                >
+                                    <div className="min-w-0">
+                                        <p className="truncate text-sm font-semibold text-ink">
+                                            {account.name}
+                                        </p>
+                                        <p className="truncate text-xs text-muted">
+                                            {account.email}
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDeleteKasir(account)}
+                                        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-3 text-xs font-semibold text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                                        aria-label={`Hapus akun kasir ${account.name}`}
+                                    >
+                                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                                        <span className="hidden sm:inline">Hapus</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
+        </section>
     );
 }

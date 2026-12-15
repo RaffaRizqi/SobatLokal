@@ -30,8 +30,8 @@ import { useReveal } from '../lib/motion';
 const NAV_ITEMS = [
     { href: '/dashboard', match: (p) => p === '/dashboard', icon: LayoutDashboard, label: 'Ringkasan' },
     {
-        href: '/dashboard/kasir',
-        match: (p) => p.startsWith('/dashboard/kasir'),
+        href: '/kasir',
+        match: (p) => p.startsWith('/kasir'),
         icon: Calculator,
         label: 'Kasir',
         badge: 'Baru',
@@ -421,10 +421,10 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
                         <span>Produk</span>
                     </Link>
                     <Link
-                        href="/dashboard/kasir"
+                        href="/kasir"
                         className="bottom-nav-link"
                         aria-current={
-                            currentPath.startsWith('/dashboard/kasir') ? 'page' : undefined
+                            currentPath.startsWith('/kasir') ? 'page' : undefined
                         }
                     >
                         <Calculator className="h-5 w-5" />

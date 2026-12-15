@@ -1,11 +1,11 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, CheckCircle2, Printer, Receipt } from 'lucide-react';
-import DashboardLayout from '../../../Components/DashboardLayout';
+import KasirLayout from '../../../Components/KasirLayout';
 import { rupiah } from '../../../lib/format';
 
 export default function KasirReceipt({ profile, sale }) {
     return (
-        <DashboardLayout pageTitle="Struk" profile={profile}>
+        <KasirLayout pageTitle="Struk" profile={profile}>
             <Head title={`Struk ${sale.sale_code}`} />
 
             <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -30,7 +30,7 @@ export default function KasirReceipt({ profile, sale }) {
                         <Printer className="h-4 w-4" />
                         Cetak
                     </button>
-                    <Link href="/dashboard/kasir" className="btn btn-outline min-h-11">
+                    <Link href="/kasir" className="btn btn-outline min-h-11">
                         <ArrowLeft className="h-4 w-4" />
                         Transaksi baru
                     </Link>
@@ -133,6 +133,6 @@ export default function KasirReceipt({ profile, sale }) {
                     </p>
                 </footer>
             </article>
-        </DashboardLayout>
+        </KasirLayout>
     );
 }

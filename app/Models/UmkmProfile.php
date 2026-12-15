@@ -52,6 +52,11 @@ class UmkmProfile extends Model
         return $this->hasMany(Sale::class, 'umkm_id');
     }
 
+    public function cashiers(): HasMany
+    {
+        return $this->hasMany(User::class, 'umkm_id');
+    }
+
     /**
      * @return array<string, string>
      */

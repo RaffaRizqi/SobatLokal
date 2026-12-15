@@ -13,7 +13,7 @@ import {
     Wallet,
     X,
 } from 'lucide-react';
-import DashboardLayout from '../../../Components/DashboardLayout';
+import KasirLayout from '../../../Components/KasirLayout';
 import { rupiah } from '../../../lib/format';
 
 const METHOD_META = {
@@ -34,8 +34,12 @@ export default function KasirIndex({
     date,
     isToday = true,
     paymentMethods = [],
+    isKasirRole = false,
+    canManageStore = true,
 }) {
-    const { errors } = usePage().props;
+    const { errors, auth } = usePage().props;
+    const isKasir = isKasirRole || auth?.user?.role === 'kasir';
+    const canManage = canManageStore && !isKasir;
     const [query, setQuery] = useState('');
     const [cart, setCart] = useState([]);
     const [discount, setDiscount] = useState('');
@@ -154,7 +158,7 @@ export default function KasirIndex({
 
         setSubmitting(true);
         router.post(
-            '/dashboard/kasir',
+            '/kasir',
             {
                 items: cart.map((item) => ({
                     product_id: item.product_id,
@@ -181,7 +185,7 @@ export default function KasirIndex({
     ];
 
     return (
-        <DashboardLayout pageTitle="Kasir" profile={profile}>
+        <KasirLayout pageTitle="Kasir" profile={profile}>
             <Head title="Kasir" />
 
             <div className="flex flex-wrap items-end justify-between gap-3">
@@ -206,7 +210,7 @@ export default function KasirIndex({
                         defaultValue={date}
                         max={new Date().toISOString().slice(0, 10)}
                         className="field h-11 min-h-11 w-auto tabular-nums"
-                        onChange={(event) => router.get('/dashboard/kasir', { tanggal: event.target.value }, { preserveState: true, preserveScroll: true })}
+                        onChange={(event) => router.get('/kasir', { tanggal: event.target.value }, { preserveState: true, preserveScroll: true })}
                     />
                 </form>
             </div>
@@ -257,11 +261,15 @@ export default function KasirIndex({
                                 Produk tidak ditemukan
                             </p>
                             <p className="mt-1 text-sm text-muted">
-                                Tambah produk di menu Produk agar bisa dijual lewat kasir.
+                                {canManage
+                                    ? 'Tambah produk di menu Produk agar bisa dijual lewat kasir.'
+                                    : 'Minta pemilik toko menambahkan produk agar bisa dijual lewat kasir.'}
                             </p>
-                            <Link href="/dashboard/produk/tambah" className="btn btn-primary btn-sm mt-4 min-h-11">
-                                Tambah produk
-                            </Link>
+                            {canManage ? (
+                                <Link href="/dashboard/produk/tambah" className="btn btn-primary btn-sm mt-4 min-h-11">
+                                    Tambah produk
+                                </Link>
+                            ) : null}
                         </div>
                     ) : (
                         <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -349,6 +357,7 @@ export default function KasirIndex({
                         onSubmit={submit}
                         submitting={submitting}
                         notice={notice}
+                        canManage={canManage}
                         idPrefix="cart-desktop"
                     />
                 </section>
@@ -356,7 +365,7 @@ export default function KasirIndex({
 
             {/* Bar keranjang mobile */}
             {itemCount > 0 ? (
-                <div className="fixed inset-x-0 bottom-16 z-40 px-3 pb-2 lg:hidden">
+                <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
                     <button
                         type="button"
                         onClick={() => setSheetOpen(true)}
@@ -423,6 +432,7 @@ export default function KasirIndex({
                             onSubmit={submit}
                             submitting={submitting}
                             notice={notice}
+                            canManage={canManage}
                             compact
                             idPrefix="cart-mobile"
                         />
@@ -489,7 +499,7 @@ export default function KasirIndex({
                                     </p>
                                     <div className="mt-1 flex items-center justify-end gap-2">
                                         <Link
-                                            href={`/dashboard/kasir/${sale.id}/struk`}
+                                            href={`/kasir/${sale.id}/struk`}
                                             className="inline-flex min-h-11 items-center text-[11px] font-semibold text-brand hover:underline"
                                         >
                                             Struk
@@ -504,7 +514,7 @@ export default function KasirIndex({
                                                         )
                                                     ) {
                                                         router.delete(
-                                                            `/dashboard/kasir/${sale.id}`,
+                                                            `/kasir/${sale.id}`,
                                                             { preserveScroll: true },
                                                         );
                                                     }
@@ -542,7 +552,7 @@ export default function KasirIndex({
                     </div>
                 ) : null}
             </section>
-        </DashboardLayout>
+        </KasirLayout>
     );
 }
 
@@ -571,6 +581,7 @@ function CartPanel({
     onSubmit,
     submitting,
     notice,
+    canManage = true,
     compact = false,
     idPrefix = 'cart',
 }) {
@@ -773,13 +784,17 @@ function CartPanel({
                             alt="QRIS toko"
                             className="mx-auto h-40 w-40 rounded-lg bg-white object-contain p-1"
                         />
-                    ) : (
+                    ) : canManage ? (
                         <p className="text-xs text-muted">
                             Belum ada gambar QRIS. Unggah di{' '}
                             <Link href="/dashboard/pengaturan" className="font-semibold text-brand hover:underline">
                                 Pengaturan
                             </Link>
                             .
+                        </p>
+                    ) : (
+                        <p className="text-xs text-muted">
+                            Belum ada gambar QRIS. Minta pemilik toko mengunggahnya di Pengaturan.
                         </p>
                     )}
                     <p className="mt-1.5 text-[11px] text-muted">

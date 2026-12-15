@@ -38,7 +38,8 @@ class HandleInertiaRequests extends Middleware
                     'name' => $request->user()->name,
                     'email' => $request->user()->email,
                     'role' => $request->user()->role,
-                    'profile_slug' => $request->user()->profile?->slug,
+                    'umkm_id' => $request->user()->umkm_id,
+                    'profile_slug' => $request->user()->operatedProfile()?->slug,
                     'avatar_url' => $request->user()->avatarUrl(),
                 ] : null,
             ],
@@ -49,7 +50,7 @@ class HandleInertiaRequests extends Middleware
             'defaultStorefrontUrl' => fn () => ($first = UmkmProfile::query()->orderBy('id')->first())
                 ? storefront_url($first)
                 : route('home').'#direktori',
-            'shopProfile' => fn () => ($shop = $request->user()?->profile)
+            'shopProfile' => fn () => ($shop = $request->user()?->operatedProfile())
                 ? [
                     'shop_name' => $shop->shop_name,
                     'slug' => $shop->slug,

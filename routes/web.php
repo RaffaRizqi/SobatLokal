@@ -7,6 +7,7 @@ use App\Http\Controllers\DeveloperController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\KasirAccountController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PosterStudioController;
 use App\Http\Controllers\ProductController;
@@ -75,7 +76,18 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/masuk-demo', [AuthController::class, 'demo'])->name('demo');
 Route::get('/masuk-demo-user', [AuthController::class, 'demoUser'])->name('demo.user');
+Route::get('/masuk-demo-kasir', [AuthController::class, 'demoKasir'])->name('demo.kasir');
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'role:kasir,umkm'])
+    ->prefix('kasir')
+    ->name('kasir.')
+    ->group(function () {
+        Route::get('/', [SaleController::class, 'index'])->name('index');
+        Route::post('/', [SaleController::class, 'store'])->name('store');
+        Route::get('/{sale}/struk', [SaleController::class, 'receipt'])->name('receipt');
+        Route::delete('/{sale}', [SaleController::class, 'destroy'])->name('destroy');
+    });
 
 Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -94,10 +106,11 @@ Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function ()
     Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
     Route::patch('/pesanan/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
 
-    Route::get('/kasir', [SaleController::class, 'index'])->name('sales.index');
-    Route::post('/kasir', [SaleController::class, 'store'])->name('sales.store');
-    Route::get('/kasir/{sale}/struk', [SaleController::class, 'receipt'])->name('sales.receipt');
-    Route::delete('/kasir/{sale}', [SaleController::class, 'destroy'])->name('sales.destroy');
+    Route::get('/kasir', fn () => redirect()->route('kasir.index'))->name('sales.index');
+    Route::get('/kasir/{sale}/struk', fn (\App\Models\Sale $sale) => redirect()->route('kasir.receipt', $sale))->name('sales.receipt');
+
+    Route::post('/kasir-akun', [KasirAccountController::class, 'store'])->name('kasir-accounts.store');
+    Route::delete('/kasir-akun/{user}', [KasirAccountController::class, 'destroy'])->name('kasir-accounts.destroy');
 
     Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
