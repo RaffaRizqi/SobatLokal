@@ -14,6 +14,13 @@ class UmkmDemoSeeder extends Seeder
 {
     public function run(): void
     {
+        User::create([
+            'name' => 'Admin SobatLokal',
+            'email' => 'dev@sobatlokal.id',
+            'password' => 'dev1234',
+            'role' => 'developer',
+        ]);
+
         $shops = $this->shops();
 
         foreach ($shops as $index => $shop) {
@@ -30,6 +37,10 @@ class UmkmDemoSeeder extends Seeder
                 'category' => $shop['category'],
                 'description' => $shop['description'],
                 'address' => $shop['address'],
+                'street_address' => $shop['street_address'],
+                'district' => $shop['district'],
+                'city' => $shop['city'],
+                'province' => $shop['province'],
                 'lat' => $shop['lat'],
                 'lng' => $shop['lng'],
                 'wa_number' => $shop['wa'],
@@ -91,6 +102,20 @@ class UmkmDemoSeeder extends Seeder
                 $row->forceFill(['created_at' => $created, 'updated_at' => $created])->saveQuietly();
             }
         }
+
+        $buyer = User::firstOrCreate(
+            ['email' => 'pembeli@sobatlokal.id'],
+            [
+                'name' => 'Sari Wulandari',
+                'password' => 'demo1234',
+                'role' => 'pembeli',
+            ]
+        );
+
+        $sampleFavoriteIds = UmkmProfile::query()
+            ->whereIn('slug', ['kopi-sudut-gang', 'dapur-bu-yanti'])
+            ->pluck('id');
+        $buyer->favorites()->syncWithoutDetaching($sampleFavoriteIds);
     }
 
     /**
@@ -141,8 +166,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#D92332',
                 'description' => 'Kedai kopi kecil di gang Cigadung. Kami sangrai sendiri biji kopinya dan mencampur susu segar setiap pagi. Tempat duduknya terbatas, tapi ceritanya banyak.',
                 'address' => 'Jl. Cigadung Raya No. 18, Dago, Bandung',
+                'street_address' => 'Jl. Cigadung Raya No. 18',
+                'district' => 'Dago',
                 'area' => 'Dago',
                 'city' => 'Bandung',
+                'province' => 'Jawa Barat',
                 'lat' => -6.8907,
                 'lng' => 107.6175,
                 'wa' => '081220314455',
@@ -177,8 +205,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#B45309',
                 'description' => 'Masakan rumahan khas Sunda yang dimasak setiap pagi. Nasi uduk, ayam goreng lengkuas, dan sambal kentang andalan. Bisa pesan untuk katering kecil.',
                 'address' => 'Jl. Kemang Selatan No. 42, Kemang, Jakarta',
+                'street_address' => 'Jl. Kemang Selatan No. 42',
+                'district' => 'Kemang',
                 'area' => 'Kemang',
                 'city' => 'Jakarta',
+                'province' => 'DKI Jakarta',
                 'lat' => -6.2607,
                 'lng' => 106.8130,
                 'wa' => '081322778899',
@@ -211,8 +242,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#D92332',
                 'description' => 'Bakso sapi urat jumbo dengan kuah kaldu yang direbus perlahan. Sudah buka sejak 2014, sekarang bisa dipesan lewat WhatsApp untuk dibawa pulang.',
                 'address' => 'Jl. Raya Darmo No. 87, Darmo, Surabaya',
+                'street_address' => 'Jl. Raya Darmo No. 87',
+                'district' => 'Darmo',
                 'area' => 'Darmo',
                 'city' => 'Surabaya',
+                'province' => 'Jawa Timur',
                 'lat' => -7.2892,
                 'lng' => 112.7370,
                 'wa' => '081399887711',
@@ -244,8 +278,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#BE123C',
                 'description' => 'Siomay dan batagor keliling yang sekarang punya tempat tetap di Malioboro. Bumbu kacangnya kental, jeruk limau selalu baru dipotong.',
                 'address' => 'Jl. Malioboro No. 112, Malioboro, Yogyakarta',
+                'street_address' => 'Jl. Malioboro No. 112',
+                'district' => 'Malioboro',
                 'area' => 'Malioboro',
                 'city' => 'Yogyakarta',
+                'province' => 'DI Yogyakarta',
                 'lat' => -7.7926,
                 'lng' => 110.3659,
                 'wa' => '081566778899',
@@ -276,8 +313,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#D92332',
                 'description' => 'Batik cap tulis dan kemeja siap pakai dengan potongan modern. Semua kain dipilih sendiri dari perajin di Cirebon dan Pekalongan.',
                 'address' => 'Jl. Slamet Riyadi No. 65, Laweyan, Surakarta',
+                'street_address' => 'Jl. Slamet Riyadi No. 65',
+                'district' => 'Laweyan',
                 'area' => 'Laweyan',
                 'city' => 'Surakarta',
+                'province' => 'Jawa Tengah',
                 'lat' => -7.5686,
                 'lng' => 110.8172,
                 'wa' => '081211445566',
@@ -309,8 +349,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#BE123C',
                 'description' => 'Menerima permak, alterasi, dan jahit seragam. Sudah 18 tahun menjahit untuk tetangga sekitar Pandanaran. Ukuran dicek dua kali sebelum dipotong.',
                 'address' => 'Jl. Pandanaran No. 9, Pandanaran, Semarang',
+                'street_address' => 'Jl. Pandanaran No. 9',
+                'district' => 'Pandanaran',
                 'area' => 'Pandanaran',
                 'city' => 'Semarang',
+                'province' => 'Jawa Tengah',
                 'lat' => -6.9838,
                 'lng' => 110.4095,
                 'wa' => '081334556677',
@@ -341,8 +384,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#B45309',
                 'description' => 'Boneka dan tas rajut buatan tangan, dikerjakan satu per satu di rumah. Bisa custom warna, ukuran, dan tambah nama penerima.',
                 'address' => 'Jl. Danau Tamblingan No. 21, Sanur, Denpasar',
+                'street_address' => 'Jl. Danau Tamblingan No. 21',
+                'district' => 'Sanur',
                 'area' => 'Sanur',
                 'city' => 'Denpasar',
+                'province' => 'Bali',
                 'lat' => -8.6905,
                 'lng' => 115.2626,
                 'wa' => '081377889900',
@@ -373,8 +419,11 @@ class UmkmDemoSeeder extends Seeder
                 'accent' => '#D92332',
                 'description' => 'Sate ayam dibakar di atas arang begitu pesanan masuk, ditemani lontong dan es jeruk segar. Buka sore sampai malam di Losari.',
                 'address' => 'Jl. Penghibur No. 130, Losari, Makassar',
+                'street_address' => 'Jl. Penghibur No. 130',
+                'district' => 'Losari',
                 'area' => 'Losari',
                 'city' => 'Makassar',
+                'province' => 'Sulawesi Selatan',
                 'lat' => -5.1477,
                 'lng' => 119.4077,
                 'wa' => '081399001122',

@@ -5,18 +5,31 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'user_id', 'slug', 'shop_name', 'category', 'description', 'address',
+    'street_address', 'district', 'city', 'province',
     'lat', 'lng', 'maps_embed_url', 'wa_number', 'external_order_url',
-    'open_hours', 'is_open', 'theme_preset', 'accent_color',
+    'open_hours', 'is_open', 'theme_preset', 'accent_color', 'layout_config',
+    'logo_path', 'cover_path', 'qris_image_path',
 ])]
 class UmkmProfile extends Model
 {
+    public const HERO_LAYOUTS = ['split', 'centered', 'banner'];
+
+    public const CATALOG_LAYOUTS = ['grid', 'list'];
+
+    public const SECTION_KEYS = ['katalog', 'poster', 'ulasan', 'lokasi'];
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites', 'umkm_id', 'user_id')->withTimestamps();
     }
 
     public function products(): HasMany
@@ -34,6 +47,11 @@ class UmkmProfile extends Model
         return $this->hasMany(Review::class, 'umkm_id');
     }
 
+    public function sales(): HasMany
+    {
+        return $this->hasMany(Sale::class, 'umkm_id');
+    }
+
     /**
      * @return array<string, string>
      */
@@ -43,6 +61,81 @@ class UmkmProfile extends Model
             'is_open' => 'boolean',
             'lat' => 'float',
             'lng' => 'float',
+            'layout_config' => 'array',
+        ];
+    }
+
+    /**
+     * Kembalikan konfigurasi layout etalase yang sudah dinormalisasi dengan nilai bawaan.
+     *
+     * @return array{
+     *   hero_layout: string,
+     *   catalog_layout: string,
+     *   section_order: array<int, string>,
+     *   hidden_sections: array<int, string>,
+     *   tagline: ?string,
+     *   cta_label: ?string
+     * }
+     */
+    public function resolvedLayoutConfig(): array
+    {
+        return self::normalizeLayoutConfig(is_array($this->layout_config) ? $this->layout_config : []);
+    }
+
+    /**
+     * Normalisasi konfigurasi layout etalase agar selalu valid dan lengkap.
+     *
+     * @param  array<string, mixed>  $config
+     * @return array{
+     *   hero_layout: string,
+     *   catalog_layout: string,
+     *   section_order: array<int, string>,
+     *   hidden_sections: array<int, string>,
+     *   tagline: ?string,
+     *   cta_label: ?string
+     * }
+     */
+    public static function normalizeLayoutConfig(array $config): array
+    {
+        $heroLayout = in_array($config['hero_layout'] ?? null, self::HERO_LAYOUTS, true)
+            ? $config['hero_layout']
+            : 'split';
+
+        $catalogLayout = in_array($config['catalog_layout'] ?? null, self::CATALOG_LAYOUTS, true)
+            ? $config['catalog_layout']
+            : 'grid';
+
+        $rawOrder = is_array($config['section_order'] ?? null) ? $config['section_order'] : [];
+        $sectionOrder = [];
+        foreach ($rawOrder as $key) {
+            if (is_string($key) && in_array($key, self::SECTION_KEYS, true) && ! in_array($key, $sectionOrder, true)) {
+                $sectionOrder[] = $key;
+            }
+        }
+        foreach (self::SECTION_KEYS as $defaultKey) {
+            if (! in_array($defaultKey, $sectionOrder, true)) {
+                $sectionOrder[] = $defaultKey;
+            }
+        }
+
+        $rawHidden = is_array($config['hidden_sections'] ?? null) ? $config['hidden_sections'] : [];
+        $hiddenSections = [];
+        foreach ($rawHidden as $key) {
+            if (is_string($key) && in_array($key, self::SECTION_KEYS, true) && ! in_array($key, $hiddenSections, true)) {
+                $hiddenSections[] = $key;
+            }
+        }
+
+        $tagline = is_string($config['tagline'] ?? null) ? trim($config['tagline']) : '';
+        $ctaLabel = is_string($config['cta_label'] ?? null) ? trim($config['cta_label']) : '';
+
+        return [
+            'hero_layout' => $heroLayout,
+            'catalog_layout' => $catalogLayout,
+            'section_order' => $sectionOrder,
+            'hidden_sections' => $hiddenSections,
+            'tagline' => $tagline !== '' ? mb_substr($tagline, 0, 120, 'UTF-8') : null,
+            'cta_label' => $ctaLabel !== '' ? mb_substr($ctaLabel, 0, 40, 'UTF-8') : null,
         ];
     }
 
@@ -74,7 +167,7 @@ class UmkmProfile extends Model
                 $message .= ' (Rp'.number_format($price, 0, ',', '.').')';
             }
         } else {
-            $message .= 'produk yang ada di etalase. ';
+            $message .= 'produk yang ada di etalase';
         }
 
         $message .= '. Terima kasih!';
@@ -132,7 +225,34 @@ class UmkmProfile extends Model
 
     public function coverImage(): ?string
     {
-        return $this->products->first()?->image_url;
+        return media_url($this->cover_path) ?? $this->products->first()?->image_url;
+    }
+
+    public function coverUrl(): ?string
+    {
+        return media_url($this->cover_path);
+    }
+
+    public function logoUrl(): ?string
+    {
+        return media_url($this->logo_path);
+    }
+
+    public function qrisUrl(): ?string
+    {
+        return media_url($this->qris_image_path);
+    }
+
+    public function initials(): string
+    {
+        $words = preg_split('/\s+/', trim((string) $this->shop_name)) ?: [];
+        $letters = '';
+
+        foreach (array_slice($words, 0, 2) as $word) {
+            $letters .= mb_strtoupper(mb_substr($word, 0, 1));
+        }
+
+        return $letters !== '' ? $letters : 'SL';
     }
 
     public function isNew(): bool

@@ -9,13 +9,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    public function showLogin(): InertiaResponse
     {
-        return view('auth.login');
+        return Inertia::render('Auth/Login');
     }
 
     public function login(Request $request): RedirectResponse
@@ -36,13 +37,25 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()?->isDeveloper()) {
+            return redirect()->intended(route('developer.index'))
+                ->with('status', 'Selamat datang kembali, Developer.');
+        }
+
+        if ($request->user()?->role === 'pembeli') {
+            return redirect()->intended(route('favorites'))
+                ->with('status', 'Selamat datang kembali. Favorit kamu siap dilihat.');
+        }
+
         return redirect()->intended(route('dashboard'))
             ->with('status', 'Selamat datang kembali. Toko kamu siap dikelola.');
     }
 
-    public function showRegister(): View
+    public function showRegister(): InertiaResponse
     {
-        return view('auth.register');
+        return Inertia::render('Auth/Register', [
+            'categories' => config('umkm.categories'),
+        ]);
     }
 
     public function register(Request $request): RedirectResponse
@@ -84,7 +97,7 @@ class AuthController extends Controller
             'open_hours' => '08.00 – 20.00',
             'is_open' => true,
             'theme_preset' => 'minimalis',
-            'accent_color' => '#C8452B',
+            'accent_color' => '#D92332',
         ]);
 
         Auth::login($user);
@@ -93,15 +106,60 @@ class AuthController extends Controller
             ->with('status', 'Toko kamu sudah dibuat. Lanjutkan tiga langkah singkat berikut.');
     }
 
+    public function showRegisterBuyer(): InertiaResponse
+    {
+        return Inertia::render('Auth/RegisterBuyer');
+    }
+
+    public function registerBuyer(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [], [
+            'name' => 'nama lengkap',
+            'email' => 'email',
+            'password' => 'kata sandi',
+        ]);
+
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => 'pembeli',
+        ]);
+
+        Auth::login($user);
+
+        return redirect()->route('favorites')
+            ->with('status', 'Akun pelanggan berhasil dibuat. Selamat berbelanja!');
+    }
+
     public function demo(): RedirectResponse
     {
+        abort_unless(config('app.demo_enabled'), 404);
+
         $user = User::where('email', 'demo@sobatlokal.id')->firstOrFail();
 
         Auth::login($user);
         request()->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('status', 'Kamu masuk sebagai Kopi Sudut Gang (akun demo).');
+            ->with('status', 'Kamu masuk sebagai Kopi Sudut Gang (akun demo UMKM).');
+    }
+
+    public function demoUser(): RedirectResponse
+    {
+        abort_unless(config('app.demo_enabled'), 404);
+
+        $user = User::where('email', 'pembeli@sobatlokal.id')->firstOrFail();
+
+        Auth::login($user);
+        request()->session()->regenerate();
+
+        return redirect()->route('favorites')
+            ->with('status', 'Kamu masuk sebagai Sari Wulandari (akun demo pembeli).');
     }
 
     public function logout(Request $request): RedirectResponse

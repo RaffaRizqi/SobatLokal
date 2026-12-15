@@ -1,2 +1,14 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /developer
+Disallow: /masuk
+Disallow: /daftar
+Disallow: /masuk-demo
+Disallow: /masuk-demo-user
+Disallow: /keluar
+Disallow: /favorit/sync
+Disallow: /favorit/toggle
+Disallow: /favorit/clear
+
+Sitemap: /sitemap.xml

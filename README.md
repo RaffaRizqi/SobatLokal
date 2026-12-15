@@ -6,7 +6,7 @@ Pembeli bisa menemukan warung, jasa, dan kerajinan dari berbagai kota di Indones
 
 ## Fitur
 
-Tampilan mobile-first dengan navigasi bawah, palet merah Nusantara, dan kartu yang ramah sentuh. Semua halaman responsif dari 360px sampai desktop.
+Antarmuka mobile-first dengan navigasi bawah, palet merah Nusantara, filter yang nyaman disentuh, dan tata letak yang menyesuaikan layar ponsel, tablet, serta desktop.
 
 **Untuk pembeli**
 - Direktori UMKM dengan pencarian, filter kategori, `Lagi promo`, dan `Sedang buka`.
@@ -26,28 +26,32 @@ Tampilan mobile-first dengan navigasi bawah, palet merah Nusantara, dan kartu ya
 
 ## Tumpukan teknologi
 
-- Laravel 13 + Blade
-- Tailwind CSS 4
-- Alpine.js + JavaScript vanilla
+- Laravel 13 + Inertia.js + React
+- Tailwind CSS 4 + Vite
+- PHP 8.3+
 - MySQL untuk produksi, SQLite untuk pengembangan lokal
 - `simplesoftwareio/simple-qrcode` untuk kartu QR
 - Gemini API opsional untuk poster dan caption; tanpa API key semuanya tetap berjalan dengan mesin lokal
 
 ## Menjalankan di lokal
 
-Prasyarat: PHP 8.3+, Composer, Node.js 20+, dan ekstensi PHP `gd`, `pdo_sqlite`, `mbstring`.
+Prasyarat: PHP 8.3+, Composer, Node.js yang kompatibel dengan Vite 8, dan ekstensi PHP `gd`, `pdo_sqlite`, `mbstring`.
+
+Di PowerShell pada Windows:
 
 ```bash
 composer install
 npm install
-cp .env.example .env
+Copy-Item .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+New-Item -ItemType File -Path database/database.sqlite -Force
 php artisan migrate --seed
 php artisan storage:link
 npm run build
 php artisan serve
 ```
+
+Di macOS/Linux, ganti perintah penyalinan dan pembuatan SQLite dengan `cp .env.example .env` dan `touch database/database.sqlite`.
 
 Buka `http://localhost:8000`.
 
@@ -74,14 +78,15 @@ Kunci hanya dibaca di server melalui `config/services.php`; tidak pernah dikirim
 ## Struktur penting
 
 ```
-app/Http/Controllers/       Auth, Directory, Storefront, Dashboard, Product, Review, Settings, PosterStudio
-app/Services/               DiscoveryRankingService, AiPosterService
-app/Models/                 User, UmkmProfile, Product, PosterBlog, Review
-resources/views/public/     Beranda + direktori
-resources/views/storefront/ Tema minimalis, hangat, modern + partial ulasan/poster
-resources/views/dashboard/  Ringkasan, produk, ulasan, pengaturan, kartu QR, Poster Studio
-resources/js/               Alpine components, poster-studio.js, qr-card.js
-database/seeders/           UmkmDemoSeeder (8 UMKM realistis)
+app/Http/Controllers/       Halaman publik, toko, auth, dashboard, dan developer
+app/Services/               Ranking direktori dan layanan poster
+app/Models/                 User, UmkmProfile, Product, PosterBlog, Review, Order
+resources/views/app.blade.php Shell HTML Inertia.js
+resources/js/Pages/          Halaman React: Public, Storefront, Auth, Dashboard, Developer
+resources/js/Components/     Layout, tema toko, ulasan, dan komponen bersama
+resources/js/lib/            Favorit, format data, dan motion
+resources/css/app.css        Token desain dan komponen Tailwind
+database/seeders/            UMKM demo untuk alur pembeli dan penjual
 public/images/seed/         Foto produk contoh
 public/images/seed-posters/ Poster contoh untuk galeri awal
 ```

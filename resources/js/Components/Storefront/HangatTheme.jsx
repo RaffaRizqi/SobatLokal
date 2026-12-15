@@ -1,0 +1,782 @@
+import { ArrowLeft, ArrowRight, Clock, MapPin, Navigation, Plus, ShoppingBag, Star, Utensils, Zap } from 'lucide-react';
+import BrandLogo from '../BrandLogo';
+import { rupiah } from '../../lib/format';
+import { RevealSection, ScrollProgressBar } from '../../lib/motion';
+import LocationCard from './LocationCard';
+import ReviewSection from './ReviewSection';
+
+const DEFAULT_SECTION_ORDER = ['katalog', 'poster', 'ulasan', 'lokasi'];
+
+function resolveLayoutConfig(umkm) {
+    const cfg =
+        umkm?.layout_config && typeof umkm.layout_config === 'object' ? umkm.layout_config : {};
+    const valid = new Set(DEFAULT_SECTION_ORDER);
+    const rawOrder = Array.isArray(cfg.section_order)
+        ? cfg.section_order.filter((key) => valid.has(key))
+        : [];
+    const dedupedOrder = [...new Set(rawOrder)];
+    const sectionOrder = [
+        ...dedupedOrder,
+        ...DEFAULT_SECTION_ORDER.filter((key) => !dedupedOrder.includes(key)),
+    ];
+    const hiddenSections = new Set(
+        Array.isArray(cfg.hidden_sections) ? cfg.hidden_sections : [],
+    );
+
+    return {
+        heroLayout: ['split', 'centered', 'banner'].includes(cfg.hero_layout)
+            ? cfg.hero_layout
+            : 'split',
+        catalogLayout: ['grid', 'list'].includes(cfg.catalog_layout)
+            ? cfg.catalog_layout
+            : 'grid',
+        sectionOrder,
+        hiddenSections,
+        tagline: typeof cfg.tagline === 'string' ? cfg.tagline.trim() : '',
+        ctaLabel: typeof cfg.cta_label === 'string' ? cfg.cta_label.trim() : '',
+    };
+}
+
+function WhatsAppIcon({ className = 'h-4 w-4' }) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    );
+}
+
+export default function HangatTheme({
+    umkm,
+    products = [],
+    posters = [],
+    reviews = [],
+    reviewStoreUrl,
+    onTrack,
+    onAddToCart,
+    cartCount = 0,
+    onOpenCart,
+    posterSection = null,
+}) {
+    const accent = umkm.accent_color || '#D92332';
+    const layout = resolveLayoutConfig(umkm);
+    const primaryCtaLabel = layout.ctaLabel || 'Pesan sekarang';
+    const promo = products.find((product) => product.is_promo && product.discount_price) || null;
+    const coverImage = umkm.cover_image || '/images/seed/hero-warung.jpg';
+    const ratingText = umkm.rating ? Number(umkm.rating).toFixed(1).replace('.', ',') : null;
+
+    const navItems = [
+        { key: 'katalog', href: '#menu', label: 'Menu' },
+        ...(posters.length > 0 ? [{ key: 'poster', href: '#poster', label: 'Poster' }] : []),
+        { key: 'ulasan', href: '#ulasan', label: 'Ulasan' },
+        { key: 'lokasi', href: '#lokasi', label: 'Lokasi' },
+    ];
+    const orderedNavItems = layout.sectionOrder
+        .filter((key) => !layout.hiddenSections.has(key))
+        .map((key) => navItems.find((item) => item.key === key))
+        .filter(Boolean);
+
+    const renderCatalogSection = () => (
+        <RevealSection as="section" id="menu" key="katalog" className="section mt-14 scroll-mt-24">
+            <div className="flex items-end justify-between gap-4 border-b border-dashed border-[#E3D4C1] pb-4">
+                <div>
+                    <p
+                        className="text-[11px] font-bold uppercase tracking-[0.18em]"
+                        style={{ color: accent }}
+                    >
+                        Pilihan hari ini
+                    </p>
+                    <h2 className="mt-1.5 font-display text-2xl font-extrabold md:text-3xl">
+                        Menu &amp; harga
+                    </h2>
+                </div>
+                <p className="hidden text-xs text-[#6B5E4E] sm:block">
+                    {products.length} pilihan siap dipesan
+                </p>
+            </div>
+
+            {products.length === 0 ? (
+                <div className="mt-6 rounded-3xl border border-dashed border-[#E3D4C1] bg-white px-6 py-12 text-center">
+                    <p className="font-display text-lg font-bold">Menu sedang dimasak ulang</p>
+                    <p className="mt-1 text-sm text-[#6B5E4E]">
+                        Hubungi pemilik untuk menanyakan pilihan yang tersedia hari ini.
+                    </p>
+                    <a
+                        href={umkm.wa_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => onTrack?.('wa')}
+                        className="btn btn-wa mt-4 whitespace-nowrap"
+                    >
+                        Tanya via WhatsApp
+                    </a>
+                </div>
+            ) : layout.catalogLayout === 'list' ? (
+                <div className="mt-7 space-y-3.5">
+                    {products.map((product, index) => (
+                        <RevealSection
+                            as="article"
+                            key={product.id}
+                            delay={Math.min(index * 40, 200)}
+                            className="group flex flex-col gap-4 rounded-[1.4rem] border border-[#F1E4D4] bg-white p-3.5 transition-shadow hover:shadow-soft sm:flex-row sm:items-center sm:p-4"
+                        >
+                            <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-[1rem] sm:h-24 sm:w-24">
+                                <img
+                                    src={product.image_url || '/images/seed/hero-warung.jpg'}
+                                    alt={product.name}
+                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                    loading="lazy"
+                                />
+                                {product.is_promo && product.discount_price && product.price > 0 ? (
+                                    <span className="absolute left-2 top-2 badge bg-[#FFD60A] text-[#111827] shadow-sm">
+                                        -{Math.round((1 - product.discount_price / product.price) * 100)}%
+                                    </span>
+                                ) : null}
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                                <h3 className="font-display text-base font-bold leading-snug">
+                                    {product.name}
+                                </h3>
+                                {product.description ? (
+                                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6B5E4E]">
+                                        {product.description}
+                                    </p>
+                                ) : null}
+                                <div className="mt-2 flex items-baseline gap-2">
+                                    <span
+                                        className="font-display text-base font-extrabold tabular-nums"
+                                        style={{ color: accent }}
+                                    >
+                                        {rupiah(product.final_price)}
+                                    </span>
+                                    {product.is_promo && product.discount_price ? (
+                                        <span className="text-[11px] text-[#9A8B78] line-through tabular-nums">
+                                            {rupiah(product.price)}
+                                        </span>
+                                    ) : null}
+                                </div>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => onAddToCart?.(product)}
+                                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#111827] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-black active:scale-95 sm:flex-initial"
+                                >
+                                    <Plus className="h-3.5 w-3.5 shrink-0" />
+                                    Keranjang
+                                </button>
+                                <a
+                                    href={product.wa_link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => onTrack?.('wa')}
+                                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:scale-105"
+                                    style={{ backgroundColor: accent }}
+                                    title={`Pesan ${product.name} lewat WhatsApp`}
+                                    aria-label={`Pesan ${product.name} lewat WhatsApp`}
+                                >
+                                    <WhatsAppIcon className="h-4 w-4" />
+                                </a>
+                            </div>
+                        </RevealSection>
+                    ))}
+                </div>
+            ) : (
+                <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {products.map((product, index) => (
+                        <RevealSection
+                            as="article"
+                            key={product.id}
+                            delay={Math.min(index * 50, 250)}
+                            className="card-lift group overflow-hidden rounded-[1.4rem] border border-[#F1E4D4] bg-white transition-shadow hover:shadow-soft"
+                        >
+                            <div className="relative p-2.5">
+                                <div className="overflow-hidden rounded-[1rem]">
+                                    <img
+                                        src={product.image_url || '/images/seed/hero-warung.jpg'}
+                                        alt={product.name}
+                                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                {product.is_promo && product.discount_price && product.price > 0 ? (
+                                    <span className="absolute left-4 top-4 badge bg-[#FFD60A] text-[#111827] shadow-sm">
+                                        Hemat{' '}
+                                        {Math.round(
+                                            (1 - product.discount_price / product.price) * 100,
+                                        )}
+                                        %
+                                    </span>
+                                ) : null}
+                            </div>
+                            <div className="px-4 pb-4 pt-1">
+                                <h3 className="font-display text-base font-bold leading-snug">
+                                    {product.name}
+                                </h3>
+                                {product.description ? (
+                                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6B5E4E]">
+                                        {product.description}
+                                    </p>
+                                ) : null}
+                                <div className="mt-3 flex items-end justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <p
+                                            className="font-display text-lg font-extrabold tabular-nums"
+                                            style={{ color: accent }}
+                                        >
+                                            {rupiah(product.final_price)}
+                                        </p>
+                                        {product.is_promo && product.discount_price ? (
+                                            <p className="text-[11px] text-[#9A8B78] line-through tabular-nums">
+                                                {rupiah(product.price)}
+                                            </p>
+                                        ) : null}
+                                    </div>
+                                    <div className="flex shrink-0 items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={() => onAddToCart?.(product)}
+                                            className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full bg-[#111827] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-black active:scale-95"
+                                        >
+                                            <Plus className="h-3.5 w-3.5 shrink-0" />
+                                            Keranjang
+                                        </button>
+                                        <a
+                                            href={product.wa_link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => onTrack?.('wa')}
+                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:scale-105"
+                                            style={{ backgroundColor: accent }}
+                                            title={`Pesan ${product.name} lewat WhatsApp`}
+                                            aria-label={`Pesan ${product.name} lewat WhatsApp`}
+                                        >
+                                            <WhatsAppIcon className="h-4 w-4" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </RevealSection>
+                    ))}
+                </div>
+            )}
+        </RevealSection>
+    );
+
+    const renderSectionByKey = (key) => {
+        if (key === 'katalog') return renderCatalogSection();
+        if (key === 'poster') {
+            return posterSection ? (
+                <RevealSection key="poster" className="section mt-16">
+                    {posterSection}
+                </RevealSection>
+            ) : null;
+        }
+        if (key === 'ulasan') {
+            return (
+                <RevealSection key="ulasan" className="section mt-16">
+                    <ReviewSection
+                        umkm={umkm}
+                        reviews={reviews}
+                        reviewStoreUrl={reviewStoreUrl}
+                        variant="hangat"
+                    />
+                </RevealSection>
+            );
+        }
+        if (key === 'lokasi') {
+            return (
+                <RevealSection key="lokasi">
+                    <LocationCard umkm={umkm} variant="hangat" onTrack={onTrack} />
+                </RevealSection>
+            );
+        }
+        return null;
+    };
+
+    return (
+        <div
+            className="min-h-screen bg-[#FFFBF5] text-[#111827] pb-24 md:pb-0"
+            style={{ '--accent': accent }}
+        >
+            <ScrollProgressBar />
+            <header className="sticky top-0 z-40 border-b border-[#F1E4D4] bg-[#FFFBF5]/95 backdrop-blur">
+                <div className="section flex h-[68px] items-center justify-between gap-4">
+                    <a href={umkm.home_url} className="flex items-center gap-2.5">
+                        <BrandLogo iconClassName="h-9 w-9 shrink-0" wordmarkClassName="text-lg" />
+                    </a>
+
+                    <nav className="hidden items-center gap-1 md:flex">
+                        {orderedNavItems.map((item) => (
+                            <a
+                                key={item.key}
+                                href={item.href}
+                                className="rounded-lg px-3 py-2 text-xs font-semibold text-[#6B5E4E] hover:bg-white hover:text-[#111827]"
+                            >
+                                {item.label}
+                            </a>
+                        ))}
+                    </nav>
+
+                    <div className="flex items-center gap-2">
+                        <span
+                            className={`hidden badge sm:inline-flex ${
+                                umkm.is_open
+                                    ? 'bg-emerald-50 text-emerald-700'
+                                    : 'bg-red-100 text-red-700'
+                            }`}
+                        >
+                            {umkm.is_open ? 'Buka sekarang' : 'Tutup sementara'}
+                        </span>
+                        {cartCount > 0 ? (
+                            <button
+                                type="button"
+                                onClick={onOpenCart}
+                                className="btn min-h-11 whitespace-nowrap px-3.5 py-2 text-xs text-white"
+                                style={{ backgroundColor: accent }}
+                            >
+                                <ShoppingBag className="h-4 w-4 shrink-0" />
+                                Keranjang ({cartCount})
+                            </button>
+                        ) : null}
+                        <a
+                            href={umkm.wa_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => onTrack?.('wa')}
+                            className="btn btn-sm hidden min-h-11 whitespace-nowrap text-white md:inline-flex"
+                            style={{ backgroundColor: accent }}
+                        >
+                            <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            {layout.heroLayout === 'banner' ? (
+                <section className="relative overflow-hidden bg-[#1F1711] text-white">
+                    <img
+                        src={coverImage}
+                        alt={`Sajian dari ${umkm.shop_name}`}
+                        className="absolute inset-0 h-full w-full object-cover opacity-45"
+                    />
+                    <div
+                        className="absolute inset-0 bg-gradient-to-t from-[#1F1711] via-[#1F1711]/70 to-[#1F1711]/35"
+                        aria-hidden="true"
+                    />
+                    <div className="section relative py-12 md:py-18">
+                        <a
+                            href={`${umkm.home_url}#direktori`}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/75 hover:text-white"
+                        >
+                            <ArrowLeft className="h-3.5 w-3.5" />
+                            Kembali ke direktori
+                        </a>
+
+                        <div className="animate-rise mt-6 max-w-3xl">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="badge bg-[#FFD60A] text-[#111827]">
+                                    <Utensils className="h-3 w-3" />
+                                    {umkm.category_label}
+                                </span>
+                                {umkm.is_new ? (
+                                    <span className="badge bg-white/15 text-white">Baru buka</span>
+                                ) : null}
+                            </div>
+
+                            {layout.tagline ? (
+                                <p className="mt-4 text-sm font-semibold text-[#FFD60A] md:text-base">
+                                    {layout.tagline}
+                                </p>
+                            ) : null}
+
+                            {umkm.logo_url ? (
+                                <img
+                                    src={umkm.logo_url}
+                                    alt={`Logo ${umkm.shop_name}`}
+                                    className="mt-5 h-16 w-16 rounded-2xl border border-white/25 object-cover shadow-lg"
+                                    loading="lazy"
+                                />
+                            ) : null}
+
+                            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
+                                {umkm.shop_name}
+                            </h1>
+
+                            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
+                                {umkm.description ||
+                                    'Masakan rumahan yang dibuat fresh setiap hari. Mampir langsung atau pesan lewat WhatsApp, bisa diantar sekitar.'}
+                            </p>
+
+                            <div className="mt-5 flex flex-wrap gap-2.5">
+                                {ratingText ? (
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white">
+                                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                                        {ratingText} · {umkm.reviews_count} ulasan
+                                    </span>
+                                ) : null}
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white">
+                                    <Clock className="h-3.5 w-3.5" />
+                                    {umkm.open_hours || 'Jam fleksibel'}
+                                </span>
+                            </div>
+
+                            <div className="mt-6 flex flex-wrap gap-2.5">
+                                <a
+                                    href={umkm.wa_link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => onTrack?.('wa')}
+                                    className="btn whitespace-nowrap !min-h-12 text-white"
+                                    style={{ backgroundColor: accent }}
+                                >
+                                    <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                                    {primaryCtaLabel}
+                                </a>
+                                <a
+                                    href={umkm.maps_route_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => onTrack?.('maps')}
+                                    className="btn whitespace-nowrap !min-h-12 border border-white/25 bg-white/10 text-white hover:bg-white/20"
+                                >
+                                    <Navigation className="h-4 w-4 shrink-0" />
+                                    Lihat rute
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            ) : (
+                <div className="section pt-6">
+                    <a
+                        href={`${umkm.home_url}#direktori`}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6B5E4E] hover:text-[#111827]"
+                    >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Kembali ke direktori
+                    </a>
+
+                    {layout.heroLayout === 'centered' ? (
+                        <div className="animate-rise mt-4 overflow-hidden rounded-[2rem] border border-[#F1E4D4] bg-white p-5 shadow-soft md:p-9">
+                            <div className="mx-auto max-w-2xl text-center">
+                                <div className="flex flex-wrap items-center justify-center gap-2">
+                                    <span className="badge bg-[#FEF3C7] text-[#B45309]">
+                                        <Utensils className="h-3 w-3" />
+                                        {umkm.category_label}
+                                    </span>
+                                    {umkm.is_new ? (
+                                        <span className="badge bg-[#111827] text-white">Baru buka</span>
+                                    ) : null}
+                                </div>
+
+                                {layout.tagline ? (
+                                    <p
+                                        className="mt-4 text-sm font-bold md:text-base"
+                                        style={{ color: accent }}
+                                    >
+                                        {layout.tagline}
+                                    </p>
+                                ) : null}
+
+                                <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+                                    {umkm.shop_name}
+                                </h1>
+
+                                <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#5C5245] md:text-base">
+                                    {umkm.description ||
+                                        'Masakan rumahan yang dibuat fresh setiap hari. Mampir langsung atau pesan lewat WhatsApp, bisa diantar sekitar.'}
+                                </p>
+
+                                <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                                    {ratingText ? (
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1.5 text-xs font-semibold text-[#92400E]">
+                                            <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                                            {ratingText} · {umkm.reviews_count} ulasan
+                                        </span>
+                                    ) : null}
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF7ED] px-3 py-1.5 text-xs font-medium text-[#9A3412]">
+                                        <Clock className="h-3.5 w-3.5" />
+                                        {umkm.open_hours || 'Jam fleksibel'}
+                                    </span>
+                                </div>
+
+                                <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+                                    <a
+                                        href={umkm.wa_link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => onTrack?.('wa')}
+                                        className="btn whitespace-nowrap !min-h-12 text-white"
+                                        style={{ backgroundColor: accent }}
+                                    >
+                                        <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                                        {primaryCtaLabel}
+                                    </a>
+                                    <a
+                                        href={umkm.maps_route_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => onTrack?.('maps')}
+                                        className="btn btn-outline whitespace-nowrap !min-h-12 !border-[#F1E4D4] !bg-[#FFFBF5] hover:!border-[#111827]/30"
+                                    >
+                                        <Navigation className="h-4 w-4 shrink-0" />
+                                        Lihat rute
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="relative mx-auto mt-8 max-w-3xl">
+                                <figure className="overflow-hidden rounded-[1.5rem] border border-[#F1E4D4] bg-[#FFFBF5]">
+                                    <img
+                                        src={coverImage}
+                                        alt={`Sajian dari ${umkm.shop_name}`}
+                                        className="aspect-[16/9] w-full object-cover"
+                                    />
+                                </figure>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="animate-rise mt-4 overflow-hidden rounded-[2rem] border border-[#F1E4D4] bg-white p-4 shadow-soft md:p-7">
+                            <div className="grid gap-7 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-8 lg:gap-10">
+                                <div className="order-2 md:order-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="badge bg-[#FEF3C7] text-[#B45309]">
+                                            <Utensils className="h-3 w-3" />
+                                            {umkm.category_label}
+                                        </span>
+                                        {umkm.is_new ? (
+                                            <span className="badge bg-[#111827] text-white">
+                                                Baru buka
+                                            </span>
+                                        ) : null}
+                                    </div>
+
+                                    {layout.tagline ? (
+                                        <p
+                                            className="mt-4 text-sm font-bold md:text-base"
+                                            style={{ color: accent }}
+                                        >
+                                            {layout.tagline}
+                                        </p>
+                                    ) : null}
+
+                                    <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+                                        {umkm.shop_name}
+                                    </h1>
+
+                                    <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#5C5245] md:text-base">
+                                        {umkm.description ||
+                                            'Masakan rumahan yang dibuat fresh setiap hari. Mampir langsung atau pesan lewat WhatsApp, bisa diantar sekitar.'}
+                                    </p>
+
+                                    <div className="mt-5 flex flex-wrap gap-2.5">
+                                        {ratingText ? (
+                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1.5 text-xs font-semibold text-[#92400E]">
+                                                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                                                {ratingText} · {umkm.reviews_count} ulasan
+                                            </span>
+                                        ) : null}
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF7ED] px-3 py-1.5 text-xs font-medium text-[#9A3412]">
+                                            <Clock className="h-3.5 w-3.5" />
+                                            {umkm.open_hours || 'Jam fleksibel'}
+                                        </span>
+                                    </div>
+
+                                    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                                        <a
+                                            href={umkm.wa_link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => onTrack?.('wa')}
+                                            className="btn flex-1 whitespace-nowrap !min-h-12 text-white"
+                                            style={{ backgroundColor: accent }}
+                                        >
+                                            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                                            {primaryCtaLabel}
+                                        </a>
+                                        <a
+                                            href={umkm.maps_route_url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => onTrack?.('maps')}
+                                            className="btn btn-outline flex-1 whitespace-nowrap !min-h-12 !border-[#F1E4D4] !bg-[#FFFBF5] hover:!border-[#111827]/30"
+                                        >
+                                            <Navigation className="h-4 w-4 shrink-0" />
+                                            Lihat rute
+                                        </a>
+                                    </div>
+
+                                    {umkm.address ? (
+                                        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#6B5E4E]">
+                                            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                                            {umkm.address}
+                                        </p>
+                                    ) : null}
+                                </div>
+
+                                <div className="relative order-1 md:order-2">
+                                    <figure className="overflow-hidden rounded-[1.5rem] border border-[#F1E4D4] bg-[#FFFBF5]">
+                                        <img
+                                            src={coverImage}
+                                            alt={`Sajian dari ${umkm.shop_name}`}
+                                            className="aspect-[4/3] w-full object-cover"
+                                        />
+                                    </figure>
+                                    {promo ? (
+                                        <div className="absolute -bottom-3 left-4 flex items-center gap-3 rounded-2xl bg-[#FFD60A] px-4 py-2.5 shadow-lift sm:left-6">
+                                            <span className="font-display text-sm font-extrabold leading-none">
+                                                PROMO
+                                            </span>
+                                            <span className="h-6 w-px bg-black/15" />
+                                            <div>
+                                                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-black/55">
+                                                    {promo.name}
+                                                </p>
+                                                <p className="text-sm font-bold leading-tight tabular-nums">
+                                                    {rupiah(promo.discount_price)}{' '}
+                                                    <span className="text-[10px] font-medium text-black/45 line-through">
+                                                        {rupiah(promo.price)}
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ) : null}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {promo ? (
+                <div className="section mt-8">
+                    <div className="flex flex-col gap-4 rounded-2xl bg-[#FFD60A] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
+                        <div className="flex items-center gap-4">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[#FFD60A]">
+                                <Zap className="h-5 w-5" />
+                            </span>
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-black/60">
+                                    Hari ini lebih hemat
+                                </p>
+                                <p className="mt-0.5 font-display text-base font-extrabold text-[#111827]">
+                                    {promo.name} · {rupiah(promo.discount_price)}
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            href={promo.wa_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => onTrack?.('wa')}
+                            className="btn btn-sm shrink-0 whitespace-nowrap !bg-[#111827] !text-white hover:!bg-black"
+                        >
+                            Ambil promo ini
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                    </div>
+                </div>
+            ) : null}
+
+            {layout.sectionOrder
+                .filter((key) => !layout.hiddenSections.has(key))
+                .map((key) => renderSectionByKey(key))}
+
+            <footer className="mt-16 border-t border-[#F1E4D4] bg-white">
+                <div className="section flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <p className="font-display text-sm font-bold">{umkm.shop_name}</p>
+                        <p className="mt-1 text-[11px] text-[#6B5E4E]">
+                            Dikelola langsung oleh {umkm.owner_name}. Etalase ini dibuat dengan
+                            SobatLokal.
+                        </p>
+                    </div>
+                    <div className="flex gap-2">
+                        <a
+                            href={umkm.wa_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => onTrack?.('wa')}
+                            className="btn btn-sm whitespace-nowrap text-white"
+                            style={{ backgroundColor: accent }}
+                        >
+                            WhatsApp
+                        </a>
+                        <a
+                            href={umkm.home_url}
+                            className="btn btn-outline btn-sm whitespace-nowrap !border-[#F1E4D4]"
+                        >
+                            UMKM lain
+                        </a>
+                    </div>
+                </div>
+            </footer>
+
+            {cartCount > 0 ? (
+                <button
+                    type="button"
+                    onClick={onOpenCart}
+                    className="btn fixed bottom-6 right-6 z-40 hidden min-h-12 whitespace-nowrap text-white shadow-lift md:inline-flex"
+                    style={{ backgroundColor: accent }}
+                >
+                    <ShoppingBag className="h-4 w-4 shrink-0" />
+                    Keranjang ({cartCount})
+                </button>
+            ) : null}
+
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#F1E4D4] bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+                <div className="mx-auto flex max-w-lg items-center gap-2">
+                    <a
+                        href={umkm.maps_route_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => onTrack?.('maps')}
+                        className="btn btn-outline min-h-11 shrink-0 whitespace-nowrap !border-[#F1E4D4] !px-3.5"
+                    >
+                        <Navigation className="h-4 w-4 shrink-0" />
+                        Rute
+                    </a>
+                    {cartCount > 0 ? (
+                        <>
+                            <button
+                                type="button"
+                                onClick={onOpenCart}
+                                className="btn min-h-11 flex-1 whitespace-nowrap !px-4 text-white"
+                                style={{ backgroundColor: accent }}
+                            >
+                                <ShoppingBag className="h-4 w-4 shrink-0" />
+                                Keranjang ({cartCount})
+                            </button>
+                            <a
+                                href={umkm.wa_link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => onTrack?.('wa')}
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F1E4D4] bg-white"
+                                style={{ color: accent }}
+                                aria-label="Pesan via WhatsApp"
+                            >
+                                <WhatsAppIcon className="h-4 w-4" />
+                            </a>
+                        </>
+                    ) : (
+                        <a
+                            href={umkm.wa_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => onTrack?.('wa')}
+                            className="btn flex-[1.6] whitespace-nowrap text-white"
+                            style={{ backgroundColor: accent }}
+                        >
+                            <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                            {primaryCtaLabel}
+                        </a>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}

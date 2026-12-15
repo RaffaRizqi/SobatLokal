@@ -54,6 +54,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'storefront_domain' => env('APP_STOREFRONT_DOMAIN'),
+
+    'demo_enabled' => (bool) env('APP_DEMO_ENABLED', env('APP_ENV', 'production') !== 'production'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

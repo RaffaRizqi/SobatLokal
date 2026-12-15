@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'umkm_id', 'name', 'price', 'discount_price', 'description', 'image_path', 'is_promo',
+    'stock', 'sku', 'unit',
 ])]
 class Product extends Model
 {
@@ -25,6 +26,7 @@ class Product extends Model
             'is_promo' => 'boolean',
             'price' => 'integer',
             'discount_price' => 'integer',
+            'stock' => 'integer',
         ];
     }
 

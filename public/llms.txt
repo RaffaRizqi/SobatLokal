@@ -1,0 +1,28 @@
+# SobatLokal
+
+> Direktori UMKM lokal dan etalase digital instan untuk pelaku usaha kecil di Indonesia. / Local MSME (UMKM) directory and instant digital storefront platform in Indonesia.
+
+SobatLokal membantu pelaku UMKM memiliki etalase online, katalog produk dengan info promo, tautan pesan langsung via WhatsApp, rute Google Maps, ulasan pembeli, serta AI Poster Studio tanpa proses teknis yang rumit.
+
+SobatLokal enables Indonesian small businesses (UMKM) to launch an instant online storefront with product catalogs, promo highlights, direct WhatsApp ordering, Google Maps directions, customer reviews, and an AI Poster Studio.
+
+## Public Routes / Rute Publik
+
+- `/` — Direktori UMKM publik dengan pencarian (`?q=`), filter kategori (`?kategori=`), filter provinsi (`?provinsi=`), filter kota (`?kota=`), filter promo (`?promo=1`), filter toko sedang buka (`?buka=1`), rating minimum (`?rating=`), dan pengurutan (`?urut=`). / Public MSME directory with search, category, province, city, active promo, open-now, minimum rating, and sort filters.
+- `/favorit` — Daftar UMKM favorit yang disimpan di perangkat pembeli (dan disinkronkan ke akun saat masuk sebagai pembeli). / Saved favorite MSME storefronts stored on the visitor's device (and synced to the buyer account when signed in).
+- `/toko/{slug}` — Halaman etalase publik masing-masing UMKM beserta katalog produk, jam buka, lokasi peta, tombol WhatsApp, dan ulasan. Saat domain etalase (`APP_STOREFRONT_DOMAIN`) aktif, etalase juga tersedia melalui subdomain wildcard `https://{slug}.{domain}/` (selain `www`). / Individual MSME storefront page with product catalog, opening hours, map location, WhatsApp order link, and reviews. When `APP_STOREFRONT_DOMAIN` is configured, storefronts are also served at wildcard subdomains `https://{slug}.{domain}/` (excluding `www`).
+- `/sitemap.xml` — Peta situs XML untuk semua halaman publik dan etalase UMKM. / XML sitemap listing public pages and all MSME storefronts.
+
+## Categories / Kategori UMKM
+
+- `kuliner` — **Makanan & Minuman** (Food & Beverage): Warung, kafe, jajanan, dan katering rumahan.
+- `kerajinan` — **Kerajinan Tangan** (Handicrafts): Rajutan, anyaman, souvenir, dan karya tangan.
+- `fesyen` — **Fashion & Aksesoris** (Fashion & Accessories): Batik, jahitan, aksesoris, dan pakaian jadi.
+- `jasa` — **Jasa & Lainnya** (Services & Others): Permak, servis, les, dan keahlian sekitar.
+
+## Restricted Routes / Area Terbatas
+
+- `/dashboard` — Dashboard pemilik UMKM (memerlukan login peran `umkm`). / MSME owner dashboard (requires `umkm` authentication).
+- `/developer` — Panel moderasi developer (memerlukan login peran `developer`). / Developer moderation panel (requires `developer` authentication).
+- `/masuk`, `/daftar`, `/masuk-demo`, `/masuk-demo-user`, `/keluar` — Halaman autentikasi, login demo UMKM (`/masuk-demo`), login demo pembeli (`/masuk-demo-user`), dan keluar sesi. / Authentication routes, MSME & buyer demo logins, and logout endpoint.
+- `/favorit/sync`, `/favorit/toggle/{slug}`, `/favorit/clear` — Endpoint sinkronisasi favorit terautentikasi (memerlukan login). / Authenticated favorites sync endpoints (authentication required).

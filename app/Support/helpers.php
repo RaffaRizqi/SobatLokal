@@ -70,3 +70,68 @@ if (! function_exists('initials')) {
         return implode('', $letters) ?: 'SL';
     }
 }
+
+if (! function_exists('storefront_url')) {
+    /**
+     * URL etalase UMKM: memakai subdomain jika APP_STOREFRONT_DOMAIN aktif, fallback ke /toko/{slug}.
+     */
+    function storefront_url(\App\Models\UmkmProfile $umkm): string
+    {
+        $domain = config('app.storefront_domain');
+
+        if (is_string($domain) && $domain !== '') {
+            $scheme = app()->environment('production') ? 'https' : (request()?->getScheme() ?: 'http');
+
+            return $scheme.'://'.$umkm->slug.'.'.$domain;
+        }
+
+        return route('storefront', $umkm);
+    }
+}
+
+if (! function_exists('main_app_url')) {
+    /**
+     * URL absolut ke aplikasi utama (di luar subdomain etalase).
+     */
+    function main_app_url(string $path = '/'): string
+    {
+        $base = rtrim((string) config('app.url'), '/');
+
+        if ($base === '') {
+            $fallback = rtrim(url('/'), '/');
+            $parts = parse_url($fallback);
+            $scheme = $parts['scheme'] ?? 'http';
+            $host = strtolower((string) ($parts['host'] ?? ''));
+            $port = isset($parts['port']) ? ':'.$parts['port'] : '';
+            $domain = strtolower((string) (config('app.storefront_domain') ?: 'sobatlokal.test'));
+
+            if ($host !== '' && str_ends_with($host, '.'.$domain)) {
+                $host = $domain;
+            }
+
+            $base = $host !== '' ? $scheme.'://'.$host.$port : $fallback;
+        }
+
+        $trimmed = ltrim($path, '/');
+
+        if ($trimmed === '') {
+            return $base.'/';
+        }
+
+        if (! str_contains($trimmed, '?') && ! str_contains($trimmed, '#')) {
+            $trimmed = rtrim($trimmed, '/');
+        }
+
+        return $base.'/'.$trimmed;
+    }
+}
+
+if (! function_exists('escape_like')) {
+    /**
+     * Escape karakter wildcard LIKE (\, %, _) sebelum dipakai di query SQL.
+     */
+    function escape_like(string $value): string
+    {
+        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
+    }
+}

@@ -6,26 +6,59 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $profile = $request->user()->profile()->firstOrFail();
 
-        return view('dashboard.products.index', [
-            'profile' => $profile,
-            'products' => $profile->products()->latest()->paginate(12),
+        $products = $profile->products()
+            ->latest()
+            ->paginate(12)
+            ->through(fn (Product $product) => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'price' => (int) $product->price,
+                'discount_price' => $product->discount_price ? (int) $product->discount_price : null,
+                'final_price' => (int) $product->final_price,
+                'is_promo' => (bool) $product->is_promo,
+                'description' => $product->description,
+                'image_url' => $product->image_url,
+                'stock' => $product->stock,
+                'sku' => $product->sku,
+                'unit' => $product->unit,
+            ]);
+
+        return Inertia::render('Dashboard/Products/Index', [
+            'profile' => [
+                'id' => $profile->id,
+                'slug' => $profile->slug,
+                'shop_name' => $profile->shop_name,
+                'is_open' => (bool) $profile->is_open,
+                'storefront_url' => storefront_url($profile),
+            ],
+            'products' => $products,
         ]);
     }
 
-    public function create(Request $request): View
+    public function create(Request $request): Response
     {
-        return view('dashboard.products.create', [
-            'profile' => $request->user()->profile()->firstOrFail(),
-            'product' => new Product,
+        $profile = $request->user()->profile()->firstOrFail();
+
+        return Inertia::render('Dashboard/Products/Form', [
+            'profile' => [
+                'id' => $profile->id,
+                'slug' => $profile->slug,
+                'shop_name' => $profile->shop_name,
+                'is_open' => (bool) $profile->is_open,
+                'category_label' => config('umkm.categories')[$profile->category]['label'] ?? 'Produk',
+            ],
+            'product' => null,
         ]);
     }
 
@@ -42,13 +75,32 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('status', 'Produk baru sudah tampil di etalase.');
     }
 
-    public function edit(Request $request, Product $product): View
+    public function edit(Request $request, Product $product): Response
     {
         $this->ensureOwned($request, $product);
+        $profile = $request->user()->profile()->firstOrFail();
 
-        return view('dashboard.products.edit', [
-            'profile' => $request->user()->profile()->firstOrFail(),
-            'product' => $product,
+        return Inertia::render('Dashboard/Products/Form', [
+            'profile' => [
+                'id' => $profile->id,
+                'slug' => $profile->slug,
+                'shop_name' => $profile->shop_name,
+                'is_open' => (bool) $profile->is_open,
+                'category_label' => config('umkm.categories')[$profile->category]['label'] ?? 'Produk',
+            ],
+            'product' => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'price' => (int) $product->price,
+                'discount_price' => $product->discount_price ? (int) $product->discount_price : null,
+                'final_price' => (int) $product->final_price,
+                'is_promo' => (bool) $product->is_promo,
+                'description' => $product->description,
+                'image_url' => $product->image_url,
+                'stock' => $product->stock,
+                'sku' => $product->sku,
+                'unit' => $product->unit,
+            ],
         ]);
     }
 
@@ -84,23 +136,42 @@ class ProductController extends Controller
      */
     private function validated(Request $request, ?Product $product = null): array
     {
+        $isPromo = $request->boolean('is_promo');
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'price' => ['required', 'integer', 'min:500', 'max:100000000'],
-            'discount_price' => ['nullable', 'integer', 'min:100', 'lt:price'],
+            'discount_price' => $isPromo
+                ? ['nullable', 'integer', 'min:100', 'lt:price']
+                : ['nullable'],
             'description' => ['nullable', 'string', 'max:300'],
+            'stock' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'sku' => [
+                'nullable', 'string', 'max:64',
+                Rule::unique('products', 'sku')
+                    ->where(fn ($query) => $query->where('umkm_id', $request->user()->profile()->value('id')))
+                    ->ignore($product?->id),
+            ],
+            'unit' => ['nullable', 'string', 'max:20'],
             'image' => [$product ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [], [
             'name' => 'nama produk',
             'price' => 'harga normal',
             'discount_price' => 'harga promo',
+            'stock' => 'stok',
+            'sku' => 'kode SKU',
+            'unit' => 'satuan',
             'image' => 'foto produk',
         ]);
 
-        if ($request->boolean('is_promo') && blank($data['discount_price'] ?? null)) {
+        if ($isPromo && blank($data['discount_price'] ?? null)) {
             throw ValidationException::withMessages([
                 'discount_price' => 'Isi harga promo supaya pembeli tahu potongannya.',
             ]);
+        }
+
+        if (! $isPromo) {
+            $data['discount_price'] = null;
         }
 
         unset($data['image']);
@@ -116,7 +187,7 @@ class ProductController extends Controller
 
     private function deleteImage(Product $product): void
     {
-        if ($product->image_path && ! str_starts_with($product->image_path, 'images/')) {
+        if ($product->image_path && ! str_starts_with(ltrim($product->image_path, '/'), 'images/')) {
             Storage::disk('public')->delete($product->image_path);
         }
     }

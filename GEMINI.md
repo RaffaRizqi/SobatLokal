@@ -28,10 +28,9 @@ Dokumen spesifikasi asli (jangan dihapus) ada di folder [`promt/`](./promt):
 ## 2. Stack Terkunci
 
 - PHP 8.2+ / Laravel 13
-- Blade + Tailwind CSS 4
-- Alpine.js + vanilla JS (tanpa React/Vue/Livewire)
+- Inertia.js + React + Tailwind CSS 4 (tanpa Vue/Livewire; template root di `resources/views/app.blade.php`)
 - MySQL untuk produksi; SQLite untuk pengembangan lokal
-- Vite untuk build asset
+- Vite untuk build asset (`resources/js/app.jsx`)
 - Gemini API (opsional, server-side saja)
 
 Jangan menambah framework frontend baru, microservice, atau template pihak ketiga.
@@ -74,12 +73,13 @@ app/
 config/umkm.php          kategori, tema, aksen, referensi poster
 resources/
   css/app.css            design token & komponen Tailwind
-  js/                    poster-studio.js, qr-card.js, app.js
+  js/
+    app.jsx              entry Inertia.js + React
+    Components/          AppLayout, DashboardLayout, Storefront themes, dll.
+    Pages/               Public/, Storefront/, Auth/, Dashboard/, Developer/
+    lib/                 favorites.js, format.js
   views/
-    directory/           beranda + direktori
-    storefront/themes/   hangat, minimalis, modern
-    dashboard/           index, products, reviews, settings, qr, poster
-    auth/
+    app.blade.php        root HTML shell untuk Inertia.js
 database/seeders/        UmkmDemoSeeder.php
 promt/                   dokumen spesifikasi asli
 public/images/seed/      foto demo UMKM
@@ -129,25 +129,39 @@ Jika mengubah prompt AI, perbarui juga `app/Services/AiPosterService.php` dan fa
 
 ## 8. Status & Pekerjaan Berikutnya
 
-Sudah selesai dan teruji: direktori + filter, etalase 3 tema, ulasan + balasan, auth demo, dashboard, produk CRUD, pengaturan/tema, QR, Poster Studio generate/publish, feature test, README.
+### Catatan UI/UX React — 15 Desember 2026
 
-Pembaruan UI: palet merah Nusantara (`#D92332`) dengan blush `#FEF2F2`, hijau hanya dipakai untuk status "Buka" (status "Tutup" merah), titik-titik kecil pada badge status dihapus, dan ikon sparkles/AI diganti ikon netral (image/package). Navigasi bawah muncul di mobile untuk halaman publik dan dashboard, kartu dibuat membulat, dan layout diuji tanpa overflow horizontal pada 360/390/430/768/1024/1280/1440/1920px.
+Perapihan terbaru mengikuti prototype `index.html` di root, dengan fokus pada pengalaman ponsel dan fondasi layout publik:
+
+- `resources/css/app.css`: `.section` kini memakai lebar maksimum 1440px dengan padding yang disesuaikan untuk ponsel, tablet, dan desktop. Motif batik latar dibuat lebih halus; safe area navigasi bawah tetap diperhitungkan.
+- `resources/js/Components/AppLayout.jsx`: header publik memakai permukaan putih seperti prototype, tinggi header diselaraskan, dan ruang bawah konten mengikuti safe area perangkat.
+- `resources/js/Pages/Public/Home.jsx`: hero dipadatkan untuk ponsel, kategori dan kontrol direktori memakai rail horizontal yang dapat digeser, kartu daftar usaha di ponsel memakai komposisi editorial dengan foto dominan, dan ajakan penjual diringkas. Direktori memakai filter di atas hasil untuk ponsel dan tablet; sidebar baru muncul pada layar lebar (`xl`).
+- Pola visual yang dipertahankan: crimson SobatLokal, motif batik tipis, kategori, rail UMKM baru, kartu direktori, serta bottom navigation pada ponsel.
+
+Verifikasi perubahan ini: `npm run build` berhasil. Beranda diperiksa langsung pada viewport 320px; tidak ditemukan overflow horizontal atau error konsol.
+
+Sudah selesai dan teruji: migrasi penuh ke **Inertia.js + React + Tailwind CSS 4**, direktori + filter provinsi/kota, normalisasi alamat, favorit (`localStorage` + sinkronisasi DB), etalase 3 tema (path `/toko/{slug}` + wildcard subdomain), ulasan + balasan, auth + 2 akun demo (`demo@sobatlokal.id` & `pembeli@sobatlokal.id`), dashboard UMKM, produk CRUD, pengaturan/tema, QR, Poster Studio generate/publish, panel developer (`/developer`, `dev@sobatlokal.id`), SEO/GEO (`/sitemap.xml`, `robots.txt`, `llms.txt`), dan 60 feature test (60 lulus, 979 assertion). `phpunit.xml` menyetel APP_KEY khusus testing; kunci tersebut tidak digunakan di produksi.
+
+Pembaruan UI: palet merah Nusantara (`#D92332`) dengan blush `#FEF2F2`, hijau hanya dipakai untuk status "Buka" (status "Tutup" merah), titik-titik kecil pada badge status dihapus, dan ikon memakai Lucide React. Navigasi bawah flush `md:hidden` muncul di mobile untuk halaman publik dan dashboard, kartu dibuat membulat, dan layout diuji tanpa overflow horizontal pada 390px, 768px, dan 1280px.
 
 Data demo tidak lagi terkunci di Bandung: 8 UMKM seed tersebar di Bandung, Jakarta, Surabaya, Yogyakarta, Surakarta, Semarang, Denpasar, dan Makassar. Helper `area_name()` dan fallback alamat memakai "Indonesia", bukan "Bandung".
 
-Langkah berikutnya: finalisasi konten demo, uji perangkat nyata, lalu deploy ke hosting (deadline 18 Desember 2026).
+### Prioritas pengumpulan Techcomfest 2027
 
-### Pekerjaan lanjutan (untuk sesi Gemini berikutnya)
+Rulebook yang diberikan menetapkan batas pengumpulan karya pada **18 Desember 2026 pukul 23.59 WIB**. Tanggal 17 Desember adalah batas pendaftaran gelombang II. Penilaian penyisihan: fungsionalitas/kinerja 30%, kesesuaian tema/solusi 25%, UI/UX/estetika 25%, dan video demo 20%.
 
-1. **Peran pengguna.** Saat ini hanya ada dua peran nyata: pemilik UMKM (`users` + `umkm_profiles`) dan pembeli anonim (favorit/ulasan disimpan di perangkat). Belum ada peran developer/admin. Jika diminta, tambahkan kolom `role` pada `users` (`umkm`, `pembeli`, `developer`), middleware otorisasi, dan panel developer untuk moderasi UMKM serta statistik platform. Jangan mengubah alur demo `GET /masuk-demo` tanpa memperbarui semua feature test.
-2. **Skala nasional.** Seed multi-kota sudah ada; pekerjaan lanjutan: filter kota/provinsi di direktori, pencarian berbasis koordinat lintas kota, dan normalisasi alamat (jalan, kecamatan, kota, provinsi).
-3. **Konten.** Ganti foto seed Bandung-spesifik bila perlu, dan pastikan copy tidak menyebut satu kota saja.
-4. **Favorit.** Masih `localStorage`; jika ingin sinkron antar perangkat, perlu tabel `favorites` + migrasi (belum dikerjakan).
+Sebelum submit, pastikan tersedia tiga tautan yang bisa dibuka juri: web publik yang di-hosting, repository GitHub, dan video demo Google Drive dengan akses Viewer. Belum ada bukti deployment publik atau video demo pada checkout ini. Repo terhubung ke `origin`, tetapi perubahan migrasi React masih tersebar sebagai perubahan lokal yang belum dikomit.
+
+Rekomendasi produk untuk demo: mulai dari masalah pembeli yang sulit menemukan usaha sekitar, tunjukkan pencarian/filter lalu satu etalase dan pemesanan; lanjutkan dari sisi pemilik dengan onboarding, ubah produk/promo, buat poster lokal, lalu tunjukkan analitik yang membantu keputusan. Jelaskan manfaat tiap langkah terhadap jangkauan pasar dan waktu promosi. Hindari iklan atau promosi di luar fungsi inti platform; promo UMKM merupakan fitur utama yang sesuai tema.
+
+Dokumen `Dokumentasi Konsep & Teknis Aplikasi Web UMKM - Techcomfest 2027.pdf` yang dirujuk di Downloads hanya berisi satu halaman tanpa teks isi. Untuk keputusan produk, gunakan `promt/PRD.md`, `promt/Desaind.md`, `promt/rules.md`, dan rulebook Techcomfest yang diberikan.
+
+Langkah rilis berikutnya: pastikan MySQL produksi, `APP_STOREFRONT_DOMAIN` serta wildcard DNS/SSL bila memakai subdomain, nonaktifkan akun demo di produksi, deploy dengan `APP_DEBUG=false`, lalu verifikasi alur pembeli dan penjual di domain publik. Aktifkan `GEMINI_API_KEY` hanya jika mode AI benar-benar diperlukan; fallback lokal sudah menjadi jalur demo.
 
 ## 9. Konvensi Kerja
 
 - Bahasa komentar kode: Indonesia singkat atau Inggris teknis; konsisten dengan file sekitar.
-- Gunakan helper yang ada (`rupiah`, `media_url`, `area_name`) daripada menduplikasi logika.
-- Utamakan Blade + Tailwind; jangan menambah dependensi tanpa alasan kuat.
+- Gunakan helper yang ada (`rupiah`, `media_url`, `area_name`, `storefront_url`) daripada menduplikasi logika.
+- Utamakan React (Inertia.js) + Tailwind CSS 4; jangan menambah dependensi tanpa alasan kuat.
 - Setiap perubahan UI harus dicek di minimal 390px dan 1280px, tanpa error console, tanpa tautan mati.
 - Jangan mengubah data seed menjadi nama/angka fiktif yang tidak realistis; gunakan UMKM Indonesia yang masuk akal.

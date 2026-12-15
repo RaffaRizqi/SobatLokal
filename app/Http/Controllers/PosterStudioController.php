@@ -10,19 +10,45 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class PosterStudioController extends Controller
 {
-    public function index(Request $request, AiPosterService $ai): View
+    public function index(Request $request, AiPosterService $ai): Response
     {
         $profile = $request->user()->profile()->firstOrFail();
 
-        return view('dashboard.poster-studio', [
-            'profile' => $profile,
-            'refs' => config('umkm.poster_refs'),
-            'products' => $profile->products()->latest()->get(),
-            'posters' => $profile->posters()->latest()->take(4)->get(),
+        $refs = collect(config('umkm.poster_refs'))
+            ->map(fn (array $ref, string $key) => [
+                'key' => $key,
+                'label' => $ref['label'],
+                'desc' => $ref['desc'],
+                'image_url' => asset($ref['file']),
+            ])
+            ->values();
+
+        return Inertia::render('Dashboard/PosterStudio', [
+            'profile' => [
+                'id' => $profile->id,
+                'slug' => $profile->slug,
+                'shop_name' => $profile->shop_name,
+                'accent_color' => $profile->accent_color,
+                'is_open' => (bool) $profile->is_open,
+                'storefront_url' => storefront_url($profile),
+            ],
+            'refs' => $refs,
+            'products' => $profile->products()->latest()->get()->map(fn ($product) => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'price_text' => rupiah($product->final_price),
+            ])->values(),
+            'posters' => $profile->posters()->latest()->take(4)->get()->map(fn (PosterBlog $poster) => [
+                'id' => $poster->id,
+                'title' => $poster->title,
+                'image_url' => $poster->image_url,
+                'created_at_label' => $poster->created_at?->translatedFormat('j M Y'),
+            ])->values(),
             'aiReady' => $ai->isConfigured(),
             'today' => now()->translatedFormat('j F Y'),
         ]);
@@ -113,7 +139,12 @@ class PosterStudioController extends Controller
             throw ValidationException::withMessages(['poster_image' => 'Ukuran poster terlalu besar. Coba tanpa foto beresolusi tinggi.']);
         }
 
-        $ext = $match[1] === 'jpeg' ? 'jpg' : 'png';
+        $info = @getimagesizefromstring($binary);
+        if ($info === false || ! in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) {
+            throw ValidationException::withMessages(['poster_image' => 'File poster bukan gambar PNG atau JPEG yang valid.']);
+        }
+
+        $ext = $info[2] === IMAGETYPE_JPEG ? 'jpg' : 'png';
         $path = 'posters/'.Str::slug($profile->shop_name).'-'.time().'.'.$ext;
         Storage::disk('public')->put($path, $binary);
 
@@ -136,7 +167,10 @@ class PosterStudioController extends Controller
         $profile = $request->user()->profile()->firstOrFail();
         abort_if($poster->umkm_id !== $profile->id, 403);
 
-        Storage::disk('public')->delete($poster->poster_image_path);
+        if ($poster->poster_image_path && ! str_starts_with(ltrim($poster->poster_image_path, '/'), 'images/')) {
+            Storage::disk('public')->delete($poster->poster_image_path);
+        }
+
         $poster->delete();
 
         return back()->with('status', 'Poster sudah dihapus dari galeri.');

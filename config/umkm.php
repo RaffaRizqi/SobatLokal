@@ -40,6 +40,11 @@ return [
             'desc' => 'Header gelap dan aksen tegas. Cocok untuk produk kreatif.',
             'swatch' => ['#0F172A', '#D92332', '#FACC15'],
         ],
+        'editorial' => [
+            'label' => 'Editorial Nusantara',
+            'desc' => 'Gaya majalah hangat dengan tipografi tegas. Cocok untuk fesyen & kerajinan.',
+            'swatch' => ['#FAF7F2', '#9F1239', '#18181B'],
+        ],
     ],
 
     'accents' => [

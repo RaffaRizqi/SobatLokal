@@ -6,8 +6,8 @@ use App\Models\Review;
 use App\Models\UmkmProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ReviewController extends Controller
 {
@@ -25,24 +25,44 @@ class ReviewController extends Controller
 
         $umkm->reviews()->create($data);
 
+        $target = $request->routeIs('storefront.subdomain*')
+            ? route('storefront.subdomain', $umkm)
+            : route('storefront', $umkm);
+
         return redirect()
-            ->to(route('storefront', $umkm).'#ulasan')
+            ->to($target.'#ulasan')
             ->with('review_status', 'Terima kasih! Ulasanmu sudah tampil di etalase '.$umkm->shop_name.'.');
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $profile = $request->user()->profile()->firstOrFail();
 
         $reviews = $profile->reviews()
             ->orderByRaw('seller_reply IS NULL DESC')
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->through(fn (Review $review) => [
+                'id' => $review->id,
+                'reviewer_name' => $review->reviewer_name,
+                'rating' => (int) $review->rating,
+                'comment' => $review->comment,
+                'seller_reply' => $review->seller_reply,
+                'created_at_label' => $review->created_at?->translatedFormat('j F Y'),
+                'replied_at_label' => $review->replied_at?->translatedFormat('j M Y'),
+            ]);
 
-        return view('dashboard.reviews', [
-            'profile' => $profile,
+        $average = $profile->reviews()->avg('rating');
+
+        return Inertia::render('Dashboard/Reviews', [
+            'profile' => [
+                'id' => $profile->id,
+                'slug' => $profile->slug,
+                'shop_name' => $profile->shop_name,
+                'is_open' => (bool) $profile->is_open,
+            ],
             'reviews' => $reviews,
-            'average' => $profile->reviews()->avg('rating'),
+            'average' => $average !== null ? (float) $average : null,
             'unanswered' => $profile->reviews()->whereNull('seller_reply')->count(),
         ]);
     }
