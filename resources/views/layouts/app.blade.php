@@ -56,7 +56,7 @@
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink sm:block">Masuk</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar gratis</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Tambah UMKM</a>
                 @endauth
 
                 <button type="button" @click="open = !open" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink lg:hidden" :aria-expanded="open" aria-label="Buka menu">
@@ -76,7 +76,7 @@
                     <a href="{{ route('dashboard') }}" class="btn btn-primary">Buka dashboard</a>
                 @else
                     <a href="{{ route('login') }}" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Masuk ke akun</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary mt-1">Daftar gratis</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary mt-1">Tambah UMKM</a>
                 @endauth
             </div>
         </div>
