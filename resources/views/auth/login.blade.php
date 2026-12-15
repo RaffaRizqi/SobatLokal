@@ -54,7 +54,6 @@
     </div>
 
     <a href="{{ route('demo') }}" class="btn btn-outline w-full">
-        <x-icon name="sparkles" class="h-4 w-4 text-brand" />
         Coba akun demo tanpa daftar
     </a>
     <p class="mt-2 text-center text-[11px] text-muted">Langsung masuk sebagai Kopi Sudut Gang dengan data contoh.</p>

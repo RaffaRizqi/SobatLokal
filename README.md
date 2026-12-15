@@ -2,7 +2,7 @@
 
 Direktori UMKM lokal, etalase digital instan, dan Poster Studio dalam satu aplikasi. Dibuat untuk **Techcomfest 2027 — Sub-Tema 2: Ekonomi & Pemberdayaan Digital**.
 
-Pembeli bisa menemukan warung, jasa, dan kerajinan di sekitar Bandung, melihat katalog dan promo, lalu memesan langsung lewat WhatsApp. Pemilik usaha mendapat etalase sendiri dalam hitungan menit, lengkap dengan poster promosi dan caption siap unggah.
+Pembeli bisa menemukan warung, jasa, dan kerajinan dari berbagai kota di Indonesia, melihat katalog dan promo, lalu memesan langsung lewat WhatsApp. Pemilik usaha mendapat etalase sendiri dalam hitungan menit, lengkap dengan poster promosi dan caption siap unggah.
 
 ## Fitur
 

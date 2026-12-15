@@ -131,9 +131,18 @@ Jika mengubah prompt AI, perbarui juga `app/Services/AiPosterService.php` dan fa
 
 Sudah selesai dan teruji: direktori + filter, etalase 3 tema, ulasan + balasan, auth demo, dashboard, produk CRUD, pengaturan/tema, QR, Poster Studio generate/publish, feature test, README.
 
-Pembaruan UI: palet merah Nusantara (`#D92332`) dengan blush `#FEF2F2`, seluruh aksen hijau dihapus, navigasi bawah muncul di mobile untuk halaman publik dan dashboard, kartu dibuat membulat, dan layout diuji tanpa overflow horizontal pada 360/390/430/768/1280/1440px.
+Pembaruan UI: palet merah Nusantara (`#D92332`) dengan blush `#FEF2F2`, hijau hanya dipakai untuk status "Buka" (status "Tutup" merah), titik-titik kecil pada badge status dihapus, dan ikon sparkles/AI diganti ikon netral (image/package). Navigasi bawah muncul di mobile untuk halaman publik dan dashboard, kartu dibuat membulat, dan layout diuji tanpa overflow horizontal pada 360/390/430/768/1024/1280/1440/1920px.
+
+Data demo tidak lagi terkunci di Bandung: 8 UMKM seed tersebar di Bandung, Jakarta, Surabaya, Yogyakarta, Surakarta, Semarang, Denpasar, dan Makassar. Helper `area_name()` dan fallback alamat memakai "Indonesia", bukan "Bandung".
 
 Langkah berikutnya: finalisasi konten demo, uji perangkat nyata, lalu deploy ke hosting (deadline 18 Desember 2026).
+
+### Pekerjaan lanjutan (untuk sesi Gemini berikutnya)
+
+1. **Peran pengguna.** Saat ini hanya ada dua peran nyata: pemilik UMKM (`users` + `umkm_profiles`) dan pembeli anonim (favorit/ulasan disimpan di perangkat). Belum ada peran developer/admin. Jika diminta, tambahkan kolom `role` pada `users` (`umkm`, `pembeli`, `developer`), middleware otorisasi, dan panel developer untuk moderasi UMKM serta statistik platform. Jangan mengubah alur demo `GET /masuk-demo` tanpa memperbarui semua feature test.
+2. **Skala nasional.** Seed multi-kota sudah ada; pekerjaan lanjutan: filter kota/provinsi di direktori, pencarian berbasis koordinat lintas kota, dan normalisasi alamat (jalan, kecamatan, kota, provinsi).
+3. **Konten.** Ganti foto seed Bandung-spesifik bila perlu, dan pastikan copy tidak menyebut satu kota saja.
+4. **Favorit.** Masih `localStorage`; jika ingin sinkron antar perangkat, perlu tabel `favorites` + migrasi (belum dikerjakan).
 
 ## 9. Konvensi Kerja
 

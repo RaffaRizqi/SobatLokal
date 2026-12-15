@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $umkm->shop_name }} — {{ config('umkm.categories')[$umkm->category]['label'] ?? 'UMKM' }} di {{ Str::afterLast($umkm->address ?: 'Bandung', ', ') }} | SobatLokal</title>
-    <meta name="description" content="{{ Str::limit($umkm->description ?: $umkm->shop_name.' di '.($umkm->address ?: 'Bandung').'. Lihat katalog, promo, dan pesan langsung lewat WhatsApp.', 155) }}">
+    <title>{{ $umkm->shop_name }} — {{ config('umkm.categories')[$umkm->category]['label'] ?? 'UMKM' }} di {{ Str::afterLast($umkm->address ?: 'Indonesia', ', ') }} | SobatLokal</title>
+    <meta name="description" content="{{ Str::limit($umkm->description ?: $umkm->shop_name.' di '.($umkm->address ?: 'Indonesia').'. Lihat katalog, promo, dan pesan langsung lewat WhatsApp.', 155) }}">
     <meta name="theme-color" content="{{ $umkm->accent_color }}">
     <link rel="canonical" href="{{ route('storefront', $umkm) }}">
     <meta property="og:type" content="business.business">

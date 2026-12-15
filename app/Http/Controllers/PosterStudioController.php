@@ -62,7 +62,7 @@ class PosterStudioController extends Controller
             'product_name' => $validated['product_name'],
             'price_text' => $validated['price_text'],
             'notes' => $validated['notes'] ?? '',
-            'address' => $profile->address ?: 'Bandung',
+            'address' => $profile->address ?: 'Indonesia',
             'category' => $profile->category,
         ];
 

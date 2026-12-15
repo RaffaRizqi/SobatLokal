@@ -26,7 +26,7 @@
             Favorit
         </a>
         <a href="{{ auth()->check() ? route('poster.index') : route('home').'#poster-studio' }}" class="bottom-nav-link">
-            <x-icon name="sparkles" class="h-[21px] w-[21px]" />
+            <x-icon name="image" class="h-[21px] w-[21px]" />
             Poster AI
         </a>
         @auth

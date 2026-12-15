@@ -74,7 +74,7 @@
 
                     <div>
                         <label for="address" class="label">Alamat</label>
-                        <input id="address" name="address" type="text" value="{{ old('address', $profile->address) }}" maxlength="200" class="field" placeholder="Jl. Contoh No. 12, Bandung">
+                        <input id="address" name="address" type="text" value="{{ old('address', $profile->address) }}" maxlength="200" class="field" placeholder="Jl. Contoh No. 12, Kota Anda">
                     </div>
                 </div>
             </div>

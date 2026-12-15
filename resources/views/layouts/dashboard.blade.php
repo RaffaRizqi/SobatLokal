@@ -32,8 +32,7 @@
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{{ initials($profile->shop_name) }}</span>
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-semibold leading-tight">{{ $profile->shop_name }}</p>
-                                <p class="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $profile->is_open ? 'bg-emerald-600' : 'bg-red-500' }}"></span>
+                                <p class="mt-0.5 flex items-center gap-1.5 text-[11px]">
                                     <span class="{{ $profile->is_open ? 'text-emerald-700' : 'text-red-600' }}">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</span>
                                 </p>
                             </div>

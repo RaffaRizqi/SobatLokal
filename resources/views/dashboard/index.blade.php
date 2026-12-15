@@ -184,7 +184,7 @@
                         <x-icon name="chevron-right" class="ml-auto h-4 w-4 text-muted" />
                     </a>
                     <a href="{{ route('poster.index') }}" class="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-canvas hover:text-ink">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-canvas text-ink"><x-icon name="sparkles" class="h-4 w-4" /></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-canvas text-ink"><x-icon name="image" class="h-4 w-4" /></span>
                         Buat poster promosi
                         <x-icon name="chevron-right" class="ml-auto h-4 w-4 text-muted" />
                     </a>

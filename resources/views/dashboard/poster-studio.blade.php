@@ -18,15 +18,9 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 @if ($aiReady)
-                    <span class="badge badge-open">
-                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-                        AI aktif
-                    </span>
+                    <span class="badge badge-open">AI aktif</span>
                 @else
-                    <span class="badge bg-canvas text-muted">
-                        <span class="h-1.5 w-1.5 rounded-full bg-promo"></span>
-                        Mode lokal
-                    </span>
+                    <span class="badge bg-canvas text-muted">Mode lokal</span>
                 @endif
                 <span class="text-xs text-muted">{{ $today }}</span>
             </div>
@@ -221,7 +215,6 @@
                             </div>
 
                             <button type="submit" class="btn btn-primary w-full">
-                                <x-icon name="sparkles" class="h-4 w-4" />
                                 Terbitkan poster
                             </button>
                         </form>
@@ -260,7 +253,7 @@
                             <canvas id="poster-canvas" width="1080" height="1350" class="hidden h-full w-full object-contain"></canvas>
                             <div id="ps-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
                                 <span class="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70">
-                                    <x-icon name="sparkles" class="h-5 w-5" />
+                                    <x-icon name="image" class="h-5 w-5" />
                                 </span>
                                 <p class="font-display text-sm font-bold text-white/90">Pratinjau poster</p>
                                 <p class="max-w-[220px] text-[11px] leading-relaxed text-white/50">Pilih gaya dan masukkan foto produk. Hasilnya akan tampil di sini sebelum diterbitkan.</p>

@@ -33,9 +33,8 @@
                 </div>
 
                 <div class="flex items-center gap-3 text-xs text-white/50">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-                        Dipakai UMKM di Bandung
+                    <span class="inline-flex items-center rounded-full border border-white/15 px-3 py-1.5">
+                        Dipakai UMKM di seluruh Indonesia
                     </span>
                     <span>Techcomfest 2027</span>
                 </div>

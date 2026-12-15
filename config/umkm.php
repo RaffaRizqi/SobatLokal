@@ -9,7 +9,7 @@ return [
         ],
         'kerajinan' => [
             'label' => 'Kerajinan Tangan',
-            'icon' => 'sparkles',
+            'icon' => 'package',
             'desc' => 'Rajutan, anyaman, souvenir, dan karya tangan.',
         ],
         'fesyen' => [

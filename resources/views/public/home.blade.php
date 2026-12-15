@@ -120,7 +120,6 @@
 
                         <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
                             <a href="{{ auth()->check() ? route('poster.index') : route('demo') }}" class="flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-brand transition-colors hover:bg-brand-soft sm:text-sm">
-                                <x-icon name="sparkles" class="h-4 w-4" />
                                 Buat Poster AI
                             </a>
                             <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/15 sm:text-sm">
@@ -217,7 +216,7 @@
                                 </div>
                                 <p class="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted">
                                     <x-icon name="map-pin" class="h-3 w-3 shrink-0" />
-                                    {{ area_name($shop->address) ?: 'Bandung' }}
+                                    {{ area_name($shop->address) ?: 'Indonesia' }}
                                 </p>
                                 <div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
                                     <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{{ $categories[$shop->category]['label'] ?? ucfirst($shop->category) }}</span>
@@ -740,7 +739,6 @@
                     </li>
                 </ul>
                 <a href="{{ auth()->check() ? route('poster.index') : route('demo') }}" class="btn btn-primary mt-7">
-                    <x-icon name="sparkles" class="h-4 w-4" />
                     Coba buat poster
                 </a>
             </div>

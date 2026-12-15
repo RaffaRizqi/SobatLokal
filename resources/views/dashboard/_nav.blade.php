@@ -3,7 +3,7 @@
         ['route' => 'dashboard', 'active' => request()->routeIs('dashboard'), 'icon' => 'layout', 'label' => 'Ringkasan'],
         ['route' => 'products.index', 'active' => request()->routeIs('products.*'), 'icon' => 'package', 'label' => 'Produk & promo'],
         ['route' => 'reviews.index', 'active' => request()->routeIs('reviews.*'), 'icon' => 'message', 'label' => 'Ulasan pembeli'],
-        ['route' => 'poster.index', 'active' => request()->routeIs('poster.*'), 'icon' => 'sparkles', 'label' => 'Poster Studio'],
+        ['route' => 'poster.index', 'active' => request()->routeIs('poster.*'), 'icon' => 'image', 'label' => 'Poster Studio'],
         ['route' => 'settings.edit', 'active' => request()->routeIs('settings.edit'), 'icon' => 'settings', 'label' => 'Pengaturan toko'],
         ['route' => 'settings.qr', 'active' => request()->routeIs('settings.qr'), 'icon' => 'qr', 'label' => 'Kartu QR'],
     ];

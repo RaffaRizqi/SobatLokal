@@ -64,7 +64,7 @@
                 </div>
 
                 <div class="flex items-center justify-between border-t border-line px-6 py-3">
-                    <span class="text-[9px] uppercase tracking-[0.14em] text-muted">{{ $profile->address ? \Illuminate\Support\Str::limit($profile->address, 34) : 'Bandung, Jawa Barat' }}</span>
+                    <span class="text-[9px] uppercase tracking-[0.14em] text-muted">{{ $profile->address ? \Illuminate\Support\Str::limit($profile->address, 34) : 'Indonesia' }}</span>
                     <span class="text-[9px] font-semibold text-brand">sobatlokal.id</span>
                 </div>
             </div>

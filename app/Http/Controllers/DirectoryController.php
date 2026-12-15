@@ -32,7 +32,7 @@ class DirectoryController extends Controller
                     'name' => $shop->shop_name,
                     'url' => route('storefront', $shop),
                     'category' => $categories[$shop->category]['label'] ?? ucfirst($shop->category),
-                    'area' => area_name($shop->address) ?: 'Bandung',
+                    'area' => area_name($shop->address) ?: 'Indonesia',
                     'image' => $shop->coverImage() ?? asset('images/seed/hero-warung.jpg'),
                     'rating' => $shop->averageRating(),
                     'reviews' => $shop->reviews_count,

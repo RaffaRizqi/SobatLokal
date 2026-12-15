@@ -37,10 +37,10 @@ if (! function_exists('area_name')) {
         $parts = array_values(array_filter(array_map('trim', explode(',', (string) $address))));
 
         if ($parts === []) {
-            return 'Bandung';
+            return 'Indonesia';
         }
 
-        $cities = ['bandung', 'cimahi', 'jakarta', 'bogor', 'depok', 'bekasi', 'tangerang', 'surabaya', 'yogyakarta', 'semarang', 'solo', 'malang'];
+        $cities = ['bandung', 'cimahi', 'jakarta', 'bogor', 'depok', 'bekasi', 'tangerang', 'surabaya', 'yogyakarta', 'semarang', 'surakarta', 'solo', 'malang', 'makassar', 'denpasar', 'medan', 'palembang', 'balikpapan', 'samarinda', 'banjarmasin', 'manado', 'padang', 'pekanbaru', 'bandar lampung', 'mataram', 'kupang', 'ambon', 'jayapura', 'pontianak', 'batam', 'cirebon', 'pekalongan', 'sleman', 'bantul', 'badung', 'gianyar'];
         $last = end($parts);
 
         if (count($parts) > 1 && in_array(strtolower($last), $cities, true)) {
@@ -50,7 +50,7 @@ if (! function_exists('area_name')) {
         $last = preg_replace('/^jl\.?\s*/i', '', $last) ?? $last;
         $last = preg_replace('/\bno\.?\s*\d+.*$/i', '', $last) ?? $last;
 
-        return \Illuminate\Support\Str::title(trim($last)) ?: 'Bandung';
+        return \Illuminate\Support\Str::title(trim($last)) ?: 'Indonesia';
     }
 }
 

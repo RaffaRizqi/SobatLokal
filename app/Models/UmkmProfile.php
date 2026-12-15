@@ -110,7 +110,7 @@ class UmkmProfile extends Model
             return 'https://maps.google.com/maps?q='.$this->lat.','.$this->lng.'&z=16&output=embed';
         }
 
-        return 'https://maps.google.com/maps?q='.rawurlencode(($this->address ?? '').' Bandung').'&z=15&output=embed';
+        return 'https://maps.google.com/maps?q='.rawurlencode($this->address ?: 'Indonesia').'&z=15&output=embed';
     }
 
     public function averageRating(): ?float
