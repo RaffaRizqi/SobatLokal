@@ -82,6 +82,66 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    Alpine.store('favorit', {
+        items: [],
+        init() {
+            try {
+                const stored = JSON.parse(localStorage.getItem('sobatlokal:favorit') || '[]');
+                this.items = Array.isArray(stored)
+                    ? stored.filter((slug) => typeof slug === 'string' && slug.length > 0)
+                    : [];
+            } catch {
+                this.items = [];
+            }
+        },
+        has(slug) {
+            return this.items.includes(slug);
+        },
+        toggle(slug) {
+            if (!slug) return;
+            this.items = this.has(slug)
+                ? this.items.filter((item) => item !== slug)
+                : [...this.items, slug];
+            this.persist();
+        },
+        remove(slug) {
+            this.items = this.items.filter((item) => item !== slug);
+            this.persist();
+        },
+        clear() {
+            this.items = [];
+            this.persist();
+        },
+        persist() {
+            try {
+                localStorage.setItem('sobatlokal:favorit', JSON.stringify(this.items));
+            } catch {
+                /* penyimpanan browser penuh atau diblokir */
+            }
+        },
+    });
+
+    Alpine.data('favoritPage', (shops = []) => ({
+        shops,
+        query: '',
+        get saved() {
+            const favorite = Alpine.store('favorit');
+            const list = this.shops.filter((shop) => favorite.has(shop.slug));
+            const keyword = this.query.trim().toLowerCase();
+            if (!keyword) return list;
+
+            return list.filter((shop) =>
+                [shop.name, shop.category, shop.area].join(' ').toLowerCase().includes(keyword),
+            );
+        },
+        get total() {
+            return this.shops.filter((shop) => Alpine.store('favorit').has(shop.slug)).length;
+        },
+        clearAll() {
+            Alpine.store('favorit').clear();
+        },
+    }));
+
     Alpine.data('themePicker', (initial) => ({
         selected: initial,
         choose(value) {

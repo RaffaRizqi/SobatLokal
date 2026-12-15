@@ -9,6 +9,7 @@ SobatLokal adalah aplikasi web untuk lomba **Techcomfest 2027** dengan tema digi
 Fitur inti yang sudah berjalan:
 
 - Direktori UMKM publik: pencarian, filter kategori, filter "Lagi Promo", filter "Sedang Buka", ranking cold-start.
+- Favorit pembeli: tombol hati di kartu UMKM, tersimpan di `localStorage` (`sobatlokal:favorit`), halaman `/favorit`, tanpa tabel database.
 - Etalase instan `/toko/{slug}` dengan 3 preset tema: `hangat`, `minimalis`, `modern`.
 - Katalog produk + promo, tautan WhatsApp, tautan rute Google Maps.
 - Ulasan pengunjung (1 ulasan per perangkat lewat localStorage) + balasan penjual.
@@ -91,6 +92,8 @@ tests/Feature/SobatLokalTest.php
 Arah: **mobile-first, editorial, hangat, manusiawi, rapi**. Referensi visual terbaru adalah mockup aplikasi SobatLokal: latar off-white/putih, aksen merah Nusantara, kartu membulat, tipografi tegas, navigasi bawah di mobile. Prototype HTML desainer ada di branch `desain` (`index.html`): hero panel crimson bergradien dengan pencarian di dalam hero + kartu fitur kaca, kategori horizontal ikon+teks, rail "UMKM baru buka", lalu grid 12 kolom berisi kartu promo (8 kolom) dan kartu peta (4 kolom).
 
 - Komponen kunci home: `.bg-batik-crimson` (gradien merah + motif lingkaran), `.map-art`/`.map-pin` untuk peta stilasi, `.section` fluid tanpa max-width.
+- Navigasi desktop mengikuti prototype: Beranda · Jelajah UMKM · Favorit · Halaman Toko · AI Poster Studio. Bottom nav mobile: Beranda, Jelajah, Favorit (tombol tengah + hitungan), Poster AI, Masuk/Akun.
+- Label kategori mengikuti prototype: Makanan & Minuman, Kerajinan Tangan, Fashion & Aksesoris, Jasa & Lainnya (key config tetap `kuliner`, `kerajinan`, `fesyen`, `jasa`).
 - Palet utama: off-white `#FAF9F6` / putih, tinta `#18181B`, merah brand `#D92332` (hover `#B91C1C`), blush `#FEF2F2`, amber `#F59E0B` untuk rating/promo.
 - **Jangan memakai hijau/jade/emerald sebagai aksen status, tombol, dot, badge, atau ilustrasi.** Status buka memakai merah/amber/ink, bukan bulatan hijau.
 - Jangan memakai gradien neon ungu/biru, glassmorphism berlebihan, emoji bertebaran, atau ilustrasi 3D generik.

@@ -196,40 +196,43 @@
                         $promo = $shop->promoProduct();
                         $rating = $shop->averageRating();
                     @endphp
-                    <a href="{{ route('storefront', $shop) }}" style="--reveal-delay: {{ $loop->index * 60 }}ms" data-reveal class="card-lift group flex flex-col overflow-hidden rounded-[20px] border border-line bg-white">
-                        <div class="relative aspect-[16/10] overflow-hidden bg-canvas">
-                            <img src="{{ $shop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="{{ $shop->shop_name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy">
-                            <span class="absolute left-3 top-3 badge badge-new">Baru</span>
-                            @if ($promo)
-                                <span class="absolute right-3 top-3 badge badge-promo">Promo</span>
-                            @endif
-                        </div>
-                        <div class="flex flex-1 flex-col p-4">
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 class="min-w-0 truncate font-display text-sm font-bold group-hover:text-brand">{{ $shop->shop_name }}</h3>
-                                @if ($rating)
-                                    <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink">
-                                        <x-icon name="star" class="h-3 w-3 text-amber-500" />
-                                        {{ number_format($rating, 1, ',', '.') }}
-                                    </span>
-                                @endif
-                            </div>
-                            <p class="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted">
-                                <x-icon name="map-pin" class="h-3 w-3 shrink-0" />
-                                {{ area_name($shop->address) ?: 'Bandung' }}
-                            </p>
-                            <div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{{ $shop->category }}</span>
+                    <article class="card-lift group relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-white">
+                        <a href="{{ route('storefront', $shop) }}" style="--reveal-delay: {{ $loop->index * 60 }}ms" data-reveal class="flex h-full flex-col">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-canvas">
+                                <img src="{{ $shop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="{{ $shop->shop_name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy">
+                                <span class="absolute left-3 top-3 badge badge-new">Baru</span>
                                 @if ($promo)
-                                    <span class="text-sm font-bold tabular-nums text-brand">{{ rupiah($promo->final_price) }}</span>
-                                @else
-                                    <span class="text-[11px] font-semibold {{ $shop->is_open ? 'text-brand' : 'text-muted' }}">
-                                        {{ $shop->is_open ? 'Buka' : 'Tutup' }}
-                                    </span>
+                                    <span class="absolute bottom-3 right-3 badge badge-promo">Promo</span>
                                 @endif
                             </div>
-                        </div>
-                    </a>
+                            <div class="flex flex-1 flex-col p-4">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="min-w-0 truncate font-display text-sm font-bold group-hover:text-brand">{{ $shop->shop_name }}</h3>
+                                    @if ($rating)
+                                        <span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink">
+                                            <x-icon name="star" class="h-3 w-3 text-amber-500" />
+                                            {{ number_format($rating, 1, ',', '.') }}
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted">
+                                    <x-icon name="map-pin" class="h-3 w-3 shrink-0" />
+                                    {{ area_name($shop->address) ?: 'Bandung' }}
+                                </p>
+                                <div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
+                                    <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{{ $categories[$shop->category]['label'] ?? ucfirst($shop->category) }}</span>
+                                    @if ($promo)
+                                        <span class="text-sm font-bold tabular-nums text-brand">{{ rupiah($promo->final_price) }}</span>
+                                    @else
+                                        <span class="text-[11px] font-semibold {{ $shop->is_open ? 'text-brand' : 'text-muted' }}">
+                                            {{ $shop->is_open ? 'Buka' : 'Tutup' }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        </a>
+                        <x-favorit-button :slug="$shop->slug" :name="$shop->shop_name" class="absolute right-3 top-3 z-10" />
+                    </article>
                 @endforeach
             </div>
         </section>
@@ -509,7 +512,7 @@
                         $rating = $shop->averageRating();
                         $discount = $promo && $promo->discount_price ? round((1 - $promo->discount_price / $promo->price) * 100) : null;
                     @endphp
-                    <article data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms" class="card-lift group overflow-hidden rounded-[20px] border border-line bg-white shadow-soft">
+                    <article data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms" class="card-lift group relative overflow-hidden rounded-[20px] border border-line bg-white shadow-soft">
                         <a href="{{ route('storefront', $shop) }}" class="block">
                             <div class="relative overflow-hidden bg-white">
                                 <img
@@ -518,13 +521,13 @@
                                     class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                                     loading="lazy"
                                 >
-                                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                                <div class="absolute left-3 top-3 flex max-w-[calc(100%-4rem)] flex-wrap gap-1.5">
                                     <span class="badge bg-white/95 text-ink shadow-sm">{{ $categories[$shop->category]['label'] ?? ucfirst($shop->category) }}</span>
                                     @if ($shop->isNew())
                                         <span class="badge badge-new">Baru</span>
                                     @endif
                                 </div>
-                                <span class="absolute right-3 top-3 badge {{ $shop->is_open ? 'bg-white/95 text-brand' : 'bg-white/95 text-red-700' }} shadow-sm">
+                                <span class="absolute bottom-3 right-3 badge {{ $shop->is_open ? 'bg-white/95 text-brand' : 'bg-white/95 text-red-700' }} shadow-sm">
                                     <span class="h-1.5 w-1.5 rounded-full {{ $shop->is_open ? 'bg-brand' : 'bg-red-600' }}"></span>
                                     {{ $shop->is_open ? 'Buka' : 'Tutup' }}
                                 </span>
@@ -587,6 +590,7 @@
                                 </div>
                             </div>
                         </a>
+                        <x-favorit-button :slug="$shop->slug" :name="$shop->shop_name" class="absolute right-3 top-3 z-10" />
                     </article>
                 @endforeach
             </div>

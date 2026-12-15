@@ -3,24 +3,24 @@
 return [
     'categories' => [
         'kuliner' => [
-            'label' => 'Kuliner',
+            'label' => 'Makanan & Minuman',
             'icon' => 'bowl',
             'desc' => 'Warung, kafe, jajanan, dan katering rumahan.',
         ],
+        'kerajinan' => [
+            'label' => 'Kerajinan Tangan',
+            'icon' => 'sparkles',
+            'desc' => 'Rajutan, anyaman, souvenir, dan karya tangan.',
+        ],
         'fesyen' => [
-            'label' => 'Fesyen',
+            'label' => 'Fashion & Aksesoris',
             'icon' => 'shirt',
             'desc' => 'Batik, jahitan, aksesoris, dan pakaian jadi.',
         ],
         'jasa' => [
-            'label' => 'Jasa',
+            'label' => 'Jasa & Lainnya',
             'icon' => 'scissors',
             'desc' => 'Permak, servis, les, dan keahlian sekitar.',
-        ],
-        'kerajinan' => [
-            'label' => 'Kerajinan',
-            'icon' => 'sparkles',
-            'desc' => 'Rajutan, anyaman, souvenir, dan karya tangan.',
         ],
     ],
 

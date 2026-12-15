@@ -11,6 +11,7 @@ use App\Http\Controllers\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DirectoryController::class, 'index'])->name('home');
+Route::get('/favorit', [DirectoryController::class, 'favorites'])->name('favorites');
 Route::get('/toko/{umkm:slug}', [StorefrontController::class, 'show'])->name('storefront');
 Route::post('/toko/{umkm:slug}/track/{type}', [StorefrontController::class, 'track'])->name('storefront.track');
 Route::post('/toko/{umkm:slug}/reviews', [ReviewController::class, 'store'])

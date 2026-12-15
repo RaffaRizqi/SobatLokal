@@ -11,6 +11,50 @@ use Illuminate\View\View;
 
 class DirectoryController extends Controller
 {
+    public function favorites(): View
+    {
+        $categories = config('umkm.categories');
+
+        $shops = UmkmProfile::query()
+            ->with(['products' => fn ($query) => $query->orderByDesc('is_promo')->orderBy('id')])
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
+            ->orderBy('shop_name')
+            ->get()
+            ->map(function (UmkmProfile $shop) use ($categories) {
+                $promo = $shop->promoProduct();
+                $discount = $promo && $promo->discount_price && $promo->price > 0
+                    ? (int) round((1 - $promo->discount_price / $promo->price) * 100)
+                    : null;
+
+                return [
+                    'slug' => $shop->slug,
+                    'name' => $shop->shop_name,
+                    'url' => route('storefront', $shop),
+                    'category' => $categories[$shop->category]['label'] ?? ucfirst($shop->category),
+                    'area' => area_name($shop->address) ?: 'Bandung',
+                    'image' => $shop->coverImage() ?? asset('images/seed/hero-warung.jpg'),
+                    'rating' => $shop->averageRating(),
+                    'reviews' => $shop->reviews_count,
+                    'isOpen' => (bool) $shop->is_open,
+                    'isNew' => $shop->isNew(),
+                    'openHours' => $shop->open_hours,
+                    'productsCount' => $shop->products->count(),
+                    'promo' => $promo ? [
+                        'name' => $promo->name,
+                        'price' => rupiah($promo->discount_price),
+                        'original' => rupiah($promo->price),
+                        'discount' => $discount,
+                    ] : null,
+                ];
+            })
+            ->values();
+
+        return view('public.favorites', [
+            'shops' => $shops,
+        ]);
+    }
+
     public function index(Request $request, DiscoveryRankingService $ranking): View
     {
         $search = trim((string) $request->query('q'));

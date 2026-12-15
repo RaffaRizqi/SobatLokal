@@ -31,6 +31,15 @@
         class="sticky top-0 z-50 border-b border-line/80 backdrop-blur-md transition-[background-color,box-shadow] duration-300"
     >
         <div class="section flex h-[68px] items-center justify-between gap-4">
+            @php
+                $storefrontSlug = auth()->user()?->profile?->slug
+                    ?? \App\Models\UmkmProfile::query()->orderBy('id')->value('slug');
+                $storefrontUrl = $storefrontSlug
+                    ? route('storefront', ['umkm' => $storefrontSlug])
+                    : route('home').'#direktori';
+                $posterUrl = auth()->check() ? route('poster.index') : route('home').'#poster-studio';
+            @endphp
+
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="SobatLokal, kembali ke beranda">
                 <x-logo class="h-9 w-9 shrink-0" />
                 <span class="leading-none">
@@ -39,10 +48,20 @@
                 </span>
             </a>
 
-            <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
-                <a href="{{ route('home') }}#direktori" class="nav-link">Jelajah UMKM</a>
-                <a href="{{ route('home') }}#cara-kerja" class="nav-link">Cara kerja</a>
-                <a href="{{ route('home') }}#poster-studio" class="nav-link">Bikin poster</a>
+            <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Navigasi utama">
+                <a href="{{ route('home') }}" class="nav-link px-2.5 2xl:px-3.5" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+                <a href="{{ route('home') }}#direktori" class="nav-link px-2.5 2xl:px-3.5">Jelajah UMKM</a>
+                <a href="{{ route('favorites') }}" class="nav-link inline-flex items-center px-2.5 2xl:px-3.5" @if (request()->routeIs('favorites')) aria-current="page" @endif>
+                    Favorit
+                    <span
+                        x-show="$store.favorit.items.length"
+                        x-cloak
+                        x-text="$store.favorit.items.length"
+                        class="ml-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white"
+                    ></span>
+                </a>
+                <a href="{{ $storefrontUrl }}" class="nav-link px-2.5 2xl:px-3.5">Halaman Toko</a>
+                <a href="{{ $posterUrl }}" class="nav-link px-2.5 2xl:px-3.5">AI Poster Studio</a>
             </nav>
 
             <div class="flex items-center gap-2">
@@ -68,9 +87,22 @@
 
         <div x-show="open" x-cloak x-transition.opacity class="border-t border-line bg-white lg:hidden">
             <div class="section flex flex-col gap-1 py-4">
+                <a href="{{ route('home') }}" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Beranda</a>
                 <a href="{{ route('home') }}#direktori" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Jelajah UMKM</a>
-                <a href="{{ route('home') }}#cara-kerja" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Cara kerja</a>
-                <a href="{{ route('home') }}#poster-studio" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Bikin poster</a>
+                <a href="{{ route('favorites') }}" class="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">
+                    <span class="inline-flex items-center gap-2">
+                        <x-icon name="heart" class="h-4 w-4 text-brand" />
+                        Favorit
+                    </span>
+                    <span
+                        x-show="$store.favorit.items.length"
+                        x-cloak
+                        x-text="$store.favorit.items.length"
+                        class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold leading-none text-white"
+                    ></span>
+                </a>
+                <a href="{{ $storefrontUrl }}" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">Halaman Toko</a>
+                <a href="{{ $posterUrl }}" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas">AI Poster Studio</a>
                 <div class="divider my-2"></div>
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn btn-primary">Buka dashboard</a>
