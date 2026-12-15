@@ -56,8 +56,7 @@
                         @if ($umkm->isNew())
                             <span class="badge badge-new">Baru terdaftar</span>
                         @endif
-                        <span class="badge {{ $umkm->is_open ? 'badge-open' : 'badge-closed' }}">
-                            <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-brand' : 'bg-red-600' }}"></span>
+                        <span class="badge {{ $umkm->is_open ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">
                             {{ $umkm->is_open ? 'Sedang buka' : 'Tutup sementara' }}
                         </span>
                     </div>

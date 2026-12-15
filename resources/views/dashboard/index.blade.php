@@ -23,10 +23,10 @@
             @csrf
             @method('PATCH')
             <button type="submit" class="group flex items-center gap-3 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-soft transition hover:border-ink/25" title="Klik untuk mengubah status toko">
-                <span class="relative h-7 w-11 rounded-full transition-colors {{ $profile->is_open ? 'bg-brand' : 'bg-line-strong' }}">
+                <span class="relative h-7 w-11 rounded-full transition-colors {{ $profile->is_open ? 'bg-emerald-600' : 'bg-line-strong' }}">
                     <span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all {{ $profile->is_open ? 'left-[22px]' : 'left-1' }}"></span>
                 </span>
-                <span class="text-xs font-semibold">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</span>
+                <span class="text-xs font-semibold {{ $profile->is_open ? 'text-emerald-700' : 'text-red-600' }}">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</span>
             </button>
         </form>
     </div>

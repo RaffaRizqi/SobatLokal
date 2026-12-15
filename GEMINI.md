@@ -95,7 +95,7 @@ Arah: **mobile-first, editorial, hangat, manusiawi, rapi**. Referensi visual ter
 - Navigasi desktop mengikuti prototype: Beranda · Jelajah UMKM · Favorit · Halaman Toko · AI Poster Studio. Bottom nav mobile: Beranda, Jelajah, Favorit (tombol tengah + hitungan), Poster AI, Masuk/Akun.
 - Label kategori mengikuti prototype: Makanan & Minuman, Kerajinan Tangan, Fashion & Aksesoris, Jasa & Lainnya (key config tetap `kuliner`, `kerajinan`, `fesyen`, `jasa`).
 - Palet utama: off-white `#FAF9F6` / putih, tinta `#18181B`, merah brand `#D92332` (hover `#B91C1C`), blush `#FEF2F2`, amber `#F59E0B` untuk rating/promo.
-- **Jangan memakai hijau/jade/emerald sebagai aksen status, tombol, dot, badge, atau ilustrasi.** Status buka memakai merah/amber/ink, bukan bulatan hijau.
+- **Jangan memakai hijau/jade/emerald sebagai aksen merek, tombol, atau ilustrasi.** Satu pengecualian: status buka/tutup pada kartu dan etalase memakai hijau `emerald` untuk "Buka" dan merah untuk "Tutup", tanpa titik (dot) di badge kartu.
 - Jangan memakai gradien neon ungu/biru, glassmorphism berlebihan, emoji bertebaran, atau ilustrasi 3D generik.
 - Tidak boleh ada tombol/tautan mati (`href="#"`), `alert()`, lorem ipsum, atau data palsu bernama "John Doe".
 - Semua teks UI berbahasa Indonesia yang santai dan jelas. Contoh: "Bikin Poster", "Toko Lagi Buka", "Pesan via WhatsApp".

@@ -33,8 +33,8 @@
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-semibold leading-tight">{{ $profile->shop_name }}</p>
                                 <p class="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $profile->is_open ? 'bg-brand' : 'bg-red-500' }}"></span>
-                                    {{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}
+                                    <span class="h-1.5 w-1.5 rounded-full {{ $profile->is_open ? 'bg-emerald-600' : 'bg-red-500' }}"></span>
+                                    <span class="{{ $profile->is_open ? 'text-emerald-700' : 'text-red-600' }}">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</span>
                                 </p>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                 @if ($profile)
                     <div class="mt-5 rounded-xl border border-line bg-canvas p-3">
                         <p class="truncate text-sm font-semibold">{{ $profile->shop_name }}</p>
-                        <p class="mt-0.5 text-[11px] text-muted">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</p>
+                        <p class="mt-0.5 text-[11px] {{ $profile->is_open ? 'text-emerald-700' : 'text-red-600' }}">{{ $profile->is_open ? 'Sedang buka' : 'Tutup sementara' }}</p>
                     </div>
                 @endif
 

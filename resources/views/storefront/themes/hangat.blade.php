@@ -31,8 +31,7 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <span class="hidden badge {{ $umkm->is_open ? 'bg-brand text-white' : 'bg-red-100 text-red-700' }} sm:inline-flex">
-                        <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-white' : 'bg-red-600' }}"></span>
+                    <span class="hidden badge {{ $umkm->is_open ? 'bg-emerald-50 text-emerald-700' : 'bg-red-100 text-red-700' }} sm:inline-flex">
                         {{ $umkm->is_open ? 'Buka sekarang' : 'Tutup sementara' }}
                     </span>
                     <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn btn-wa btn-sm">

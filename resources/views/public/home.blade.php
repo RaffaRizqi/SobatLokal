@@ -224,7 +224,7 @@
                                     @if ($promo)
                                         <span class="text-sm font-bold tabular-nums text-brand">{{ rupiah($promo->final_price) }}</span>
                                     @else
-                                        <span class="text-[11px] font-semibold {{ $shop->is_open ? 'text-brand' : 'text-muted' }}">
+                                        <span class="text-[11px] font-semibold {{ $shop->is_open ? 'text-emerald-700' : 'text-red-600' }}">
                                             {{ $shop->is_open ? 'Buka' : 'Tutup' }}
                                         </span>
                                     @endif
@@ -527,8 +527,7 @@
                                         <span class="badge badge-new">Baru</span>
                                     @endif
                                 </div>
-                                <span class="absolute bottom-3 right-3 badge {{ $shop->is_open ? 'bg-white/95 text-brand' : 'bg-white/95 text-red-700' }} shadow-sm">
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $shop->is_open ? 'bg-brand' : 'bg-red-600' }}"></span>
+                                <span class="absolute bottom-3 right-3 badge {{ $shop->is_open ? 'bg-white/95 text-emerald-700' : 'bg-white/95 text-red-600' }} shadow-sm">
                                     {{ $shop->is_open ? 'Buka' : 'Tutup' }}
                                 </span>
                                 @if ($promo)

@@ -90,8 +90,7 @@
                                     <span class="badge bg-white/95 text-ink shadow-sm" x-text="shop.category"></span>
                                     <span class="badge badge-new" x-show="shop.isNew">Baru</span>
                                 </div>
-                                <span class="absolute bottom-3 left-3 badge shadow-sm" :class="shop.isOpen ? 'bg-white/95 text-brand' : 'bg-white/95 text-red-700'">
-                                    <span class="h-1.5 w-1.5 rounded-full" :class="shop.isOpen ? 'bg-brand' : 'bg-red-600'"></span>
+                                <span class="absolute bottom-3 left-3 badge shadow-sm" :class="shop.isOpen ? 'bg-white/95 text-emerald-700' : 'bg-white/95 text-red-600'">
                                     <span x-text="shop.isOpen ? 'Buka' : 'Tutup'"></span>
                                 </span>
                                 <span class="absolute bottom-3 right-3 badge badge-promo shadow-sm" x-show="shop.promo">

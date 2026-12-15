@@ -31,8 +31,7 @@
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <span class="hidden items-center gap-1.5 text-[11px] font-semibold text-white/70 sm:flex">
-                        <span class="h-1.5 w-1.5 rounded-full {{ $umkm->is_open ? 'bg-[#FACC15]' : 'bg-red-400' }}"></span>
+                    <span class="hidden items-center gap-1.5 text-[11px] font-semibold sm:flex {{ $umkm->is_open ? 'text-emerald-300' : 'text-red-300' }}">
                         {{ $umkm->is_open ? 'Buka' : 'Tutup sementara' }}
                     </span>
                     <a href="{{ $waLink }}" target="_blank" rel="noopener" data-track="{{ $trackWa }}" class="btn btn-sm bg-brand text-white hover:bg-brand">
