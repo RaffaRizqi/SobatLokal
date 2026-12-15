@@ -16,18 +16,18 @@
 
 @section('content')
     <section class="section pt-5 md:pt-8">
-        <div class="bg-batik-crimson animate-rise relative isolate overflow-hidden rounded-[26px] p-5 text-white shadow-[0_34px_70px_-40px_rgba(153,27,27,0.9)] sm:p-8 lg:p-10">
+        <div class="bg-batik-crimson animate-rise relative isolate overflow-hidden rounded-[26px] p-5 text-white shadow-[0_34px_70px_-40px_rgba(153,27,27,0.9)] sm:p-8 lg:p-10 2xl:p-14">
             <div class="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-white/10" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full border border-white/10" aria-hidden="true"></div>
 
-            <div class="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10 2xl:gap-16">
                 <div class="min-w-0 lg:col-span-7">
                     <span class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold tracking-[0.02em] text-white/90 backdrop-blur sm:text-[11px]">
                         <x-icon name="store" class="h-3.5 w-3.5 shrink-0" />
                         Gerakan belanja &amp; dukung tetangga
                     </span>
 
-                    <h1 class="mt-4 font-display text-[2rem] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-[2.7rem] lg:text-[3.05rem]">
+                    <h1 class="mt-4 font-display text-[2rem] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-[2.7rem] lg:text-[3.05rem] 2xl:text-[3.5rem]">
                         Dukung UMKM lokal,
                         <span class="block">majukan Indonesia.</span>
                     </h1>

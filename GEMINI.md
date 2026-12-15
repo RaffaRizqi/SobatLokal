@@ -88,8 +88,9 @@ tests/Feature/SobatLokalTest.php
 
 ## 5. Aturan Desain (WAJIB)
 
-Arah: **mobile-first, editorial, hangat, manusiawi, rapi**. Referensi visual terbaru adalah mockup aplikasi SobatLokal: latar off-white/putih, aksen merah Nusantara, kartu membulat, tipografi tegas, navigasi bawah di mobile.
+Arah: **mobile-first, editorial, hangat, manusiawi, rapi**. Referensi visual terbaru adalah mockup aplikasi SobatLokal: latar off-white/putih, aksen merah Nusantara, kartu membulat, tipografi tegas, navigasi bawah di mobile. Prototype HTML desainer ada di branch `desain` (`index.html`): hero panel crimson bergradien dengan pencarian di dalam hero + kartu fitur kaca, kategori horizontal ikon+teks, rail "UMKM baru buka", lalu grid 12 kolom berisi kartu promo (8 kolom) dan kartu peta (4 kolom).
 
+- Komponen kunci home: `.bg-batik-crimson` (gradien merah + motif lingkaran), `.map-art`/`.map-pin` untuk peta stilasi, `.section` fluid tanpa max-width.
 - Palet utama: off-white `#FAF9F6` / putih, tinta `#18181B`, merah brand `#D92332` (hover `#B91C1C`), blush `#FEF2F2`, amber `#F59E0B` untuk rating/promo.
 - **Jangan memakai hijau/jade/emerald sebagai aksen status, tombol, dot, badge, atau ilustrasi.** Status buka memakai merah/amber/ink, bukan bulatan hijau.
 - Jangan memakai gradien neon ungu/biru, glassmorphism berlebihan, emoji bertebaran, atau ilustrasi 3D generik.
