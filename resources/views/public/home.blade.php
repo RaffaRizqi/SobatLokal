@@ -90,15 +90,15 @@
                     <dl class="mt-6 grid grid-cols-3 divide-x divide-line border-t border-line pt-4">
                         <div class="pr-3">
                             <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Usaha</dt>
-                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['shops'] }}</dd>
+                            <dd class="mt-0.5 stat-num text-xl" data-countup="{{ $stats['shops'] }}">{{ $stats['shops'] }}</dd>
                         </div>
                         <div class="px-3">
                             <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Produk</dt>
-                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['products'] }}</dd>
+                            <dd class="mt-0.5 stat-num text-xl" data-countup="{{ $stats['products'] }}">{{ $stats['products'] }}</dd>
                         </div>
                         <div class="pl-3">
                             <dt class="text-[10px] font-medium uppercase tracking-[0.1em] text-muted">Ulasan</dt>
-                            <dd class="mt-0.5 stat-num text-xl">{{ $stats['reviews'] }}</dd>
+                            <dd class="mt-0.5 stat-num text-xl" data-countup="{{ $stats['reviews'] }}">{{ $stats['reviews'] }}</dd>
                         </div>
                     </dl>
                 </div>
@@ -106,7 +106,7 @@
 
             <div class="animate-rise animate-rise-delay-1 relative isolate overflow-hidden rounded-[24px] bg-brand p-5 text-white sm:p-7">
                 @if ($heroShop)
-                    <img src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager">
+                    <img src="{{ $heroShop->coverImage() ?? asset('images/seed/hero-warung.jpg') }}" alt="" class="kenburns absolute inset-0 -z-10 h-full w-full object-cover" loading="eager">
                     <div class="absolute inset-0 -z-10 bg-[linear-gradient(160deg,rgba(217,35,50,0.96)_0%,rgba(185,28,28,0.9)_55%,rgba(24,24,27,0.92)_100%)]"></div>
                 @else
                     <div class="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#d92332_0%,#b91c1c_60%,#18181b_100%)]"></div>

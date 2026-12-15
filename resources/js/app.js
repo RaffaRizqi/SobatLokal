@@ -145,6 +145,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-countup]').forEach((el) => {
+        const target = Number(el.dataset.countup);
+        if (!Number.isFinite(target) || target <= 0 || reducedMotion) return;
+        const duration = 900;
+        const start = performance.now();
+        const render = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (progress < 1) requestAnimationFrame(render);
+            else el.textContent = String(target);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(render);
+    });
+
     document.querySelectorAll('[data-track]').forEach((link) => {
         link.addEventListener('click', () => {
             const url = link.getAttribute('data-track');

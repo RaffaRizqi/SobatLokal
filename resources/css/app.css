@@ -72,7 +72,7 @@
 
 @layer components {
     .section {
-        @apply mx-auto w-full max-w-[1720px] px-5 md:px-8 xl:px-10 2xl:px-14;
+        @apply mx-auto w-full px-5 md:px-8 xl:px-10 2xl:px-16;
     }
 
     .nav-link {
@@ -240,6 +240,12 @@
         scrollbar-width: thin;
         scrollbar-color: #d9d2c4 transparent;
     }
+
+    .kenburns {
+        animation: kenburns 24s ease-in-out infinite alternate;
+        transform-origin: 62% 42%;
+        will-change: transform;
+    }
 }
 
 @layer utilities {
@@ -306,6 +312,24 @@
     }
 }
 
+@keyframes kenburns {
+    from {
+        transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    to {
+        transform: scale(1.14) translate3d(-1.2%, -1.4%, 0);
+    }
+}
+
+@keyframes count-fade {
+    from {
+        opacity: 0.35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -316,5 +340,11 @@
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
