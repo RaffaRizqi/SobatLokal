@@ -21,7 +21,7 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-1">
                     <x-logo class="h-9 w-9" />
                     <span class="leading-none">
-                        <span class="block font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                        <x-wordmark class="block text-lg" />
                         <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.14em] text-muted">Dashboard penjual</span>
                     </span>
                 </a>
@@ -75,7 +75,7 @@
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-5 backdrop-blur lg:hidden">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                     <x-logo class="h-8 w-8" />
-                    <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                    <x-wordmark class="text-base" />
                 </a>
                 <button type="button" @click="nav = true" class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink" aria-label="Buka menu dashboard">
                     <x-icon name="menu" class="h-5 w-5" />
@@ -109,7 +109,7 @@
             <div class="absolute inset-0 bg-ink/40" @click="nav = false"></div>
             <div x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" class="absolute inset-y-0 left-0 flex w-[84%] max-w-xs flex-col bg-white p-5 shadow-lift">
                 <div class="flex items-center justify-between">
-                    <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                    <x-wordmark class="text-base" />
                     <button type="button" @click="nav = false" class="flex h-9 w-9 items-center justify-center rounded-lg border border-line" aria-label="Tutup menu">
                         <x-icon name="x" class="h-4 w-4" />
                     </button>

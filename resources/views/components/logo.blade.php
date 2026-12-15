@@ -8,7 +8,15 @@
 
 <svg {{ $attributes }} viewBox="0 0 40 40" fill="none" aria-hidden="true">
     <rect width="40" height="40" rx="12" fill="{{ $background }}" />
-    <path d="M12.75 15.25h14.5l-1.4 13H14.15l-1.4-13Z" stroke="{{ $mark }}" stroke-width="2.3" stroke-linejoin="round" />
-    <path d="M16.15 15.25v-2.7a3.85 3.85 0 0 1 7.7 0v2.7" stroke="{{ $mark }}" stroke-width="2.3" stroke-linecap="round" />
-    <path d="M18.1 21.1h3.8" stroke="{{ $mark }}" stroke-width="2.3" stroke-linecap="round" opacity="0.75" />
+    <g
+        transform="translate(8 8)"
+        stroke="{{ $mark }}"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M6 7h12l1 13H5L6 7z" fill="{{ $mark }}" fill-opacity="0.15" />
+        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        <path d="M9 12h6M10 15h4" />
+    </g>
 </svg>

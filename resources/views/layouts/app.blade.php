@@ -43,8 +43,8 @@
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="SobatLokal, kembali ke beranda">
                 <x-logo class="h-9 w-9 shrink-0" />
                 <span class="leading-none">
-                    <span class="block font-display text-[19px] font-extrabold tracking-[-0.04em]">SobatLokal</span>
-                    <span class="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted sm:block">Etalase UMKM sekitar</span>
+                    <x-wordmark class="block text-[19px]" />
+                    <span class="mt-1 hidden text-[10px] font-medium text-muted sm:block">Teman Tumbuh Usaha Lokal</span>
                 </span>
             </a>
 
@@ -126,7 +126,7 @@
                 <div>
                     <div class="flex items-center gap-2.5">
                         <x-logo class="h-8 w-8" />
-                        <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                        <x-wordmark class="text-lg" />
                     </div>
                     <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
                         Ruang bertemu untuk usaha kecil dan pembeli di sekitarnya. Etalase, katalog, poster promosi, semuanya bisa diurus dari satu dashboard.

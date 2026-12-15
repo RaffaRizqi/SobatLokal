@@ -19,7 +19,7 @@
             <div class="relative flex h-full flex-col justify-between p-10 text-white">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <x-logo class="h-9 w-9" />
-                    <span class="font-display text-lg font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                    <x-wordmark class="text-lg" accent="text-rose-300" />
                 </a>
 
                 <div class="max-w-md">
@@ -46,7 +46,7 @@
             <div class="flex items-center justify-between lg:justify-end">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 lg:hidden">
                     <x-logo class="h-8 w-8" />
-                    <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                    <x-wordmark class="text-base" />
                 </a>
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">
                     <x-icon name="arrow-left" class="h-3.5 w-3.5" />

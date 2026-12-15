@@ -19,7 +19,7 @@
             <div class="section flex h-16 items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <x-logo class="h-8 w-8" />
-                    <span class="font-display text-base font-extrabold tracking-[-0.04em]">SobatLokal</span>
+                    <x-wordmark class="text-base" />
                 </a>
 
                 <nav class="hidden items-center gap-1 md:flex">

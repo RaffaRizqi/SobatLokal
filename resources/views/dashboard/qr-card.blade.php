@@ -39,7 +39,7 @@
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <x-logo variant="white" class="h-7 w-7" />
-                            <span class="font-display text-sm font-extrabold tracking-[-0.03em]">SobatLokal</span>
+                            <x-wordmark class="text-sm" accent="text-rose-300" />
                         </div>
                         <span class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">Etalase resmi</span>
                     </div>
