@@ -14,6 +14,14 @@ Rulebook meminta tautan video demo Google Drive, aplikasi yang sudah di-hosting 
 
 Lengkapi tautan aplikasi dan video sebelum mengumpulkan karya melalui situs Techcomfest. Batas pengumpulan pada rulebook adalah **18 Desember 2026 pukul 23.59 WIB**.
 
+## Tim
+
+| Nama | Peran |
+| --- | --- |
+| Daffa | UI/UX Designer |
+| Raffa | Full-Stack Developer |
+| Rezalati | Penggagas ide |
+
 ## Fitur aplikasi
 
 ### Untuk pembeli
