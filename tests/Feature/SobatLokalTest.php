@@ -8,12 +8,15 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Models\UmkmProfile;
 use App\Models\User;
+use App\Services\AiAssistantService;
+use App\Services\AiPosterService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -172,6 +175,7 @@ class SobatLokalTest extends TestCase
 
     public function test_poster_generation_returns_local_captions(): void
     {
+        config(['services.gemini.key' => null]);
         Storage::fake('public');
         [$user] = $this->makeShop(['shop_name' => 'Kopi Sudut Gang']);
 
@@ -2220,16 +2224,22 @@ class SobatLokalTest extends TestCase
 
         $this->actingAs($owner)
             ->get(route('sales.index'))
+            ->assertRedirect(route('kasir.index'));
+
+        $this->actingAs($owner)
+            ->get(route('kasir.index'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Kasir/Index')
                 ->has('products', 1)
                 ->where('products.0.sku', 'KOPI-01')
                 ->where('summary.revenue', 0)
+                ->where('isKasirRole', false)
+                ->where('canManageStore', true)
             );
 
         $this->actingAs($owner)
-            ->post(route('sales.store'), [
+            ->post(route('kasir.store'), [
                 'items' => [
                     // Harga dari client sengaja salah → harus diabaikan server.
                     ['product_id' => $coffee->id, 'quantity' => 3, 'unit_price' => 1],
@@ -2248,7 +2258,7 @@ class SobatLokalTest extends TestCase
         $this->assertSame(2, $coffee->fresh()->stock);
 
         $this->actingAs($owner)
-            ->post(route('sales.store'), [
+            ->post(route('kasir.store'), [
                 'items' => [['product_id' => $coffee->id, 'quantity' => 5]],
                 'payment_method' => 'qris',
             ])
@@ -2257,7 +2267,7 @@ class SobatLokalTest extends TestCase
         $this->assertSame(2, $coffee->fresh()->stock);
 
         $this->actingAs($owner)
-            ->post(route('sales.store'), [
+            ->post(route('kasir.store'), [
                 'items' => [['product_id' => $coffee->id, 'quantity' => 1]],
                 'payment_method' => 'cash',
                 'paid_amount' => 5000,
@@ -2265,7 +2275,7 @@ class SobatLokalTest extends TestCase
             ->assertSessionHasErrors('paid_amount');
 
         $this->actingAs($owner)
-            ->get(route('sales.receipt', $sale))
+            ->get(route('kasir.receipt', $sale))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Kasir/Receipt')
@@ -2277,17 +2287,355 @@ class SobatLokalTest extends TestCase
         [$otherOwner] = $this->makeShop(['shop_name' => 'Toko Sebelah']);
 
         $this->actingAs($otherOwner)
-            ->delete(route('sales.destroy', $sale))
+            ->delete(route('kasir.destroy', $sale))
             ->assertForbidden();
 
         $this->assertDatabaseHas('sales', ['id' => $sale->id]);
 
         // Void mengembalikan stok.
         $this->actingAs($owner)
-            ->delete(route('sales.destroy', $sale))
+            ->delete(route('kasir.destroy', $sale))
             ->assertRedirect();
 
         $this->assertDatabaseMissing('sales', ['id' => $sale->id]);
         $this->assertSame(5, $coffee->fresh()->stock);
+    }
+
+    public function test_four_role_kasir_separation_permissions_and_demo_login(): void
+    {
+        [$ownerA, $shopA] = $this->makeShop(['shop_name' => 'Toko A']);
+        [$ownerB, $shopB] = $this->makeShop(['shop_name' => 'Toko B']);
+
+        $productA = Product::create([
+            'umkm_id' => $shopA->id,
+            'name' => 'Es Teh A',
+            'price' => 8000,
+            'image_path' => 'images/seed/kopi-susu.jpg',
+            'stock' => 10,
+        ]);
+
+        $productB = Product::create([
+            'umkm_id' => $shopB->id,
+            'name' => 'Es Jeruk B',
+            'price' => 10000,
+            'image_path' => 'images/seed/kopi-susu.jpg',
+            'stock' => 10,
+        ]);
+
+        // Pemilik UMKM A dapat membuat akun kasir untuk tokonya dan mengakses /kasir.
+        $this->actingAs($ownerA)
+            ->post(route('kasir-accounts.store'), [
+                'name' => 'Kasir Toko A',
+                'email' => 'kasir.a@contoh.test',
+                'password' => 'rahasia123',
+            ])
+            ->assertRedirect();
+
+        $kasirA = User::where('email', 'kasir.a@contoh.test')->firstOrFail();
+        $this->assertSame('kasir', $kasirA->role);
+        $this->assertSame($shopA->id, $kasirA->umkm_id);
+
+        $this->actingAs($ownerA)
+            ->get(route('settings.edit'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Settings')
+                ->has('kasirAccounts', 1)
+                ->where('kasirAccounts.0.email', 'kasir.a@contoh.test')
+            );
+
+        $this->actingAs($ownerA)->get(route('kasir.index'))->assertOk();
+        $this->post('/keluar')->assertRedirect('/');
+
+        // Kasir login lewat /masuk diarahkan ke /kasir.
+        $this->post('/masuk', [
+            'email' => 'kasir.a@contoh.test',
+            'password' => 'rahasia123',
+        ])->assertRedirect(route('kasir.index'));
+
+        $this->get(route('kasir.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Kasir/Index')
+                ->where('isKasirRole', true)
+                ->where('canManageStore', false)
+            );
+
+        // Kasir tidak boleh mengakses rute pemilik UMKM atau developer.
+        foreach ([
+            '/dashboard',
+            '/dashboard/produk',
+            '/dashboard/pengaturan',
+            '/developer',
+        ] as $forbiddenUri) {
+            $this->get($forbiddenUri)->assertForbidden();
+        }
+
+        // Kasir dapat mencatat transaksi, melihat struk, dan membatalkan transaksi tokonya.
+        $this->post(route('kasir.store'), [
+            'items' => [['product_id' => $productA->id, 'quantity' => 2]],
+            'payment_method' => 'cash',
+            'paid_amount' => 20000,
+        ])->assertRedirect();
+
+        $saleA = \App\Models\Sale::where('umkm_id', $shopA->id)->firstOrFail();
+        $this->assertSame($kasirA->id, $saleA->cashier_id);
+        $this->assertSame(8, $productA->fresh()->stock);
+
+        $this->get(route('kasir.receipt', $saleA))->assertOk();
+
+        // Transaksi milik Toko B tidak boleh dilihat atau dibatalkan oleh kasir Toko A.
+        $this->actingAs($ownerB)
+            ->post(route('kasir.store'), [
+                'items' => [['product_id' => $productB->id, 'quantity' => 1]],
+                'payment_method' => 'qris',
+            ])
+            ->assertRedirect();
+
+        $saleB = \App\Models\Sale::where('umkm_id', $shopB->id)->firstOrFail();
+
+        $this->actingAs($kasirA)->get(route('kasir.receipt', $saleB))->assertForbidden();
+        $this->actingAs($kasirA)->delete(route('kasir.destroy', $saleB))->assertForbidden();
+
+        // Kasir Toko A dapat membatalkan transaksi Toko A sendiri.
+        $this->actingAs($kasirA)->delete(route('kasir.destroy', $saleA))->assertRedirect();
+        $this->assertDatabaseMissing('sales', ['id' => $saleA->id]);
+        $this->assertSame(10, $productA->fresh()->stock);
+
+        // Pembeli dan developer ditolak (403) di /kasir.
+        $pembeli = User::create([
+            'name' => 'Pembeli Biasa',
+            'email' => 'pembeli.kasir@contoh.test',
+            'password' => 'rahasia123',
+            'role' => 'pembeli',
+        ]);
+        $developer = User::create([
+            'name' => 'Dev Kasir',
+            'email' => 'dev.kasir@contoh.test',
+            'password' => 'rahasia123',
+            'role' => 'developer',
+        ]);
+
+        $this->actingAs($pembeli)->get(route('kasir.index'))->assertForbidden();
+        $this->actingAs($developer)->get(route('kasir.index'))->assertForbidden();
+
+        // Pemilik B tidak boleh menghapus akun kasir Toko A; pemilik A bisa menghapusnya.
+        $this->actingAs($ownerB)->delete(route('kasir-accounts.destroy', $kasirA))->assertForbidden();
+        $this->actingAs($ownerA)->delete(route('kasir-accounts.destroy', $kasirA))->assertRedirect();
+        $this->assertDatabaseMissing('users', ['id' => $kasirA->id]);
+
+        // Demo kasir (/masuk-demo-kasir) login dan diarahkan ke /kasir.
+        $this->post('/keluar')->assertRedirect('/');
+        User::create([
+            'name' => 'Kasir Demo',
+            'email' => 'kasir@sobatlokal.id',
+            'password' => 'kasir1234',
+            'role' => 'kasir',
+            'umkm_id' => $shopA->id,
+        ]);
+
+        $this->get('/masuk-demo-kasir')->assertRedirect(route('kasir.index'));
+        $this->assertAuthenticated();
+        $this->assertSame('kasir', auth()->user()->role);
+    }
+
+    public function test_owner_can_change_kasir_password_and_cross_shop_is_forbidden(): void
+    {
+        [$ownerA, $shopA] = $this->makeShop(['shop_name' => 'Toko Sandi A']);
+        [$ownerB] = $this->makeShop(['shop_name' => 'Toko Sandi B']);
+
+        $kasir = User::create([
+            'name' => 'Kasir Sandi',
+            'email' => 'kasir.sandi@contoh.test',
+            'password' => 'lama1234',
+            'role' => 'kasir',
+            'umkm_id' => $shopA->id,
+        ]);
+
+        // Pemilik toko lain tidak boleh mengganti kata sandi kasir Toko A.
+        $this->actingAs($ownerB)
+            ->patch(route('kasir-accounts.password', $kasir), [
+                'password' => 'barubanget1',
+            ])
+            ->assertForbidden();
+
+        // Pemilik Toko A mengganti kata sandi kasir.
+        $this->actingAs($ownerA)
+            ->patch(route('kasir-accounts.password', $kasir), [
+                'password' => 'barubanget1',
+            ])
+            ->assertRedirect();
+
+        $this->post('/keluar')->assertRedirect('/');
+
+        // Kata sandi lama ditolak.
+        $this->post('/masuk', [
+            'email' => 'kasir.sandi@contoh.test',
+            'password' => 'lama1234',
+        ])->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        // Kata sandi baru berhasil login dan diarahkan ke /kasir.
+        $this->post('/masuk', [
+            'email' => 'kasir.sandi@contoh.test',
+            'password' => 'barubanget1',
+        ])->assertRedirect(route('kasir.index'));
+
+        $this->assertAuthenticatedAs($kasir);
+    }
+
+    public function test_analytics_returns_pos_chart_payment_breakdown_and_kasir_monitoring(): void
+    {
+        [$owner, $shop] = $this->makeShop(['shop_name' => 'Toko Analitik']);
+
+        $kasir = User::create([
+            'name' => 'Kasir Analitik',
+            'email' => 'kasir.analitik@contoh.test',
+            'password' => 'rahasia123',
+            'role' => 'kasir',
+            'umkm_id' => $shop->id,
+        ]);
+
+        $product = Product::create([
+            'umkm_id' => $shop->id,
+            'name' => 'Kopi Tubruk',
+            'price' => 15000,
+            'image_path' => 'images/seed/kopi-susu.jpg',
+            'stock' => 20,
+        ]);
+
+        $this->actingAs($kasir)
+            ->post(route('kasir.store'), [
+                'items' => [['product_id' => $product->id, 'quantity' => 2]],
+                'payment_method' => 'qris',
+            ])
+            ->assertRedirect();
+
+        $this->actingAs($owner)
+            ->get(route('dashboard.analytics', ['days' => 7]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Analytics')
+                ->where('days', 7)
+                ->has('salesChart', 7)
+                ->has('paymentBreakdown')
+                ->has('kasirMonitoring', 2)
+                ->where('kasirMonitoring.1.id', $kasir->id)
+                ->where('kasirMonitoring.1.transactions_count', 1)
+                ->where('kasirMonitoring.1.total_revenue', 30000)
+            );
+    }
+
+    public function test_ai_assistant_renders_answers_questions_and_restricts_other_roles(): void
+    {
+        [$owner, $shop] = $this->makeShop(['shop_name' => 'Toko Asisten']);
+
+        $kasir = User::create([
+            'name' => 'Kasir Asisten',
+            'email' => 'kasir.asisten@contoh.test',
+            'password' => 'rahasia123',
+            'role' => 'kasir',
+            'umkm_id' => $shop->id,
+        ]);
+
+        $pembeli = User::create([
+            'name' => 'Pembeli Asisten',
+            'email' => 'pembeli.asisten@contoh.test',
+            'password' => 'rahasia123',
+            'role' => 'pembeli',
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('dashboard.assistant'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Assistant')
+                ->has('shop')
+                ->has('stats')
+                ->has('quickPrompts')
+            );
+
+        $response = $this->actingAs($owner)
+            ->postJson(route('dashboard.assistant.ask'), [
+                'question' => 'Bagaimana performa penjualan toko 7 hari terakhir?',
+            ]);
+
+        $response->assertOk()
+            ->assertJsonStructure(['reply', 'source', 'highlights']);
+
+        $this->assertNotEmpty($response->json('reply'));
+        $this->assertContains($response->json('source'), ['local', 'gemini']);
+
+        foreach ([$kasir, $pembeli] as $restrictedUser) {
+            $this->actingAs($restrictedUser)
+                ->get(route('dashboard.assistant'))
+                ->assertForbidden();
+
+            $this->actingAs($restrictedUser)
+                ->postJson(route('dashboard.assistant.ask'), [
+                    'question' => 'Halo asisten?',
+                ])
+                ->assertForbidden();
+        }
+    }
+
+    public function test_gemini_services_parse_responses_and_handle_fallback_cleanly(): void
+    {
+        $caBundle = gemini_ca_bundle_path();
+        $this->assertTrue($caBundle === null || is_file($caBundle));
+
+        [$owner, $shop] = $this->makeShop(['shop_name' => 'Warung Gemini']);
+
+        config([
+            'services.gemini.key' => 'test-gemini-key',
+            'services.gemini.text_model' => 'gemini-3.5-flash-lite',
+        ]);
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::sequence()
+                ->push([
+                    'candidates' => [[
+                        'content' => [
+                            'parts' => [[
+                                'text' => "```json\n{\"reply\":\"Omzet Warung Gemini stabil hari ini.\",\"highlights\":[\"Omzet aman\",\"Stok terjaga\"]}\n```",
+                            ]],
+                        ],
+                    ]],
+                ], 200)
+                ->push(['error' => ['message' => 'upstream error']], 500)
+                ->push([
+                    'candidates' => [[
+                        'content' => [
+                            'parts' => [[
+                                'text' => '{"whatsapp":"Halo! Kopi hangat siap dipesan.","instagram":"Kopi hangat lokal #UMKMIndonesia","tiktok":"Ngopi yuk! #KopiLokal"}',
+                            ]],
+                        ],
+                    ]],
+                ], 200),
+        ]);
+
+        $assistant = app(AiAssistantService::class);
+        $geminiResult = $assistant->answer($shop, 'Bagaimana kondisi toko?');
+
+        $this->assertSame('gemini', $geminiResult['source']);
+        $this->assertSame('Omzet Warung Gemini stabil hari ini.', $geminiResult['reply']);
+        $this->assertSame(['Omzet aman', 'Stok terjaga'], $geminiResult['highlights']);
+
+        $fallbackResult = $assistant->answer($shop, 'Bagaimana omzet minggu ini?');
+        $this->assertSame('local', $fallbackResult['source']);
+        $this->assertNotEmpty($fallbackResult['reply']);
+
+        $posterService = app(AiPosterService::class);
+        $captions = $posterService->generateCaptions([
+            'shop_name' => $shop->shop_name,
+            'product_name' => 'Kopi Susu',
+            'price_text' => 'Rp15.000',
+            'address' => 'Jl. Braga No. 1, Bandung',
+            'notes' => 'Gula aren asli',
+            'category' => 'kuliner',
+        ]);
+
+        $this->assertSame('ai', $captions['source']);
+        $this->assertSame('Halo! Kopi hangat siap dipesan.', $captions['whatsapp']);
     }
 }

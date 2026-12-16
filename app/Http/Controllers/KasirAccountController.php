@@ -50,4 +50,26 @@ class KasirAccountController extends Controller
 
         return back()->with('status', 'Akun kasir berhasil dihapus.');
     }
+
+    public function updatePassword(Request $request, User $user): RedirectResponse
+    {
+        $profile = $request->user()->profile()->firstOrFail();
+
+        abort_if($user->role !== 'kasir' || (int) $user->umkm_id !== (int) $profile->id, 403);
+
+        $data = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'max:100'],
+        ], [
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+        ], [
+            'password' => 'kata sandi baru',
+        ]);
+
+        $user->update([
+            'password' => $data['password'],
+        ]);
+
+        return back()->with('status', 'Kata sandi kasir berhasil diperbarui.');
+    }
 }

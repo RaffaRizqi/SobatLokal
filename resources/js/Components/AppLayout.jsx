@@ -63,13 +63,17 @@ export default function AppLayout({ children }) {
                         : 'bg-white/90'
                 }`}
             >
-                <div className="section flex h-16 items-center justify-between gap-3 sm:h-[72px] sm:gap-4">
+                <div className="section flex h-16 items-center justify-between gap-2 sm:h-[72px] sm:gap-4">
                     <Link
                         href="/"
                         className="flex min-h-11 shrink-0 items-center gap-2.5"
                         aria-label="SobatLokal, kembali ke beranda"
                     >
-                        <BrandLogo subtitle="Teman Tumbuh Usaha Lokal" />
+                        <BrandLogo
+                            iconClassName="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+                            wordmarkClassName="text-base sm:text-[19px]"
+                            subtitle="Teman Tumbuh Usaha Lokal"
+                        />
                     </Link>
 
                     <nav
@@ -117,10 +121,10 @@ export default function AppLayout({ children }) {
                         </Link>
                     </nav>
 
-                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                    <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                         <Link
                             href="/jelajah"
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-white hover:text-ink md:hidden"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-white hover:text-ink max-[340px]:hidden md:hidden"
                             aria-label="Cari UMKM"
                             title="Cari UMKM"
                         >
@@ -163,7 +167,7 @@ export default function AppLayout({ children }) {
                                 </Link>
                                 <Link
                                     href="/daftar"
-                                    className="btn btn-primary btn-sm whitespace-nowrap px-3 lg:px-4"
+                                    className="btn btn-primary btn-sm whitespace-nowrap px-2 sm:px-3 lg:px-4"
                                 >
                                     <span className="sm:hidden">Daftar</span>
                                     <span className="hidden sm:inline">Tambah UMKM</span>

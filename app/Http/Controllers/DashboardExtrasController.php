@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Models\OrderItem;
 use App\Models\PosterBlog;
+use App\Models\Sale;
+use App\Models\SaleItem;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -42,20 +44,123 @@ class DashboardExtrasController extends Controller
             ])
             ->all();
 
-        $topProducts = OrderItem::query()
-            ->join('orders', 'orders.id', '=', 'order_items.order_id')
-            ->where('orders.umkm_id', $umkm->id)
-            ->where('orders.status', '!=', 'dibatalkan')
-            ->selectRaw('order_items.product_id, order_items.product_name, SUM(order_items.quantity) as total_qty, SUM(order_items.line_total) as total_revenue')
-            ->groupBy('order_items.product_id', 'order_items.product_name')
+        $days = (int) $request->query('days', 14);
+        if (! in_array($days, [7, 14, 30], true)) {
+            $days = 14;
+        }
+
+        $startDate = now()->subDays($days - 1)->startOfDay();
+        $endDate = now()->endOfDay();
+
+        $periodSales = Sale::query()
+            ->where('umkm_id', $umkm->id)
+            ->whereBetween('sold_at', [$startDate, $endDate])
+            ->get(['id', 'cashier_id', 'payment_method', 'total', 'sold_at']);
+
+        $salesByDate = $periodSales->groupBy(fn (Sale $sale) => $sale->sold_at->toDateString());
+
+        $salesChart = collect(range(0, $days - 1))
+            ->map(function (int $offset) use ($startDate, $salesByDate) {
+                $day = $startDate->copy()->addDays($offset);
+                $dateKey = $day->toDateString();
+                $bucket = $salesByDate->get($dateKey);
+
+                return [
+                    'date' => $dateKey,
+                    'label' => $day->locale('id')->translatedFormat('d M'),
+                    'revenue' => $bucket ? (int) $bucket->sum('total') : 0,
+                    'transactions' => $bucket ? $bucket->count() : 0,
+                ];
+            })
+            ->values();
+
+        $rawPaymentBreakdown = $periodSales
+            ->groupBy('payment_method');
+
+        $paymentBreakdown = collect(Sale::PAYMENT_METHODS)
+            ->map(function (string $method) use ($rawPaymentBreakdown) {
+                $bucket = $rawPaymentBreakdown->get($method);
+
+                return [
+                    'method' => $method,
+                    'label' => Sale::PAYMENT_LABELS[$method] ?? ucfirst($method),
+                    'count' => $bucket ? $bucket->count() : 0,
+                    'total' => $bucket ? (int) $bucket->sum('total') : 0,
+                ];
+            })
+            ->values();
+
+        $topProducts = SaleItem::query()
+            ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
+            ->where('sales.umkm_id', $umkm->id)
+            ->whereBetween('sales.sold_at', [$startDate, $endDate])
+            ->selectRaw('sale_items.product_id, sale_items.product_name, SUM(sale_items.quantity) as total_qty, SUM(sale_items.line_total) as total_revenue')
+            ->groupBy('sale_items.product_id', 'sale_items.product_name')
             ->orderByDesc('total_qty')
-            ->limit(6)
+            ->limit(5)
             ->get()
             ->map(fn ($row) => [
                 'product_id' => $row->product_id ? (int) $row->product_id : null,
                 'product_name' => $row->product_name,
                 'total_qty' => (int) $row->total_qty,
                 'total_revenue' => (int) $row->total_revenue,
+            ])
+            ->values();
+
+        $kasirStats = Sale::query()
+            ->where('umkm_id', $umkm->id)
+            ->whereBetween('sold_at', [$startDate, $endDate])
+            ->whereNotNull('cashier_id')
+            ->selectRaw('cashier_id, COUNT(*) as transactions_count, COALESCE(SUM(total), 0) as total_revenue, MAX(sold_at) as last_sale_at')
+            ->groupBy('cashier_id')
+            ->get()
+            ->keyBy('cashier_id');
+
+        $owner = $request->user();
+        $operators = collect([$owner])
+            ->merge($umkm->cashiers()->select('id', 'name', 'email', 'role')->orderBy('name')->get())
+            ->unique('id')
+            ->values();
+
+        $kasirMonitoring = $operators
+            ->map(function ($operator) use ($kasirStats) {
+                $stat = $kasirStats->get($operator->id);
+                $lastSaleAt = $stat && $stat->last_sale_at
+                    ? Carbon::parse($stat->last_sale_at)
+                    : null;
+
+                return [
+                    'id' => $operator->id,
+                    'name' => $operator->name,
+                    'email' => $operator->email,
+                    'role' => $operator->role,
+                    'transactions_count' => (int) ($stat->transactions_count ?? 0),
+                    'total_revenue' => (int) ($stat->total_revenue ?? 0),
+                    'last_sale_at' => $lastSaleAt?->toIso8601String(),
+                    'last_sale_label' => $lastSaleAt?->locale('id')->translatedFormat('d M Y · H:i'),
+                ];
+            })
+            ->values();
+
+        $recentKasirSales = Sale::query()
+            ->where('umkm_id', $umkm->id)
+            ->with('cashier:id,name,role')
+            ->withCount('items')
+            ->orderByDesc('sold_at')
+            ->limit(10)
+            ->get()
+            ->map(fn (Sale $sale) => [
+                'id' => $sale->id,
+                'sale_code' => $sale->sale_code,
+                'customer_name' => $sale->customer_name,
+                'payment_method' => $sale->payment_method,
+                'payment_label' => $sale->paymentLabel(),
+                'total' => (int) $sale->total,
+                'items_count' => (int) $sale->items_count,
+                'cashier_id' => $sale->cashier_id ? (int) $sale->cashier_id : null,
+                'cashier_name' => $sale->cashier?->name ?? $owner->name,
+                'sold_at' => $sale->sold_at?->toIso8601String(),
+                'sold_at_label' => $sale->sold_at?->locale('id')->translatedFormat('d M Y · H:i'),
             ])
             ->values();
 
@@ -76,7 +181,12 @@ class DashboardExtrasController extends Controller
             ],
             'statusBreakdown' => $statusBreakdown,
             'deliveryBreakdown' => $deliveryBreakdown,
+            'days' => $days,
+            'salesChart' => $salesChart,
+            'paymentBreakdown' => $paymentBreakdown,
             'topProducts' => $topProducts,
+            'kasirMonitoring' => $kasirMonitoring,
+            'recentKasirSales' => $recentKasirSales,
         ]);
     }
 

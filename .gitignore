@@ -22,6 +22,14 @@
 /storage/*.key
 /storage/pail
 /vendor
+/.playwright-cli/
+/AGENTS.md
+/AGENTS_DOK.md
+/GEMINI.md
+/index.html
+/output/
+/promt/
+NASKAH_PRESENTASI.md
 _ide_helper.php
 Homestead.json
 Homestead.yaml

@@ -26,7 +26,7 @@ export default function PromoCard({ promo, isFavorite = false, onToggleFavorite,
 
     return (
         <article
-            className={`card-lift group relative flex overflow-hidden rounded-2xl border border-line bg-white sm:flex-col ${className}`}
+            className={`card-lift group relative flex min-w-0 overflow-hidden rounded-2xl border border-line bg-white sm:flex-col ${className}`}
         >
             <a
                 href={shopUrl}

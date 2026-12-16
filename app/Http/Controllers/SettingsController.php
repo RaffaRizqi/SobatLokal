@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sale;
 use App\Models\UmkmProfile;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,6 +18,37 @@ class SettingsController extends Controller
     public function edit(Request $request): Response
     {
         $profile = $request->user()->profile()->firstOrFail();
+
+        $kasirStats = Sale::query()
+            ->where('umkm_id', $profile->id)
+            ->whereNotNull('cashier_id')
+            ->selectRaw('cashier_id, COUNT(*) as sales_count, COALESCE(SUM(total), 0) as sales_sum_total, MAX(sold_at) as last_sale_at')
+            ->groupBy('cashier_id')
+            ->get()
+            ->keyBy('cashier_id');
+
+        $kasirAccounts = $profile->cashiers()
+            ->select('id', 'name', 'email', 'created_at')
+            ->latest()
+            ->get()
+            ->map(function ($kasir) use ($kasirStats) {
+                $stat = $kasirStats->get($kasir->id);
+                $lastSaleAt = $stat && $stat->last_sale_at
+                    ? Carbon::parse($stat->last_sale_at)
+                    : null;
+
+                return [
+                    'id' => $kasir->id,
+                    'name' => $kasir->name,
+                    'email' => $kasir->email,
+                    'created_at' => $kasir->created_at?->toIso8601String(),
+                    'sales_count' => (int) ($stat->sales_count ?? 0),
+                    'sales_sum_total' => (int) ($stat->sales_sum_total ?? 0),
+                    'last_sale_at' => $lastSaleAt?->toIso8601String(),
+                    'last_sale_label' => $lastSaleAt?->locale('id')->translatedFormat('d M Y · H:i'),
+                ];
+            })
+            ->values();
 
         return Inertia::render('Dashboard/Settings', [
             'profile' => [
@@ -48,10 +81,7 @@ class SettingsController extends Controller
             'categories' => config('umkm.categories'),
             'themes' => config('umkm.themes'),
             'accents' => config('umkm.accents'),
-            'kasirAccounts' => $profile->cashiers()
-                ->select('id', 'name', 'email', 'created_at')
-                ->latest()
-                ->get(),
+            'kasirAccounts' => $kasirAccounts,
         ]);
     }
 

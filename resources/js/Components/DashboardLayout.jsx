@@ -24,6 +24,7 @@ import {
 import BrandLogo from './BrandLogo';
 import FlashToast from './FlashToast';
 import UserAvatar from './UserAvatar';
+import FloatingBusinessAssistant from './FloatingBusinessAssistant';
 import { initials } from '../lib/format';
 import { useReveal } from '../lib/motion';
 
@@ -59,6 +60,13 @@ const NAV_ITEMS = [
         match: (p) => p.startsWith('/dashboard/analitik'),
         icon: BarChart3,
         label: 'Analitik',
+    },
+    {
+        href: '/dashboard/asisten',
+        match: (p) => p.startsWith('/dashboard/asisten'),
+        icon: MessageSquare,
+        label: 'AI Asisten',
+        badge: 'Baru',
     },
     {
         href: '/dashboard/poster-studio',
@@ -142,7 +150,7 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
                         key={item.href}
                         href={item.href}
                         onClick={onNavigate}
-                        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                        className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                             active
                                 ? 'bg-ink text-white'
                                 : 'text-ink-soft hover:bg-canvas hover:text-ink'
@@ -274,25 +282,25 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
             </aside>
 
             <div className="min-w-0">
-                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-5 backdrop-blur lg:hidden">
-                    <Link href="/dashboard" className="flex items-center gap-2">
+                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-line bg-white/95 px-3 backdrop-blur sm:px-6 lg:hidden">
+                    <Link href="/dashboard" className="flex min-h-11 min-w-0 items-center gap-2">
                         <BrandLogo iconClassName="h-8 w-8 shrink-0" wordmarkClassName="text-base" />
                     </Link>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                         {user ? (
                             <Link
                                 href="/akun/profil"
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white transition-colors hover:bg-brand"
                                 aria-label="Profil & Sandi"
                                 title="Profil & Sandi"
                             >
-                                <UserAvatar user={user} className="h-10 w-10" />
+                                <UserAvatar user={user} className="h-11 w-11" />
                             </Link>
                         ) : null}
                         <button
                             type="button"
                             onClick={() => setDrawerOpen(true)}
-                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-ink/30 active:scale-[0.98]"
                             aria-label="Buka menu dashboard"
                         >
                             <Menu className="h-5 w-5" />
@@ -348,8 +356,8 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
                         onClick={() => setDrawerOpen(false)}
                     />
                     <div className="absolute inset-y-0 left-0 flex w-[84%] max-w-xs flex-col overflow-y-auto bg-white p-5 shadow-lift">
-                        <div className="flex items-center justify-between">
-                            <Link href="/dashboard" className="flex items-center gap-2">
+                        <div className="flex items-center justify-between gap-2">
+                            <Link href="/dashboard" className="flex min-h-11 items-center gap-2">
                                 <BrandLogo
                                     iconClassName="h-8 w-8 shrink-0"
                                     wordmarkClassName="text-base"
@@ -358,7 +366,7 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
                             <button
                                 type="button"
                                 onClick={() => setDrawerOpen(false)}
-                                className="flex h-10 w-10 items-center justify-center rounded-lg border border-line"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink transition-colors hover:border-ink/30"
                                 aria-label="Tutup menu"
                             >
                                 <X className="h-4 w-4" />
@@ -398,6 +406,13 @@ export default function DashboardLayout({ pageTitle = 'Ringkasan', profile = nul
                         </div>
                     </div>
                 </div>
+            ) : null}
+
+            {user?.role === 'umkm' ? (
+                <FloatingBusinessAssistant
+                    shopName={activeProfile?.shop_name || 'SobatLokal'}
+                    hidden={drawerOpen || currentPath.startsWith('/dashboard/asisten')}
+                />
             ) : null}
 
             <nav className="bottom-nav md:hidden" aria-label="Navigasi dashboard bawah">

@@ -216,7 +216,7 @@ export default function Promos({
                         {promos.map((item, index) => {
                             const umkm = item.umkm;
                             return (
-                                <Reveal key={item.id} delay={Math.min(index, 5) * 60} className="h-full">
+                                <Reveal key={item.id} delay={Math.min(index, 5) * 60} className="h-full min-w-0">
                                     <PromoCard
                                         promo={item}
                                         isFavorite={umkm ? has(umkm.slug) : false}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardExtrasController;
@@ -110,6 +111,7 @@ Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function ()
     Route::get('/kasir/{sale}/struk', fn (\App\Models\Sale $sale) => redirect()->route('kasir.receipt', $sale))->name('sales.receipt');
 
     Route::post('/kasir-akun', [KasirAccountController::class, 'store'])->name('kasir-accounts.store');
+    Route::patch('/kasir-akun/{user}/password', [KasirAccountController::class, 'updatePassword'])->name('kasir-accounts.password');
     Route::delete('/kasir-akun/{user}', [KasirAccountController::class, 'destroy'])->name('kasir-accounts.destroy');
 
     Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
@@ -126,6 +128,8 @@ Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function ()
     Route::get('/analitik', [DashboardExtrasController::class, 'analytics'])->name('dashboard.analytics');
     Route::get('/poster', [DashboardExtrasController::class, 'posters'])->name('dashboard.posters');
     Route::get('/panduan', [DashboardExtrasController::class, 'guide'])->name('dashboard.guide');
+    Route::get('/asisten', [AiAssistantController::class, 'index'])->name('dashboard.assistant');
+    Route::post('/asisten/tanya', [AiAssistantController::class, 'ask'])->name('dashboard.assistant.ask');
 });
 
 Route::middleware('auth')->group(function () {

@@ -135,3 +135,129 @@ if (! function_exists('escape_like')) {
         return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
     }
 }
+
+if (! function_exists('gemini_ca_bundle_path')) {
+    /**
+     * Resolusi path CA bundle yang valid untuk cURL/TLS tanpa menonaktifkan verifikasi SSL.
+     */
+    function gemini_ca_bundle_path(): ?string
+    {
+        foreach (['CURL_CA_BUNDLE', 'SSL_CERT_FILE'] as $envKey) {
+            $envPath = getenv($envKey) ?: ($_ENV[$envKey] ?? $_SERVER[$envKey] ?? null);
+            if (is_string($envPath) && $envPath !== '' && is_file($envPath)) {
+                return $envPath;
+            }
+        }
+
+        foreach (['curl.cainfo', 'openssl.cafile'] as $iniKey) {
+            $iniPath = ini_get($iniKey);
+            if (is_string($iniPath) && $iniPath !== '' && is_file($iniPath)) {
+                return $iniPath;
+            }
+        }
+
+        if (class_exists(\Composer\CaBundle\CaBundle::class)) {
+            $composerCa = \Composer\CaBundle\CaBundle::getSystemCaRootBundlePath();
+            if (is_string($composerCa) && $composerCa !== '' && is_file($composerCa)) {
+                return $composerCa;
+            }
+        }
+
+        $candidates = [
+            dirname(PHP_BINARY).DIRECTORY_SEPARATOR.'extras'.DIRECTORY_SEPARATOR.'ssl'.DIRECTORY_SEPARATOR.'cacert.pem',
+            dirname(PHP_BINARY).DIRECTORY_SEPARATOR.'cacert.pem',
+            'C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt',
+            'C:\\Program Files\\Git\\usr\\ssl\\certs\\ca-bundle.crt',
+            'C:\\Program Files (x86)\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt',
+            '/etc/ssl/certs/ca-certificates.crt',
+            '/etc/pki/tls/certs/ca-bundle.crt',
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (is_file($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+}
+
+if (! function_exists('gemini_http_client')) {
+    /**
+     * HTTP client untuk Gemini API dengan verifikasi SSL selalu aktif.
+     */
+    function gemini_http_client(int $timeout = 45): \Illuminate\Http\Client\PendingRequest
+    {
+        $client = \Illuminate\Support\Facades\Http::timeout($timeout)->acceptJson();
+        $options = [];
+        $caBundle = gemini_ca_bundle_path();
+
+        if ($caBundle !== null) {
+            $options['verify'] = $caBundle;
+        }
+
+        $httpsProxy = getenv('HTTPS_PROXY') ?: getenv('https_proxy');
+        if (is_string($httpsProxy) && $httpsProxy !== '') {
+            $options['proxy'] = ['https' => $httpsProxy];
+        }
+
+        if ($options !== []) {
+            $client = $client->withOptions($options);
+        }
+
+        return $client;
+    }
+}
+
+if (! function_exists('gemini_extract_text')) {
+    /**
+     * Ambil seluruh teks dari candidates.0.content.parts pada respons Gemini.
+     *
+     * @param  array<string, mixed>|null  $payload
+     */
+    function gemini_extract_text(?array $payload): string
+    {
+        $parts = data_get($payload, 'candidates.0.content.parts', []);
+
+        if (! is_array($parts)) {
+            return '';
+        }
+
+        return collect($parts)
+            ->filter(fn ($part) => is_array($part) && is_string($part['text'] ?? null))
+            ->map(fn (array $part) => $part['text'])
+            ->implode("\n");
+    }
+}
+
+if (! function_exists('gemini_extract_json')) {
+    /**
+     * Parse JSON dari respons teks Gemini (termasuk bila dibungkus markdown code fence).
+     *
+     * @return array<string, mixed>|null
+     */
+    function gemini_extract_json(?string $text): ?array
+    {
+        if (! is_string($text) || trim($text) === '') {
+            return null;
+        }
+
+        $clean = trim(preg_replace('/^```(?:json)?\s*|\s*```$/m', '', trim($text)) ?? $text);
+        $decoded = json_decode($clean, true);
+
+        if (is_array($decoded)) {
+            return $decoded;
+        }
+
+        if (preg_match('/\{[\s\S]*\}/', $clean, $matches) === 1) {
+            $decoded = json_decode($matches[0], true);
+
+            if (is_array($decoded)) {
+                return $decoded;
+            }
+        }
+
+        return null;
+    }
+}

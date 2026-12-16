@@ -9,6 +9,7 @@ import {
     Eye,
     EyeOff,
     Info,
+    KeyRound,
     MapPin,
     QrCode,
     Trash2,
@@ -18,6 +19,7 @@ import {
 import DashboardLayout from '../../Components/DashboardLayout';
 import ImageDropzone from '../../Components/ImageDropzone';
 import MapEmbed from '../../Components/MapEmbed';
+import { rupiah } from '../../lib/format';
 
 const DEFAULT_SECTION_ORDER = ['katalog', 'poster', 'ulasan', 'lokasi'];
 
@@ -215,7 +217,10 @@ export default function Settings({
                         perlu saja, sisanya bisa menyusul.
                     </p>
                 </div>
-                <Link href="/dashboard/pengaturan/kartu-qr" className="btn btn-outline shrink-0">
+                <Link
+                    href="/dashboard/pengaturan/kartu-qr"
+                    className="btn btn-outline min-h-[44px] shrink-0 self-start sm:self-auto"
+                >
                     <QrCode className="h-4 w-4" />
                     Kartu QR
                 </Link>
@@ -603,12 +608,12 @@ export default function Settings({
                             </div>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <div className="mt-3 flex flex-wrap items-center gap-2.5">
                             <button
                                 type="button"
                                 onClick={handleGeolocate}
                                 disabled={geoBusy}
-                                className="btn btn-outline btn-sm disabled:opacity-60"
+                                className="btn btn-outline btn-sm min-h-[44px] disabled:opacity-60"
                             >
                                 <MapPin className="h-3.5 w-3.5 text-brand" />
                                 <span>{geoBusy ? 'Membaca lokasi…' : 'Gunakan lokasi saya'}</span>
@@ -617,10 +622,10 @@ export default function Settings({
                                 href="https://www.google.com/maps"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-ink"
+                                className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-xs font-medium text-muted hover:text-ink"
                             >
                                 Cari koordinat di Google Maps
-                                <ExternalLink className="h-3 w-3" />
+                                <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                             {geoMessage ? (
                                 <span className="text-xs text-brand">{geoMessage}</span>
@@ -747,7 +752,7 @@ export default function Settings({
                                         key={hex}
                                         type="button"
                                         onClick={() => setData('accent_color', hex)}
-                                        className={`h-10 w-10 rounded-full border-2 border-white shadow-sm ring-1 transition ${
+                                        className={`h-11 w-11 rounded-full border-2 border-white shadow-sm ring-1 transition ${
                                             data.accent_color.toUpperCase() === hex.toUpperCase()
                                                 ? 'scale-105 ring-2 ring-ink'
                                                 : 'ring-line-strong hover:scale-105'
@@ -1177,10 +1182,10 @@ export default function Settings({
                                         href={profile.storefront_url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-brand"
+                                        className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-ink hover:text-brand"
                                     >
                                         Buka etalase
-                                        <ExternalLink className="h-3 w-3" />
+                                        <ExternalLink className="h-3.5 w-3.5" />
                                     </a>
                                 ) : null}
                             </div>
@@ -1204,6 +1209,156 @@ export default function Settings({
 
             <KasirAccountsCard kasirAccounts={kasirAccounts} />
         </DashboardLayout>
+    );
+}
+
+function formatKasirLastSale(value) {
+    if (!value) return 'Belum ada transaksi';
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return 'Belum ada transaksi';
+    return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(parsed);
+}
+
+function KasirAccountRow({ account, onDelete }) {
+    const [editingPassword, setEditingPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const { data, setData, patch, processing, errors, reset, clearErrors } = useForm({
+        password: '',
+    });
+
+    const salesCount = Number(account.sales_count ?? 0);
+    const salesTotal = Number(account.sales_sum_total ?? 0);
+
+    const handleToggle = () => {
+        if (editingPassword) {
+            setEditingPassword(false);
+            reset();
+            clearErrors();
+        } else {
+            setEditingPassword(true);
+        }
+    };
+
+    const handlePasswordSubmit = (e) => {
+        e.preventDefault();
+        patch(`/dashboard/kasir-akun/${account.id}/password`, {
+            preserveScroll: true,
+            onSuccess: () => {
+                reset();
+                setEditingPassword(false);
+                setShowNewPassword(false);
+            },
+        });
+    };
+
+    return (
+        <li className="px-4 py-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-ink">{account.name}</p>
+                    <p className="truncate text-xs text-muted">{account.email}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-soft">
+                        <span className="font-semibold tabular-nums">
+                            {salesCount.toLocaleString('id-ID')} transaksi
+                        </span>
+                        <span className="text-line-strong" aria-hidden="true">
+                            ·
+                        </span>
+                        <span className="font-semibold tabular-nums text-ink">
+                            {rupiah(salesTotal)}
+                        </span>
+                        <span className="text-line-strong" aria-hidden="true">
+                            ·
+                        </span>
+                        <span className="text-muted">
+                            Terakhir: {formatKasirLastSale(account.last_sale_at)}
+                        </span>
+                    </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                    <button
+                        type="button"
+                        onClick={handleToggle}
+                        className="inline-flex h-11 min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-line px-3.5 text-xs font-semibold text-ink-soft transition-colors hover:border-ink/30 hover:bg-canvas hover:text-ink active:scale-[0.98] sm:flex-initial"
+                        aria-expanded={editingPassword}
+                        aria-label={`Ganti sandi kasir ${account.name}`}
+                    >
+                        <KeyRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{editingPassword ? 'Batal' : 'Ganti sandi'}</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => onDelete(account)}
+                        className="inline-flex h-11 min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-line px-3.5 text-xs font-semibold text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 active:scale-[0.98]"
+                        aria-label={`Hapus akun kasir ${account.name}`}
+                    >
+                        <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Hapus</span>
+                    </button>
+                </div>
+            </div>
+
+            {editingPassword ? (
+                <form
+                    onSubmit={handlePasswordSubmit}
+                    className="mt-3 flex flex-col gap-2 border-t border-line pt-3 sm:flex-row sm:items-start"
+                >
+                    <div className="min-w-0 flex-1">
+                        <label htmlFor={`kasir_new_password_${account.id}`} className="sr-only">
+                            Kata sandi baru untuk {account.name}
+                        </label>
+                        <div className="relative">
+                            <input
+                                id={`kasir_new_password_${account.id}`}
+                                name="password"
+                                type={showNewPassword ? 'text' : 'password'}
+                                required
+                                minLength={8}
+                                value={data.password}
+                                onChange={(e) => setData('password', e.target.value)}
+                                className={`field h-11 min-h-11 pr-11 ${
+                                    errors.password ? 'field-error' : ''
+                                }`}
+                                placeholder="Kata sandi baru (min. 8 karakter)"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowNewPassword((prev) => !prev)}
+                                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+                                aria-label={
+                                    showNewPassword
+                                        ? 'Sembunyikan kata sandi baru'
+                                        : 'Tampilkan kata sandi baru'
+                                }
+                            >
+                                {showNewPassword ? (
+                                    <EyeOff className="h-4 w-4" />
+                                ) : (
+                                    <Eye className="h-4 w-4" />
+                                )}
+                            </button>
+                        </div>
+                        {errors.password ? (
+                            <p className="mt-1 text-xs font-medium text-red-600">
+                                {errors.password}
+                            </p>
+                        ) : null}
+                    </div>
+                    <button
+                        type="submit"
+                        disabled={processing}
+                        className="btn btn-primary h-11 min-h-11 shrink-0 px-4"
+                    >
+                        {processing ? 'Menyimpan…' : 'Simpan sandi'}
+                    </button>
+                </form>
+            ) : null}
+        </li>
     );
 }
 
@@ -1345,7 +1500,7 @@ function KasirAccountsCard({ kasirAccounts = [] }) {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="btn btn-primary min-h-11 w-full sm:w-auto"
+                        className="btn btn-primary h-11 min-h-[44px] w-full sm:w-auto"
                     >
                         <UserPlus className="h-4 w-4" aria-hidden="true" />
                         <span>{processing ? 'Menambahkan…' : 'Tambah akun kasir'}</span>
@@ -1370,28 +1525,11 @@ function KasirAccountsCard({ kasirAccounts = [] }) {
                     ) : (
                         <ul className="mt-2.5 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
                             {kasirAccounts.map((account) => (
-                                <li
+                                <KasirAccountRow
                                     key={account.id}
-                                    className="flex items-center justify-between gap-3 px-4 py-3"
-                                >
-                                    <div className="min-w-0">
-                                        <p className="truncate text-sm font-semibold text-ink">
-                                            {account.name}
-                                        </p>
-                                        <p className="truncate text-xs text-muted">
-                                            {account.email}
-                                        </p>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => handleDeleteKasir(account)}
-                                        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line px-3 text-xs font-semibold text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
-                                        aria-label={`Hapus akun kasir ${account.name}`}
-                                    >
-                                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                                        <span className="hidden sm:inline">Hapus</span>
-                                    </button>
-                                </li>
+                                    account={account}
+                                    onDelete={handleDeleteKasir}
+                                />
                             ))}
                         </ul>
                     )}

@@ -134,7 +134,7 @@ export default function Favorites({ shops = [] }) {
                 ) : (
                     <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                         {filteredShops.map((shop, index) => (
-                            <Reveal key={shop.slug} delay={Math.min(index, 5) * 60} className="h-full">
+                            <Reveal key={shop.slug} delay={Math.min(index, 5) * 60} className="h-full min-w-0">
                                 <ShopCard
                                     shop={shop}
                                     isFavorite={has(shop.slug)}

@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -18,7 +17,7 @@ class AiPosterService
     public function __construct()
     {
         $this->key = config('services.gemini.key');
-        $this->textModel = config('services.gemini.text_model', 'gemini-2.5-flash');
+        $this->textModel = config('services.gemini.text_model', 'gemini-3.5-flash-lite');
         $this->imageModel = config('services.gemini.image_model', 'gemini-2.5-flash-image');
     }
 
@@ -120,8 +119,8 @@ class AiPosterService
             'responseMimeType' => 'application/json',
         ]);
 
-        $text = data_get($response, 'candidates.0.content.parts.0.text');
-        $parsed = $this->parseJson($text);
+        $text = gemini_extract_text($response);
+        $parsed = gemini_extract_json($text);
 
         if (! $parsed || blank($parsed['whatsapp'] ?? null)) {
             return [...$fallback, 'source' => 'template'];
@@ -175,8 +174,7 @@ class AiPosterService
     private function callGemini(string $model, array $parts, array $generationConfig = []): ?array
     {
         try {
-            $response = Http::timeout(90)
-                ->acceptJson()
+            $response = gemini_http_client(90)
                 ->post(
                     "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$this->key}",
                     [
@@ -197,18 +195,6 @@ class AiPosterService
 
             return null;
         }
-    }
-
-    private function parseJson(?string $text): ?array
-    {
-        if (! $text) {
-            return null;
-        }
-
-        $clean = trim(preg_replace('/^```(?:json)?|```$/m', '', $text) ?? $text);
-        $decoded = json_decode($clean, true);
-
-        return is_array($decoded) ? $decoded : null;
     }
 
     /**
