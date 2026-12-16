@@ -9,7 +9,6 @@ import {
     Package,
     QrCode,
     ShoppingBag,
-    Sparkles,
     Store,
     Target,
     TrendingUp,
@@ -88,7 +87,7 @@ export default function About({
 
                 <RevealSection className="mt-5 rounded-[28px] bg-batik-crimson px-6 py-10 text-white shadow-lift sm:px-10 sm:py-14">
                     <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white">
-                        <Sparkles className="h-3.5 w-3.5" />
+                        <Store className="h-3.5 w-3.5" />
                         Tentang SobatLokal
                     </p>
                     <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-4xl">

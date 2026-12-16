@@ -6,7 +6,7 @@ import {
     Navigation,
     Plus,
     ShoppingBag,
-    Sparkles,
+    Tag,
     Star,
 } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
@@ -690,7 +690,7 @@ export default function EditorialTheme({
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
                                 style={{ backgroundColor: accent }}
                             >
-                                <Sparkles className="h-5 w-5" />
+                                <Tag className="h-5 w-5" />
                             </span>
                             <div>
                                 <p

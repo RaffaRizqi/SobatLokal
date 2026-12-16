@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Navigation, Plus, ShoppingBag, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Navigation, Plus, ShoppingBag, Tag } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import { rupiah } from '../../lib/format';
 import { RevealSection, ScrollProgressBar } from '../../lib/motion';
@@ -697,12 +697,12 @@ export default function ModernTheme({
             {promo ? (
                 <div className="section mt-8">
                     <div
-                        className="flex flex-col gap-4 border-l-4 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-                        style={{ borderLeftColor: accent }}
+                        className="flex flex-col gap-4 border bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+                        style={{ borderColor: `${accent}55` }}
                     >
                         <div className="flex items-center gap-4">
                             <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#FACC15] text-[#0F172A]">
-                                <Zap className="h-4 w-4" />
+                                <Tag className="h-4 w-4" />
                             </span>
                             <div>
                                 <p

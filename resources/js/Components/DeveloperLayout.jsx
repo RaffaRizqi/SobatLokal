@@ -162,8 +162,8 @@ export default function DeveloperLayout({ pageTitle = 'Panel Developer', childre
             </aside>
 
             <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-5 backdrop-blur lg:hidden">
-                    <Link href="/developer" className="flex items-center gap-2">
+                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-line bg-white/95 px-3 backdrop-blur sm:px-6 lg:hidden">
+                    <Link href="/developer" className="flex min-h-11 min-w-0 items-center gap-2">
                         <BrandLogo
                             iconClassName="h-8 w-8 shrink-0"
                             wordmarkClassName="text-base"
@@ -171,11 +171,11 @@ export default function DeveloperLayout({ pageTitle = 'Panel Developer', childre
                             subtitleClassName="mt-0.5 block text-[10px] font-medium text-muted"
                         />
                     </Link>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                         {user ? (
                             <Link
                                 href="/akun/profil"
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white transition-colors hover:bg-brand"
                                 aria-label="Buka profil & kata sandi"
                                 title="Profil & Sandi"
                             >
@@ -185,7 +185,7 @@ export default function DeveloperLayout({ pageTitle = 'Panel Developer', childre
                         <button
                             type="button"
                             onClick={() => setDrawerOpen(true)}
-                            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-ink/30 active:scale-[0.98]"
                             aria-label="Buka menu panel developer"
                         >
                             <Menu className="h-5 w-5" />
@@ -234,8 +234,8 @@ export default function DeveloperLayout({ pageTitle = 'Panel Developer', childre
                         onClick={() => setDrawerOpen(false)}
                     />
                     <div className="absolute inset-y-0 left-0 flex w-[84%] max-w-xs flex-col overflow-y-auto bg-white p-5 shadow-lift">
-                        <div className="flex items-center justify-between">
-                            <Link href="/developer" className="flex items-center gap-2">
+                        <div className="flex items-center justify-between gap-2">
+                            <Link href="/developer" className="flex min-h-11 items-center gap-2">
                                 <BrandLogo
                                     iconClassName="h-8 w-8 shrink-0"
                                     wordmarkClassName="text-base"

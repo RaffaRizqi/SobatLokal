@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Clock, MapPin, Navigation, Plus, ShoppingBag, Star, Utensils, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MapPin, Navigation, Plus, ShoppingBag, Star, Tag, Utensils } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import { rupiah } from '../../lib/format';
 import { RevealSection, ScrollProgressBar } from '../../lib/motion';
@@ -656,7 +656,7 @@ export default function HangatTheme({
                     <div className="flex flex-col gap-4 rounded-2xl bg-[#FFD60A] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
                         <div className="flex items-center gap-4">
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[#FFD60A]">
-                                <Zap className="h-5 w-5" />
+                                <Tag className="h-5 w-5" />
                             </span>
                             <div>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-black/60">

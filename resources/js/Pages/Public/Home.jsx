@@ -317,7 +317,7 @@ export default function Home({
                                 </p>
                             ) : null}
 
-                            <dl className="animate-rise animate-rise-delay-4 mt-6 grid max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4">
+                            <dl className="animate-rise animate-rise-delay-4 mt-6 hidden max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4 sm:grid">
                                 <div className="pr-3">
                                     <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
                                         Usaha

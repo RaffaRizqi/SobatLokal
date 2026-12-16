@@ -185,7 +185,7 @@ export default function Index({
                 </div>
             )}
 
-            <div className="mt-6 grid grid-cols-3 gap-2.5 sm:mt-7 sm:gap-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:grid-cols-3 sm:gap-4">
                 <div className="card p-3 sm:p-5">
                     <div className="flex items-start justify-between gap-2">
                         <p className="text-[9.5px] font-semibold uppercase leading-tight tracking-[0.08em] text-muted sm:text-xs sm:tracking-[0.12em]">
@@ -220,7 +220,7 @@ export default function Index({
                     </p>
                 </div>
 
-                <div className="card p-3 sm:p-5">
+                <div className="card col-span-2 p-3 sm:col-span-1 sm:p-5">
                     <div className="flex items-start justify-between gap-2">
                         <p className="text-[9.5px] font-semibold uppercase leading-tight tracking-[0.08em] text-muted sm:text-xs sm:tracking-[0.12em]">
                             Klik rute Maps

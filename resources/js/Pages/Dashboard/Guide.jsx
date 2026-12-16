@@ -10,7 +10,6 @@ import {
     MessageSquare,
     Package,
     QrCode,
-    Sparkles,
 } from 'lucide-react';
 import DashboardLayout from '../../Components/DashboardLayout';
 
@@ -113,7 +112,7 @@ export default function Guide({ profile = null, progress = {} }) {
                     <div>
                         <div className="flex items-center gap-2">
                             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                                <Sparkles className="h-4 w-4" />
+                                <Check className="h-4 w-4" />
                             </span>
                             <h2 className="font-display text-lg font-bold">
                                 {allDone

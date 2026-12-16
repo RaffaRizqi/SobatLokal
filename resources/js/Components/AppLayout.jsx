@@ -188,31 +188,31 @@ export default function AppLayout({ children }) {
                         <div className="section flex flex-col gap-1 py-4">
                             <Link
                                 href="/"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Beranda
                             </Link>
                             <Link
                                 href="/jelajah"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Jelajah UMKM
                             </Link>
                             <Link
                                 href="/promo"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Promo
                             </Link>
                             <Link
                                 href="/lacak-pesanan"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Lacak Pesanan
                             </Link>
                             <Link
                                 href="/favorit"
-                                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 <span className="inline-flex items-center gap-2">
                                     <Heart className="h-4 w-4 text-brand" />
@@ -226,25 +226,25 @@ export default function AppLayout({ children }) {
                             </Link>
                             <a
                                 href={storefrontUrl}
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Halaman Toko
                             </a>
                             <Link
                                 href={posterUrl}
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Studio Poster
                             </Link>
                             <Link
                                 href="/bantuan"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Tanya Jawab
                             </Link>
                             <Link
                                 href="/tentang"
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                             >
                                 Tentang
                             </Link>
@@ -272,7 +272,7 @@ export default function AppLayout({ children }) {
                                 <>
                                     <Link
                                         href="/masuk"
-                                        className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-canvas"
+                                        className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium hover:bg-canvas"
                                     >
                                         Masuk ke akun
                                     </Link>
