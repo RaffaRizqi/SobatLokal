@@ -1,60 +1,49 @@
 # SobatLokal
 
-SobatLokal adalah aplikasi web untuk membantu UMKM lokal menjangkau pembeli di sekitarnya. Pembeli dapat menemukan usaha, melihat katalog dan promo, lalu menghubungi penjual melalui WhatsApp. Pemilik usaha dapat mengelola etalase, pesanan, transaksi kasir, dan materi promosi dari satu dashboard.
+SobatLokal adalah aplikasi web yang membantu pembeli menemukan UMKM lokal, melihat katalog dan promo, lalu menghubungi penjual. Pemilik usaha dapat mengelola etalase, pesanan, transaksi kasir, dan materi promosi dari satu dashboard.
 
-> **Kompetisi:** Techcomfest 2027, Web Application, Sub-Tema 2: *Economy & Digital Empowerment (UMKM/Ekonomi Kreatif)*. Solusi ini mendukung SDG 8, pekerjaan layak dan pertumbuhan ekonomi.
+## Sub-Tema & SDG
 
-## Tautan pengumpulan
+- **Kompetisi:** Techcomfest 2027 — Web Application
+- **Sub-Tema:** Economy & Digital Empowerment (UMKM/Ekonomi Kreatif)
+- **SDG terkait:** SDG 8 — Pekerjaan Layak dan Pertumbuhan Ekonomi
 
-Rulebook meminta tautan video demo Google Drive, aplikasi yang sudah di-hosting dan dapat diakses publik, serta repository GitHub. Video Drive harus dapat dibuka oleh panitia dan juri dengan akses viewer.
+## Tautan Penting
 
-- **Aplikasi publik:** belum tersedia.
-- **Video demo:** belum tersedia.
-- **Repository source code:** https://github.com/RaffaRizqi/SobatLokal
+- **Live Demo:** Belum tersedia.
+- **Video Demo:** Belum tersedia.
+- **Repository:** https://github.com/RaffaRizqi/SobatLokal
 
-Lengkapi tautan aplikasi dan video sebelum mengumpulkan karya melalui situs Techcomfest. Batas pengumpulan pada rulebook adalah **18 Desember 2026 pukul 23.59 WIB**.
+Lengkapi tautan live demo dan video sebelum pengumpulan. Batas akhir pengumpulan adalah **18 Desember 2026 pukul 23.59 WIB**.
 
-## Tim
+## Fitur Utama
 
-| Nama | Peran |
-| --- | --- |
-| Daffa | UI/UX Designer |
-| Raffa | Full-Stack Developer |
-| Rezalati | Penggagas ide |
+- **Jelajah UMKM:** Cari usaha lokal berdasarkan kategori, lokasi, status buka, dan promo.
+- **Etalase digital:** Tampilkan katalog, harga, ulasan, jam operasional, dan lokasi usaha.
+- **Interaksi pembeli:** Hubungi penjual lewat WhatsApp, simpan toko favorit, dan lacak pesanan.
+- **Manajemen usaha:** Kelola profil, produk, promo, pesanan, serta jam operasional dari dashboard.
+- **Kasir digital:** Catat transaksi, kelola akun kasir, dan cetak struk.
+- **Promosi usaha:** Buat poster dan caption promosi serta bagikan etalase lewat tautan atau kartu QR.
 
-## Fitur aplikasi
+## Teknologi yang Digunakan
 
-### Untuk pembeli
+- **Backend:** Laravel 13, PHP 8.3+
+- **Frontend:** React 19, Inertia.js 3, JavaScript, Tailwind CSS 4
+- **Build tool:** Vite 8
+- **Database:** SQLite untuk pengembangan lokal; MySQL tersedia untuk deployment
+- **AI opsional:** Gemini API untuk Poster Studio; alur lokal tetap tersedia tanpa API key.
 
-- Cari dan jelajahi UMKM berdasarkan kategori, lokasi, status buka, dan promo.
-- Buka etalase usaha untuk melihat produk, harga, ulasan, jam operasional, dan lokasi.
-- Hubungi penjual melalui WhatsApp atau buka petunjuk arah melalui Google Maps.
-- Simpan toko favorit dan lacak pesanan.
+## Menjalankan secara Lokal
 
-### Untuk pemilik usaha dan kasir
+### Prasyarat
 
-- Kelola profil usaha, katalog produk, promo, jam operasional, dan tampilan etalase.
-- Kelola pesanan dan lihat ringkasan aktivitas toko.
-- Catat transaksi langsung melalui fitur kasir dan cetak struk.
-- Buat akun kasir yang terhubung ke usaha.
-- Buat poster promosi dan caption untuk kanal sosial.
-- Bagikan etalase melalui tautan dan kartu QR.
+PHP 8.3+, Composer, Node.js yang kompatibel dengan Vite 8, serta ekstensi PHP `pdo_sqlite`, `mbstring`, dan `gd`.
 
-## Teknologi
-
-- Laravel 13 dan PHP 8.3+
-- Inertia.js 3, React 19, dan JavaScript
-- Tailwind CSS 4 dan Vite 8
-- SQLite untuk pengembangan lokal; MySQL dapat digunakan untuk deployment
-- Gemini API opsional untuk fitur Poster Studio. Aplikasi tetap menyediakan alur lokal saat API key tidak tersedia.
-
-## Menjalankan secara lokal
-
-Prasyarat: PHP 8.3+, Composer, Node.js yang kompatibel dengan Vite 8, serta ekstensi PHP `pdo_sqlite`, `mbstring`, dan `gd`.
-
-Di PowerShell:
+### Instalasi
 
 ```powershell
+git clone https://github.com/RaffaRizqi/SobatLokal.git
+cd SobatLokal
 composer install
 npm install
 Copy-Item .env.example .env
@@ -66,11 +55,11 @@ npm run build
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`.
+Buka `http://127.0.0.1:8000`. Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
 
-### Akun demo lokal
+### Akun Demo Lokal
 
-Akun berikut dibuat oleh seeder untuk demonstrasi lokal:
+Akun ini dibuat oleh seeder untuk demonstrasi lokal:
 
 | Peran | Email | Kata sandi |
 | --- | --- | --- |
@@ -78,44 +67,31 @@ Akun berikut dibuat oleh seeder untuk demonstrasi lokal:
 | Pembeli | `pembeli@sobatlokal.id` | `demo1234` |
 | Kasir | `kasir@sobatlokal.id` | `kasir1234` |
 
-Jalankan `php artisan db:seed` setelah migrasi untuk membuat data demo.
+Jalankan `php artisan db:seed` setelah migrasi jika perlu membuat ulang data demo.
 
-## Struktur kode
+## Tim Pengembang
 
-```text
-app/Http/Controllers/       Endpoint dan alur aplikasi Laravel
-app/Models/                 Model data aplikasi
-app/Services/               Layanan bisnis
-database/migrations/        Struktur basis data
-database/seeders/           Data demonstrasi
-resources/js/Pages/         Halaman React
-resources/js/Components/    Komponen dan layout bersama
-resources/css/app.css       Gaya dan token antarmuka
-resources/views/app.blade.php  Shell Inertia untuk aplikasi React
-routes/web.php              Rute web
-```
+- **Daffa** — UI/UX Designer
+- **Raffa** — Full-Stack Developer
+- **Rezalati** — Penggagas ide
 
-## Konfigurasi opsional Poster Studio
+## Penggunaan AI
 
-Isi variabel berikut di `.env` untuk mengaktifkan integrasi Gemini:
+Gemini API dapat digunakan secara opsional pada Poster Studio. API key disimpan di sisi server dan tidak dikirim ke browser. Tim bertanggung jawab memahami dan dapat menjelaskan kode serta menjaga keamanan data pengguna.
+
+Atur konfigurasi berikut di `.env` untuk mengaktifkan integrasi Gemini:
 
 ```dotenv
 GEMINI_API_KEY=
-AI_TEXT_MODEL=gemini-2.5-flash
+AI_TEXT_MODEL=gemini-3.5-flash-lite
 AI_IMAGE_MODEL=gemini-2.5-flash-image
 ```
 
-API key dibaca di sisi server melalui konfigurasi Laravel dan tidak dikirim ke browser.
-
-## Catatan deployment
+## Catatan Deployment
 
 - Arahkan document root server ke direktori `public/`.
-- Gunakan HTTPS dan set `APP_ENV=production`, `APP_DEBUG=false`, serta `APP_URL` sesuai domain.
-- Konfigurasikan koneksi database produksi dan jalankan migrasi dengan `php artisan migrate --force`.
-- Jalankan `npm ci` dan `npm run build` untuk menghasilkan aset frontend produksi.
-- Matikan login demo di lingkungan produksi dengan `APP_DEMO_ENABLED=false`.
+- Gunakan HTTPS, set `APP_ENV=production`, `APP_DEBUG=false`, dan isi `APP_URL` sesuai domain.
+- Konfigurasikan database produksi dan jalankan migrasi dengan `php artisan migrate --force`.
+- Jalankan `npm ci` dan `npm run build` untuk membangun aset frontend.
+- Matikan login demo di produksi dengan `APP_DEMO_ENABLED=false`.
 - Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis oleh proses web server.
-
-## Kesesuaian rulebook
-
-Rulebook mengizinkan penggunaan React, Laravel, dan Tailwind CSS, serta melarang website builder dan template siap pakai. Penggunaan AI diperbolehkan selama tim memahami dan dapat menjelaskan kode, serta bertanggung jawab atas keamanan data. Source code aplikasi tersedia di repository ini untuk proses penilaian dan verifikasi.
