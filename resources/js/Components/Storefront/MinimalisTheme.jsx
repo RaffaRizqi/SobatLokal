@@ -367,6 +367,7 @@ export default function MinimalisTheme({
                     <img
                         src={coverImage}
                         alt={`Produk andalan ${umkm.shop_name}`}
+                        fetchPriority="high"
                         className="absolute inset-0 h-full w-full object-cover opacity-40"
                     />
                     <div
@@ -417,7 +418,6 @@ export default function MinimalisTheme({
                                     src={umkm.logo_url}
                                     alt={`Logo ${umkm.shop_name}`}
                                     className="mt-5 h-16 w-16 rounded-2xl border border-white/25 object-cover shadow-lg"
-                                    loading="lazy"
                                 />
                             ) : null}
 
@@ -583,6 +583,7 @@ export default function MinimalisTheme({
                                     <img
                                         src={coverImage}
                                         alt={`Produk andalan ${umkm.shop_name}`}
+                                        fetchPriority="high"
                                         className="aspect-[16/9] w-full object-cover"
                                     />
                                 </figure>
@@ -690,6 +691,7 @@ export default function MinimalisTheme({
                                     <img
                                         src={coverImage}
                                         alt={`Produk andalan ${umkm.shop_name}`}
+                                        fetchPriority="high"
                                         className="aspect-[4/3] w-full object-cover"
                                     />
                                 </figure>
@@ -740,7 +742,7 @@ export default function MinimalisTheme({
                                     Lagi promo hari ini
                                 </p>
                                 <p className="mt-0.5 text-sm font-semibold">
-                                    {promo.name} —{' '}
+                                    {promo.name} -{' '}
                                     <span className="tabular-nums">
                                         {rupiah(promo.discount_price)}
                                     </span>

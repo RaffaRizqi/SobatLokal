@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, MapPin } from 'lucide-react';
+import { Heart, MapPin } from 'lucide-react';
 import { rupiah } from '../lib/format';
 
 /**
@@ -99,10 +99,9 @@ export default function PromoCard({ promo, isFavorite = false, onToggleFavorite,
                     </div>
                     <a
                         href={shopUrl}
-                        className="inline-flex h-10 shrink-0 items-center gap-1 rounded-lg bg-ink px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-brand sm:h-8"
+                        className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ink px-3 text-[11px] font-semibold text-white transition-colors hover:bg-brand"
                     >
                         Lihat
-                        <ArrowRight className="h-3 w-3" />
                     </a>
                 </div>
             </div>

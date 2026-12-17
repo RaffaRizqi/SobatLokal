@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import {
-    ArrowRight,
     BarChart3,
     Calculator,
     CreditCard,
@@ -139,7 +138,6 @@ export default function Analytics({
                     className="btn btn-outline min-h-[44px] shrink-0 self-start sm:self-auto"
                 >
                     Kelola pesanan
-                    <ArrowRight className="h-4 w-4" />
                 </Link>
             </div>
 
@@ -426,7 +424,6 @@ export default function Analytics({
                             className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-dark"
                         >
                             Lihat katalog
-                            <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
 
@@ -500,7 +497,6 @@ export default function Analytics({
                         className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-dark"
                     >
                         Kelola akun kasir
-                        <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                 </div>
 
@@ -620,7 +616,6 @@ export default function Analytics({
                             className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-dark"
                         >
                             Buka kasir
-                            <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
 

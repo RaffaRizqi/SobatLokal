@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title inertia>{{ config('app.name', 'SobatLokal') }} — Etalase UMKM di sekitarmu</title>
+    <title inertia>{{ config('app.name', 'SobatLokal') }} - Etalase UMKM di sekitarmu</title>
     <meta name="description" content="Temukan warung, jasa jahit, dan kerajinan tetangga sendiri. Setiap etalase dikelola langsung oleh pemiliknya.">
     <meta name="theme-color" content="#FAF9F6">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:title" content="SobatLokal — Etalase UMKM di sekitarmu">
+    <meta property="og:title" content="SobatLokal - Etalase UMKM di sekitarmu">
     <meta property="og:description" content="Direktori UMKM lokal, etalase digital instan, dan pembuat poster promosi dalam satu tempat.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/seed/hero-warung.jpg') }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SobatLokal — Etalase UMKM di sekitarmu">
+    <meta name="twitter:title" content="SobatLokal - Etalase UMKM di sekitarmu">
     <meta name="twitter:description" content="Direktori UMKM lokal, etalase digital instan, dan pembuat poster promosi dalam satu tempat.">
     <meta name="twitter:image" content="{{ asset('images/seed/hero-warung.jpg') }}">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">

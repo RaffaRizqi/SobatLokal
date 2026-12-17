@@ -502,7 +502,7 @@ export default function OrderDrawer({
                                                 href={umkm.maps_route_url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 font-semibold text-brand hover:underline"
+                                                className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline"
                                             >
                                                 <Navigation className="h-3.5 w-3.5" />
                                                 Buka Rute Google Maps
@@ -570,7 +570,7 @@ export default function OrderDrawer({
                                                     href={mapPreviewHref}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
+                                                    className="inline-flex min-h-11 shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
                                                 >
                                                     Lihat Peta
                                                     <ExternalLink className="h-3 w-3" />

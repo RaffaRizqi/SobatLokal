@@ -5,7 +5,7 @@ const appName = 'SobatLokal';
 const pages = import.meta.glob('./Pages/**/*.jsx');
 
 createInertiaApp({
-    title: (title) => (title ? `${title} — ${appName}` : `${appName} — Etalase UMKM di sekitarmu`),
+    title: (title) => (title ? `${title} - ${appName}` : `${appName} - Etalase UMKM di sekitarmu`),
     resolve: (name) => {
         const loader = pages[`./Pages/${name}.jsx`];
         if (!loader) {

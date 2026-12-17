@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
-    ArrowRight,
     Check,
     ChevronDown,
     Clock,
@@ -75,7 +74,6 @@ function SectionTitle({ eyebrow, title, description, href, action, onAction }) {
                         className="inline-flex min-h-11 shrink-0 items-center gap-1.5 sm:min-h-9 py-1 text-xs font-semibold text-brand transition-colors hover:text-brand-dark sm:text-[13px]"
                     >
                         {action || 'Lihat semua'}
-                        <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                 ) : (
                     <button
@@ -84,7 +82,6 @@ function SectionTitle({ eyebrow, title, description, href, action, onAction }) {
                         className="inline-flex min-h-11 shrink-0 items-center gap-1.5 sm:min-h-9 py-1 text-xs font-semibold text-brand transition-colors hover:text-brand-dark sm:text-[13px]"
                     >
                         {action || 'Lihat semua'}
-                        <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                 )
             ) : null}
@@ -284,10 +281,10 @@ export default function Home({
 
             {/* Hero */}
             <section className="section pt-3 sm:pt-5 lg:pt-7">
-                <div className="bg-batik-crimson relative isolate overflow-hidden rounded-2xl text-white shadow-[0_28px_60px_-42px_rgba(110,10,20,0.7)] sm:rounded-[26px]">
+                <div className="bg-batik-crimson relative isolate overflow-hidden rounded-2xl text-white shadow-md sm:rounded-[26px]">
                     <div className="relative grid gap-8 p-5 sm:p-8 md:grid-cols-[1.12fr_0.88fr] md:items-stretch md:gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:p-10">
                         <div className="flex min-w-0 flex-col justify-center">
-                            <span className="animate-rise hidden w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/90 sm:inline-flex">
+                            <span className="animate-rise hidden w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white sm:inline-flex">
                                 <Store className="h-3.5 w-3.5" />
                                 Gerakan belanja &amp; dukung tetangga
                             </span>
@@ -296,7 +293,7 @@ export default function Home({
                                 Temukan yang enak di sekitar.
                             </h1>
 
-                            <p className="animate-rise animate-rise-delay-2 mt-2.5 max-w-lg text-[13px] leading-relaxed text-white/85 sm:mt-3.5 sm:text-[15px]">
+                            <p className="animate-rise animate-rise-delay-2 mt-2.5 max-w-lg text-[13px] leading-relaxed text-red-50 sm:mt-3.5 sm:text-[15px]">
                                 Jajanan, kopi, kerajinan, dan jasa tetangga. Cari yang paling dekat,
                                 lalu pesan langsung ke pemiliknya.
                             </p>
@@ -308,7 +305,7 @@ export default function Home({
                                 }}
                                 className="animate-rise animate-rise-delay-3 mt-4 max-w-xl sm:mt-6"
                             >
-                                <div className="flex min-h-[56px] items-center gap-1 rounded-[14px] bg-white p-1.5 shadow-[0_18px_36px_-22px_rgba(0,0,0,0.6)]">
+                                <div className="flex min-h-[56px] items-center gap-1 rounded-[14px] bg-white p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-white/80">
                                     <Search className="ml-2 h-4 w-4 shrink-0 text-muted" />
                                     <input
                                         type="search"
@@ -342,12 +339,12 @@ export default function Home({
                                     <button
                                         type="button"
                                         onClick={handleDisableGps}
-                                        className="font-medium text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white"
+                                        className="font-medium text-red-50 underline decoration-white/60 underline-offset-4 hover:text-white"
                                     >
                                         Hapus lokasi
                                     </button>
                                 ) : null}
-                                <span className="hidden text-white/65 sm:inline">
+                                <span className="hidden text-red-50 sm:inline">
                                     atau pilih kota populer:
                                 </span>
                                 <div className="hidden items-center gap-1 sm:flex">
@@ -359,7 +356,7 @@ export default function Home({
                                             className={`rounded-full px-2 py-1 text-[11px] font-medium transition-colors ${
                                                 selectedCity === city
                                                     ? 'bg-white text-brand'
-                                                    : 'text-white/80 hover:bg-white/15 hover:text-white'
+                                                    : 'text-white hover:bg-white/15'
                                             }`}
                                         >
                                             {city}
@@ -369,14 +366,14 @@ export default function Home({
                             </div>
 
                             {geoMessage ? (
-                                <p className="mt-2 text-[11px] text-white/75" role="status">
+                                <p className="mt-2 text-[11px] text-red-50" role="status">
                                     {geoMessage}
                                 </p>
                             ) : null}
 
-                            <dl className="animate-rise animate-rise-delay-4 mt-6 hidden max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4 sm:grid">
+                            <dl className="animate-rise animate-rise-delay-4 mt-6 hidden max-w-md grid-cols-3 divide-x divide-white/20 border-t border-white/20 pt-4 sm:grid">
                                 <div className="pr-3">
-                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-red-50">
                                         Usaha
                                     </dt>
                                     <dd className="mt-0.5 font-display text-lg font-bold tabular-nums sm:text-xl">
@@ -384,7 +381,7 @@ export default function Home({
                                     </dd>
                                 </div>
                                 <div className="px-3">
-                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-red-50">
                                         Produk
                                     </dt>
                                     <dd className="mt-0.5 font-display text-lg font-bold tabular-nums sm:text-xl">
@@ -392,7 +389,7 @@ export default function Home({
                                     </dd>
                                 </div>
                                 <div className="pl-3">
-                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-red-50">
                                         Ulasan
                                     </dt>
                                     <dd className="mt-0.5 font-display text-lg font-bold tabular-nums sm:text-xl">
@@ -409,6 +406,7 @@ export default function Home({
                                     alt={`Etalase ${heroShop.shop_name}`}
                                     className="absolute inset-0 h-full w-full object-cover"
                                     loading="eager"
+                                    fetchPriority="high"
                                 />
                                 <div
                                     className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10"
@@ -416,7 +414,7 @@ export default function Home({
                                 />
 
                                 <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-                                    <span className="rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                                    <span className="rounded-full border border-white/25 bg-ink/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
                                         Etalase pilihan
                                     </span>
                                     <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-ink">
@@ -434,15 +432,15 @@ export default function Home({
                                     <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">
                                         {heroShop.shop_name}
                                     </h2>
-                                    <p className="mt-1 flex items-center gap-1.5 text-xs text-white/75">
+                                    <p className="mt-1 flex items-center gap-1.5 text-xs text-white/90">
                                         <MapPin className="h-3.5 w-3.5" />
                                         {heroShop.city || heroShop.area}
                                     </p>
 
                                     {heroPromo ? (
-                                        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/20 bg-white/10 px-3 py-2 backdrop-blur-sm">
+                                        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/20 bg-ink/75 px-3 py-2">
                                             <div className="min-w-0">
-                                                <p className="truncate text-[11px] text-white/70">
+                                                <p className="truncate text-[11px] text-white">
                                                     {heroPromo.name}
                                                 </p>
                                                 <p className="font-display text-sm font-bold text-amber-200">
@@ -454,7 +452,6 @@ export default function Home({
                                                 className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] font-bold text-brand"
                                             >
                                                 Lihat
-                                                <ArrowRight className="h-3 w-3" />
                                             </a>
                                         </div>
                                     ) : (
@@ -463,7 +460,6 @@ export default function Home({
                                             className="mt-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] font-bold text-brand"
                                         >
                                             Buka etalase
-                                            <ArrowRight className="h-3 w-3" />
                                         </a>
                                     )}
                                 </div>
@@ -524,7 +520,7 @@ export default function Home({
                                     </span>
                                     <span
                                         className={`mt-0.5 hidden text-[11px] leading-snug sm:block ${
-                                            active ? 'text-white/75' : 'text-muted'
+                                            active ? 'text-red-50' : 'text-muted'
                                         }`}
                                     >
                                         {item.desc}
@@ -583,7 +579,6 @@ export default function Home({
                                         className="inline-flex shrink-0 items-center gap-1 py-1 text-xs font-semibold text-brand hover:text-brand-dark"
                                     >
                                         Semua promo
-                                        <ArrowRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
 
@@ -873,7 +868,6 @@ export default function Home({
                             className="ml-auto hidden shrink-0 items-center gap-1 px-2 text-xs font-semibold text-brand hover:text-brand-dark sm:inline-flex"
                         >
                             Filter lengkap
-                            <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
                 </div>
@@ -909,7 +903,6 @@ export default function Home({
                             <div className="mt-4 flex justify-center">
                                 <Link href="/jelajah" className="btn btn-outline">
                                     Lihat semua {shops.length} UMKM
-                                    <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </div>
                         ) : null}
@@ -994,7 +987,7 @@ export default function Home({
                             <ul className="mt-5 space-y-3 text-[13px]">
                                 {[
                                     'Halaman toko gratis dengan katalog dan promo.',
-                                    'Poster 1080Ã—1350 plus caption WhatsApp dan Instagram.',
+                                    'Poster 1080×1350 plus caption WhatsApp dan Instagram.',
                                     'Kartu QR untuk ditempel di meja atau etalase.',
                                 ].map((item) => (
                                     <li key={item} className="flex items-start gap-2.5">
@@ -1012,7 +1005,6 @@ export default function Home({
                                     className="btn btn-primary"
                                 >
                                     Buka etalase gratis
-                                    <ArrowRight className="h-4 w-4" />
                                 </Link>
                                 <a href="/masuk-demo" className="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">
                                     Coba akun demo
@@ -1033,7 +1025,7 @@ export default function Home({
                                     Promo hari ini
                                 </span>
                                 <span className="rounded-md bg-white/90 px-2 py-1 text-[10px] font-semibold text-ink">
-                                    1080 Ã— 1350
+                                    1080 × 1350
                                 </span>
                             </div>
                             <div className="absolute inset-x-0 bottom-0 p-5">
@@ -1070,7 +1062,7 @@ export default function Home({
                     </div>
                     <div className="flex w-full shrink-0 gap-2 sm:w-auto">
                         <Link href="/daftar" className="btn btn-primary flex-1 sm:flex-none">
-                            Mulai sekarang
+                            Daftarkan tokomu
                         </Link>
                         <Link href="/bantuan" className="btn btn-outline flex-1 bg-transparent sm:flex-none">
                             Tanya jawab

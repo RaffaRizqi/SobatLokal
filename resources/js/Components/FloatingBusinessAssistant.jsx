@@ -200,7 +200,7 @@ export default function FloatingBusinessAssistant({ shopName = 'Tokomu', hidden 
                                             type="button"
                                             disabled={loading}
                                             onClick={() => sendQuestion(prompt)}
-                                            className="min-h-10 max-w-full rounded-xl border border-line px-3 py-2 text-left text-xs leading-snug text-ink-soft transition-colors hover:border-brand/40 hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50"
+                                            className="min-h-11 max-w-full rounded-xl border border-line px-3 py-2 text-left text-xs leading-snug text-ink-soft transition-colors hover:border-brand/40 hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50"
                                         >
                                             {prompt}
                                         </button>

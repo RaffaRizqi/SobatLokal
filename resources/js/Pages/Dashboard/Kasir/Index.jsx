@@ -338,7 +338,7 @@ export default function KasirIndex({
                             onChange={(event) => setQuery(event.target.value)}
                             onKeyDown={handleScan}
                             placeholder="Cari nama produk atau ketik SKU lalu Enter…"
-                            className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+                            className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white pl-10 pr-10 text-sm text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
                             aria-label="Cari produk atau SKU"
                         />
                         {query ? (
@@ -961,7 +961,7 @@ function CartPanel({
                                 </button>
                             ))}
                         </div>
-                        <div className="mt-2.5 flex items-center justify-between rounded-xl border border-line bg-canvas px-3 py-2 text-sm">
+                        <div className="mt-2.5 flex items-center justify-between rounded-xl bg-canvas px-3 py-2 text-sm">
                             <span className="text-muted">Kembalian</span>
                             <span className="font-display text-base font-bold tabular-nums text-ink">
                                 {rupiah(change)}
@@ -971,7 +971,7 @@ function CartPanel({
                 ) : null}
 
                 {method === 'qris' ? (
-                    <div className="mt-3 rounded-xl border border-line bg-canvas p-3 text-center">
+                    <div className="mt-3 rounded-xl bg-canvas p-3 text-center">
                         {profile?.qris_url ? (
                             <img
                                 src={profile.qris_url}
@@ -1006,18 +1006,32 @@ function CartPanel({
                         Tambah catatan / nama pembeli
                     </summary>
                     <div className="mt-2 space-y-2 pb-2">
-                        <input
-                            value={customerName}
-                            onChange={(event) => setCustomerName(event.target.value.slice(0, 100))}
-                            placeholder="Nama pembeli (opsional)"
-                            className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-sm text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
-                        />
-                        <input
-                            value={note}
-                            onChange={(event) => setNote(event.target.value.slice(0, 255))}
-                            placeholder="Catatan (opsional)"
-                            className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-sm text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
-                        />
+                        <div>
+                            <label htmlFor={`${idPrefix}-customer-name`} className="sr-only">
+                                Nama pembeli (opsional)
+                            </label>
+                            <input
+                                id={`${idPrefix}-customer-name`}
+                                aria-label="Nama pembeli (opsional)"
+                                value={customerName}
+                                onChange={(event) => setCustomerName(event.target.value.slice(0, 100))}
+                                placeholder="Nama pembeli (opsional)"
+                                className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor={`${idPrefix}-note`} className="sr-only">
+                                Catatan (opsional)
+                            </label>
+                            <input
+                                id={`${idPrefix}-note`}
+                                aria-label="Catatan (opsional)"
+                                value={note}
+                                onChange={(event) => setNote(event.target.value.slice(0, 255))}
+                                placeholder="Catatan (opsional)"
+                                className="h-11 min-h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+                            />
+                        </div>
                     </div>
                 </details>
 

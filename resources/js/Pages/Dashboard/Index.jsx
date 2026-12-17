@@ -175,7 +175,7 @@ export default function Index({
                     </span>
                     <div className="min-w-0">
                         <p className="text-sm font-semibold text-brand">
-                            Toko Aktif — semua langkah awal sudah beres.
+                            Toko Aktif: semua langkah awal sudah beres.
                         </p>
                         <p className="text-xs text-brand/80">
                             Tinggal rutin perbarui promo dan balas ulasan supaya pembeli makin

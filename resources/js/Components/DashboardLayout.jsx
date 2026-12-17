@@ -35,7 +35,6 @@ const NAV_ITEMS = [
         match: (p) => p.startsWith('/kasir'),
         icon: Calculator,
         label: 'Kasir',
-        badge: 'Baru',
     },
     {
         href: '/dashboard/pesanan',
@@ -66,14 +65,12 @@ const NAV_ITEMS = [
         match: (p) => p.startsWith('/dashboard/asisten'),
         icon: MessageSquare,
         label: 'AI Asisten',
-        badge: 'Baru',
     },
     {
         href: '/dashboard/poster-studio',
         match: (p) => p.startsWith('/dashboard/poster-studio'),
         icon: Image,
         label: 'Poster Studio',
-        badge: 'Baru',
     },
     {
         href: '/dashboard/poster',

@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, MapPin, Navigation, Star } from 'lucide-react';
+import { Heart, MapPin, Navigation, Star } from 'lucide-react';
 import { rupiah } from '../lib/format';
 import { formatDistance } from '../lib/geolocation';
 import { useLiveOpenStatus } from '../lib/openHours';
@@ -173,7 +173,6 @@ export default function ShopCard({
                             </span>
                             <span className="hidden items-center gap-1 font-semibold text-ink-soft transition-colors group-hover:text-brand sm:inline-flex">
                                 Lihat etalase
-                                <ArrowRight className="h-3 w-3" />
                             </span>
                         </div>
                     )}

@@ -64,6 +64,11 @@
         outline-offset: 3px;
     }
 
+    button,
+    [role='button'] {
+        cursor: pointer;
+    }
+
     [x-cloak] {
         display: none !important;
     }
@@ -154,7 +159,7 @@
     }
 
     .field {
-        @apply w-full rounded-[10px] border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+        @apply w-full rounded-[10px] border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
     }
 
     .field-error {
@@ -305,32 +310,6 @@
         animation: kenburns 24s ease-in-out infinite alternate;
         transform-origin: 62% 42%;
         will-change: transform;
-    }
-
-    .map-art {
-        position: absolute;
-        inset: 0;
-        background-color: #f3eee6;
-        background-image:
-            linear-gradient(rgba(24, 24, 27, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
-            radial-gradient(circle at 26% 32%, rgba(217, 35, 50, 0.1), transparent 42%),
-            radial-gradient(circle at 78% 72%, rgba(245, 158, 11, 0.12), transparent 40%);
-        background-size:
-            52px 52px,
-            52px 52px,
-            100% 100%,
-            100% 100%;
-    }
-
-    .map-art::before {
-        content: '';
-        position: absolute;
-        inset: -18%;
-        background:
-            linear-gradient(114deg, transparent 46%, #fdfcfa 46%, #fdfcfa 51%, transparent 51%),
-            linear-gradient(22deg, transparent 61%, #fdfcfa 61%, #fdfcfa 65%, transparent 65%),
-            linear-gradient(-9deg, transparent 29%, #fdfcfa 29%, #fdfcfa 32%, transparent 32%);
     }
 
     .map-pin {

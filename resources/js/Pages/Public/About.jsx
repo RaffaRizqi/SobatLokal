@@ -120,30 +120,28 @@ export default function About({
             </section>
 
             <section className="section mt-10">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {statCards.map((item, index) => {
+                <RevealSection className="grid grid-cols-1 divide-y divide-line rounded-[22px] border border-line bg-white shadow-soft lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+                    {statCards.map((item) => {
                         const Icon = item.icon;
 
                         return (
-                            <RevealSection
-                                key={item.label}
-                                delay={index * 60}
-                                className="card-hover rounded-[22px] border border-line bg-white p-6 shadow-soft"
-                            >
-                                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                                    <Icon className="h-5 w-5" />
-                                </span>
-                                <p className="mt-4 font-display text-3xl font-extrabold tabular-nums tracking-tight text-ink">
+                            <div key={item.label} className="flex flex-col justify-between p-5 sm:p-6">
+                                <div className="flex items-center justify-between gap-3">
+                                    <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
+                                        {item.label}
+                                    </h2>
+                                    <Icon className="h-4 w-4 shrink-0 text-brand" />
+                                </div>
+                                <p className="mt-3 font-display text-3xl font-extrabold tabular-nums tracking-tight text-ink">
                                     {Number(item.value || 0).toLocaleString('id-ID')}
                                 </p>
-                                <h2 className="mt-1 text-sm font-bold text-ink">{item.label}</h2>
                                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
                                     {item.desc}
                                 </p>
-                            </RevealSection>
+                            </div>
                         );
                     })}
-                </div>
+                </RevealSection>
             </section>
 
             <section className="section mt-12">
@@ -213,8 +211,8 @@ export default function About({
                         </span>
                     </div>
 
-                    <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-                        <div className="rounded-2xl border border-line bg-canvas/60 p-5">
+                    <div className="mt-6 grid grid-cols-1 divide-y divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+                        <div className="pb-5 lg:py-0 lg:pr-6">
                             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand">
                                 Masalah di lapangan
                             </p>
@@ -228,7 +226,7 @@ export default function About({
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-line bg-canvas/60 p-5">
+                        <div className="py-5 lg:py-0 lg:px-6">
                             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand">
                                 Solusi SobatLokal
                             </p>
@@ -260,7 +258,7 @@ export default function About({
                             </ul>
                         </div>
 
-                        <div className="rounded-2xl border border-brand/20 bg-brand-soft/60 p-5">
+                        <div className="pt-5 lg:py-0 lg:pl-6">
                             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand">
                                 Dampak SDG 8
                             </p>

@@ -42,7 +42,7 @@ export default function FlashToast() {
             <button
                 type="button"
                 onClick={() => setVisible(false)}
-                className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-canvas hover:text-ink"
+                className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-canvas hover:text-ink"
                 aria-label="Tutup notifikasi"
             >
                 <X className="h-4 w-4" />

@@ -71,7 +71,7 @@ export default function Register({ categories = {} }) {
 
                         <div className="flex items-center gap-3 text-xs text-white/50">
                             <span className="inline-flex items-center rounded-full border border-white/15 px-3 py-1.5">
-                                Dipakai UMKM di seluruh Indonesia
+                                Kelola etalase, kasir, dan promo dalam satu tempat
                             </span>
                             <span>Techcomfest 2027</span>
                         </div>

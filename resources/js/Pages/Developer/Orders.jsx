@@ -24,11 +24,11 @@ const STATUS_META = {
     },
     siap: {
         label: 'Siap Diambil',
-        badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        badgeClass: 'border-amber-200 bg-amber-50 text-amber-800',
     },
     selesai: {
         label: 'Selesai',
-        badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        badgeClass: 'border-line bg-ink/5 text-ink',
     },
     dibatalkan: {
         label: 'Dibatalkan',
@@ -282,7 +282,7 @@ export default function DeveloperOrders({
                                                             <ExternalLink className="h-3.5 w-3.5" />
                                                         </a>
                                                     ) : (
-                                                        <span className="text-muted">—</span>
+                                                        <span className="text-muted">-</span>
                                                     )}
                                                 </DataField>
                                                 <DataField label="Total">
@@ -346,7 +346,7 @@ export default function DeveloperOrders({
                                                                 </a>
                                                             ) : (
                                                                 <span className="text-xs text-muted">
-                                                                    —
+                                                                    -
                                                                 </span>
                                                             )}
                                                         </td>

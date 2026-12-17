@@ -70,7 +70,7 @@ export default function Reviews({ profile, reviews, average = null, unanswered =
                         <p className="mt-1 font-display text-xl font-bold tabular-nums">
                             {average !== null
                                 ? Number(average).toFixed(1).replace('.', ',')
-                                : '—'}
+                                : '-'}
                         </p>
                     </div>
                     <div className="rounded-xl border border-line bg-white px-4 py-3">
@@ -170,7 +170,7 @@ export default function Reviews({ profile, reviews, average = null, unanswered =
                                     <Link
                                         key={idx}
                                         href={link.url}
-                                        className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                                        className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                             link.active
                                                 ? 'border-ink bg-ink text-white'
                                                 : 'border-line bg-white text-ink-soft hover:border-ink/25'
@@ -180,7 +180,7 @@ export default function Reviews({ profile, reviews, average = null, unanswered =
                                 ) : (
                                     <span
                                         key={idx}
-                                        className="min-h-9 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs text-muted opacity-60"
+                                        className="inline-flex min-h-11 items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs text-muted opacity-60"
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                     />
                                 ),

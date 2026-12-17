@@ -299,7 +299,7 @@ export default function Orders({
                                                             href={mapsUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-ink/40"
+                                                            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-ink/40"
                                                         >
                                                             <MapPin className="h-3.5 w-3.5 text-brand" />
                                                             Lihat titik di Google Maps
@@ -452,7 +452,7 @@ export default function Orders({
                                         key={`${idx}-${link.label}`}
                                         href={link.url}
                                         preserveScroll
-                                        className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                        className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                                             link.active
                                                 ? 'border-ink bg-ink text-white'
                                                 : 'border-line bg-white text-ink-soft hover:border-ink/30'
@@ -467,7 +467,7 @@ export default function Orders({
                                 ) : (
                                     <span
                                         key={`${idx}-${link.label}`}
-                                        className="inline-flex min-h-9 items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs text-muted opacity-60"
+                                        className="inline-flex min-h-11 items-center rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs text-muted opacity-60"
                                         dangerouslySetInnerHTML={{
                                             __html: link.label,
                                         }}

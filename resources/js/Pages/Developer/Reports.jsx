@@ -109,12 +109,9 @@ export default function DeveloperReports({
                         {themeBreakdown.length === 0 ? (
                             <p className="mt-3 text-sm text-muted">Belum ada data tema.</p>
                         ) : (
-                            <div className="mt-4 space-y-3.5">
+                            <div className="mt-4 divide-y divide-line border-t border-line">
                                 {themeBreakdown.map((item) => (
-                                    <div
-                                        key={item.key}
-                                        className="rounded-xl border border-line bg-canvas/60 p-3"
-                                    >
+                                    <div key={item.key} className="py-3 last:pb-0">
                                         <div className="flex items-center justify-between gap-2">
                                             <div className="flex items-center gap-2">
                                                 <div className="flex -space-x-1">
@@ -157,19 +154,19 @@ export default function DeveloperReports({
                         etalase UMKM.
                     </p>
 
-                    <div className="mt-4 grid gap-3 md:grid-cols-3">
+                    <div className="mt-4 grid divide-y divide-line border-t border-line md:grid-cols-3 md:divide-x md:divide-y-0">
                         {seoEndpoints.map((endpoint) => (
                             <div
                                 key={endpoint.path}
-                                className="flex flex-col justify-between rounded-xl border border-line bg-canvas/50 p-4"
+                                className="flex flex-col justify-between py-4 last:pb-0 md:px-4 md:py-4 md:first:pl-0 md:last:pr-0"
                             >
                                 <div>
                                     <div className="flex items-center justify-between gap-2">
-                                        <code className="rounded-lg bg-white px-2 py-1 text-xs font-semibold text-ink">
+                                        <code className="rounded-lg bg-canvas px-2 py-1 text-xs font-semibold text-ink">
                                             {endpoint.path}
                                         </code>
                                         {endpoint.available ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                                            <span className="inline-flex items-center gap-1 rounded-full border border-line bg-ink/5 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                                 <span>Aktif</span>
                                             </span>

@@ -128,7 +128,7 @@ function PosterGallery({ posters }) {
                                 <button
                                     type="button"
                                     onClick={() => setActivePoster(null)}
-                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-muted hover:text-ink"
+                                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-muted hover:text-ink"
                                     aria-label="Tutup poster"
                                 >
                                     <X className="h-4 w-4" />
@@ -321,12 +321,12 @@ export default function Show({
 
     return (
         <>
-            <Head title={`${umkm.shop_name} — ${umkm.category_label} di ${areaLabel}`}>
+            <Head title={`${umkm.shop_name} - ${umkm.category_label} di ${areaLabel}`}>
                 <meta name="description" content={metaDescription} />
                 <meta name="theme-color" content={umkm.accent_color} />
                 <link rel="canonical" href={umkm.storefront_url} />
                 <meta property="og:type" content="business.business" />
-                <meta property="og:title" content={`${umkm.shop_name} — SobatLokal`} />
+                <meta property="og:title" content={`${umkm.shop_name} - SobatLokal`} />
                 <meta property="og:description" content={ogDescription} />
                 <meta property="og:url" content={umkm.storefront_url} />
                 {umkm.cover_image ? (

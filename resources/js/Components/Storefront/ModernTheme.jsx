@@ -62,7 +62,7 @@ export default function ModernTheme({
     const primaryCtaLabel = layout.ctaLabel || 'Pesan via WhatsApp';
     const promo = products.find((product) => product.is_promo && product.discount_price) || null;
     const coverImage = umkm.cover_image || '/images/seed/hero-warung.jpg';
-    const ratingText = umkm.rating ? Number(umkm.rating).toFixed(1).replace('.', ',') : '—';
+    const ratingText = umkm.rating ? Number(umkm.rating).toFixed(1).replace('.', ',') : '-';
 
     const navItems = [
         { key: 'katalog', href: '#katalog', label: 'Katalog' },
@@ -359,6 +359,7 @@ export default function ModernTheme({
                     <img
                         src={coverImage}
                         alt={`Produk ${umkm.shop_name}`}
+                        fetchPriority="high"
                         className="absolute inset-0 h-full w-full object-cover opacity-35"
                     />
                     <div
@@ -400,7 +401,6 @@ export default function ModernTheme({
                                     src={umkm.logo_url}
                                     alt={`Logo ${umkm.shop_name}`}
                                     className="mt-5 h-16 w-16 rounded-2xl border border-white/25 object-cover shadow-lg"
-                                    loading="lazy"
                                 />
                             ) : null}
 
@@ -472,7 +472,7 @@ export default function ModernTheme({
                     <div className="section relative pb-12 pt-8 md:pb-16 md:pt-10">
                         <a
                             href={`${umkm.home_url}#direktori`}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/45 hover:text-white"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-300 hover:text-white"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             Direktori UMKM
@@ -493,7 +493,7 @@ export default function ModernTheme({
                                                 Baru
                                             </span>
                                         ) : null}
-                                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-300">
                                             {umkm.is_open ? 'Sedang buka' : 'Tutup sementara'}
                                         </span>
                                     </div>
@@ -515,7 +515,7 @@ export default function ModernTheme({
 
                                     <dl className="mx-auto mt-7 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
                                         <div className="pr-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Produk
                                             </dt>
                                             <dd className="mt-1 font-display text-xl font-bold tabular-nums">
@@ -523,7 +523,7 @@ export default function ModernTheme({
                                             </dd>
                                         </div>
                                         <div className="px-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Rating
                                             </dt>
                                             <dd className="mt-1 font-display text-xl font-bold tabular-nums">
@@ -531,7 +531,7 @@ export default function ModernTheme({
                                             </dd>
                                         </div>
                                         <div className="pl-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Jam buka
                                             </dt>
                                             <dd className="mt-1 truncate text-xs font-semibold">
@@ -570,6 +570,7 @@ export default function ModernTheme({
                                         <img
                                             src={coverImage}
                                             alt={`Produk ${umkm.shop_name}`}
+                                            fetchPriority="high"
                                             className="aspect-[16/9] w-full object-cover"
                                         />
                                     </figure>
@@ -590,7 +591,7 @@ export default function ModernTheme({
                                                 Baru
                                             </span>
                                         ) : null}
-                                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-300">
                                             {umkm.is_open ? 'Sedang buka' : 'Tutup sementara'}
                                         </span>
                                     </div>
@@ -612,7 +613,7 @@ export default function ModernTheme({
 
                                     <dl className="mt-7 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
                                         <div className="pr-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Produk
                                             </dt>
                                             <dd className="mt-1 font-display text-xl font-bold tabular-nums">
@@ -620,7 +621,7 @@ export default function ModernTheme({
                                             </dd>
                                         </div>
                                         <div className="px-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Rating
                                             </dt>
                                             <dd className="mt-1 font-display text-xl font-bold tabular-nums">
@@ -628,7 +629,7 @@ export default function ModernTheme({
                                             </dd>
                                         </div>
                                         <div className="pl-4">
-                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                                            <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300">
                                                 Jam buka
                                             </dt>
                                             <dd className="mt-1 truncate text-xs font-semibold">
@@ -671,6 +672,7 @@ export default function ModernTheme({
                                         <img
                                             src={coverImage}
                                             alt={`Produk ${umkm.shop_name}`}
+                                            fetchPriority="high"
                                             className="aspect-[4/5] w-full object-cover sm:aspect-[4/3]"
                                         />
                                     </figure>

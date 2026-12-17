@@ -170,7 +170,7 @@ export default function Assistant({
                     }`}
                 >
                     <Activity className="h-3.5 w-3.5" aria-hidden="true" />
-                    {aiConfigured ? 'Gemini AI Aktif' : 'Analisis Pintar Lokal'}
+                    {aiConfigured ? 'Gemini AI Aktif' : 'Ringkasan Data Lokal'}
                 </span>
             </div>
 

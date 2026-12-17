@@ -221,16 +221,21 @@ export default function ProductForm({ profile, product = null }) {
                                     </label>
                                     {data.is_promo ? (
                                         <div className="mt-3">
+                                            <label htmlFor="discount_price" className="sr-only">
+                                                Nominal harga promo
+                                            </label>
                                             <div className="relative">
                                                 <span className="absolute inset-y-0 left-3.5 flex items-center text-sm text-muted">
                                                     Rp
                                                 </span>
                                                 <input
+                                                    id="discount_price"
                                                     name="discount_price"
                                                     type="number"
                                                     inputMode="numeric"
                                                     min={100}
                                                     step={1}
+                                                    aria-label="Nominal harga promo"
                                                     value={data.discount_price}
                                                     onChange={(e) =>
                                                         setData('discount_price', e.target.value)

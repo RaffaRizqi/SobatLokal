@@ -729,7 +729,7 @@ export default function PosterStudio({
                                                 </option>
                                                 {products.map((product) => (
                                                     <option key={product.id} value={product.id}>
-                                                        {product.name} — {product.price_text}
+                                                        {product.name} - {product.price_text}
                                                     </option>
                                                 ))}
                                             </select>
@@ -1157,7 +1157,7 @@ export default function PosterStudio({
                                     ) : null}
                                 </div>
                                 <div className="mt-2 flex items-center justify-between px-1 pb-0.5">
-                                    <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/40">
+                                    <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/85">
                                         1080 × 1350 px
                                     </span>
                                     {generated && dataUrl ? (

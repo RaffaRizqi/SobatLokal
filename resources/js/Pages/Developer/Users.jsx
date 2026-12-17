@@ -326,7 +326,7 @@ export default function DeveloperUsers({
                                                                 </div>
                                                             ) : (
                                                                 <span className="text-xs text-muted">
-                                                                    —
+                                                                    -
                                                                 </span>
                                                             )}
                                                         </td>

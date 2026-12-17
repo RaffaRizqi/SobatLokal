@@ -216,16 +216,13 @@ export default function Guide({ profile = null, progress = {} }) {
                         </h2>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="mt-4 divide-y divide-line border-t border-line">
                         {QUICK_TIPS.map((tip) => (
-                            <div
-                                key={tip.title}
-                                className="rounded-xl border border-line bg-canvas/50 p-4"
-                            >
+                            <div key={tip.title} className="py-3.5 last:pb-0">
                                 <h3 className="font-display text-sm font-bold text-ink">
                                     {tip.title}
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                                <p className="mt-1 text-xs leading-relaxed text-muted">
                                     {tip.body}
                                 </p>
                             </div>

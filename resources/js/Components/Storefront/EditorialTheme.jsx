@@ -377,6 +377,7 @@ export default function EditorialTheme({
                     <img
                         src={coverImage}
                         alt={`Etalase ${umkm.shop_name}`}
+                        fetchPriority="high"
                         className="absolute inset-0 h-full w-full object-cover opacity-45"
                     />
                     <div
@@ -418,7 +419,6 @@ export default function EditorialTheme({
                                     src={umkm.logo_url}
                                     alt={`Logo ${umkm.shop_name}`}
                                     className="mt-5 h-16 w-16 rounded-2xl border border-white/25 object-cover shadow-lg"
-                                    loading="lazy"
                                 />
                             ) : null}
 
@@ -568,6 +568,7 @@ export default function EditorialTheme({
                             <img
                                 src={coverImage}
                                 alt={`Etalase ${umkm.shop_name}`}
+                                fetchPriority="high"
                                 className="aspect-[16/9] w-full rounded-2xl object-cover"
                             />
                         </figure>
@@ -665,6 +666,7 @@ export default function EditorialTheme({
                                 <img
                                     src={coverImage}
                                     alt={`Etalase ${umkm.shop_name}`}
+                                    fetchPriority="high"
                                     className="aspect-[4/3] w-full rounded-2xl object-cover"
                                 />
                             </figure>

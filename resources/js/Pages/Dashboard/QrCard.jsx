@@ -248,17 +248,17 @@ export default function QrCard({ profile, url, qrSvg }) {
                                     wordmarkClassName="text-sm"
                                     accentClassName="text-rose-300"
                                 />
-                                <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                                <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white">
                                     Etalase resmi
                                 </span>
                             </div>
-                            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
                                 {profile.category_label}
                             </p>
                             <h2 className="mt-1.5 font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.03em]">
                                 {profile.shop_name}
                             </h2>
-                            <p className="mt-2 text-xs text-white/70">
+                            <p className="mt-2 text-xs text-white">
                                 {profile.open_hours || 'Jam buka fleksibel'}
                             </p>
                         </div>

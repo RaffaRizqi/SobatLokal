@@ -106,14 +106,7 @@ export default function MapEmbed({
                     </a>
                 </>
             ) : (
-                <div
-                    className="flex h-full w-full flex-col items-center justify-center gap-1 bg-canvas px-5 py-6 text-center"
-                    style={{
-                        backgroundImage:
-                            'linear-gradient(to right, rgba(24,24,27,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.05) 1px, transparent 1px)',
-                        backgroundSize: '26px 26px',
-                    }}
-                >
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-canvas px-5 py-6 text-center">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-brand shadow-sm">
                         <MapPin className="h-5 w-5" />
                     </span>
