@@ -213,7 +213,9 @@ class UmkmProfile extends Model
 
     public function averageRating(): ?float
     {
-        $avg = $this->reviews_avg_rating ?? $this->reviews()->avg('rating');
+        $avg = array_key_exists('reviews_avg_rating', $this->attributes)
+            ? $this->attributes['reviews_avg_rating']
+            : $this->reviews()->avg('rating');
 
         return $avg ? round((float) $avg, 1) : null;
     }

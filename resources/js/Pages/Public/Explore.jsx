@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ChevronDown,
@@ -18,10 +18,19 @@ import {
     X,
 } from 'lucide-react';
 import AppLayout from '../../Components/AppLayout';
-import MapEmbed from '../../Components/MapEmbed';
+import GpsBanner from '../../Components/GpsBanner';
+import MapEmbed, { buildMapsRouteUrl } from '../../Components/MapEmbed';
 import ShopCard from '../../Components/ShopCard';
 import ListSkeleton from '../../Components/Skeletons';
 import { useFavorites } from '../../lib/favorites';
+import {
+    clearCachedGps,
+    distanceKm,
+    formatDistance,
+    getCachedGps,
+    requestUserGps,
+    saveCachedGps,
+} from '../../lib/geolocation';
 import { Reveal } from '../../lib/motion';
 import { useInertiaPending } from '../../lib/pending';
 
@@ -61,7 +70,23 @@ export default function Explore({
     const [query, setQuery] = useState(search);
     const [geoBusy, setGeoBusy] = useState(false);
     const [geoMessage, setGeoMessage] = useState('');
+    const [gpsStatus, setGpsStatus] = useState('idle');
+    const [userCoords, setUserCoords] = useState(() =>
+        lat !== null && lng !== null
+            ? { lat: Number(lat), lng: Number(lng) }
+            : getCachedGps(),
+    );
+    const [selectedMapSlug, setSelectedMapSlug] = useState(null);
     const [filtersOpen, setFiltersOpen] = useState(false);
+
+    useEffect(() => {
+        if (lat !== null && lng !== null) {
+            const next = { lat: Number(lat), lng: Number(lng) };
+            setUserCoords(next);
+            setGpsStatus('granted');
+            saveCachedGps(next);
+        }
+    }, [lat, lng]);
 
     const currentFilters = {
         q: search || null,
@@ -104,31 +129,70 @@ export default function Explore({
         applyFilters({ q: query.trim() || null });
     };
 
-    const handleLocate = () => {
-        if (!navigator.geolocation) {
-            setGeoMessage('Browser ini tidak mendukung fitur lokasi.');
-            return;
-        }
-
+    const handleLocate = async () => {
         setGeoBusy(true);
         setGeoMessage('');
 
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                setGeoBusy(false);
-                applyFilters({
-                    lat: position.coords.latitude.toFixed(6),
-                    lng: position.coords.longitude.toFixed(6),
-                    urut: 'terdekat',
-                });
-            },
-            () => {
-                setGeoBusy(false);
-                setGeoMessage('Izin lokasi ditolak. Kamu tetap bisa memilih provinsi atau kota.');
-            },
-            { enableHighAccuracy: false, timeout: 8000 },
-        );
+        const result = await requestUserGps();
+        setGeoBusy(false);
+
+        if (result.ok) {
+            setUserCoords(result.coords);
+            setGpsStatus('granted');
+            applyFilters({
+                lat: result.coords.lat.toFixed(6),
+                lng: result.coords.lng.toFixed(6),
+                urut: 'terdekat',
+            });
+            return;
+        }
+
+        setGpsStatus(result.status);
+        setGeoMessage(result.message);
     };
+
+    const handleDisableGps = () => {
+        clearCachedGps();
+        setUserCoords(null);
+        setGpsStatus('idle');
+        setGeoMessage('');
+
+        if (lat !== null || lng !== null || sort === 'terdekat') {
+            applyFilters({
+                lat: null,
+                lng: null,
+                urut: sort === 'terdekat' ? 'relevan' : sort,
+            });
+        }
+    };
+
+    const shopsWithDistance = useMemo(() => {
+        const mapped = shops.map((shop) => {
+            const computed = userCoords
+                ? distanceKm(userCoords.lat, userCoords.lng, shop.lat, shop.lng)
+                : shop.distance_km ?? null;
+
+            return {
+                ...shop,
+                computedDistanceKm: computed,
+            };
+        });
+
+        if (userCoords && sort === 'terdekat') {
+            return [...mapped].sort(
+                (a, b) =>
+                    (a.computedDistanceKm ?? Number.POSITIVE_INFINITY) -
+                    (b.computedDistanceKm ?? Number.POSITIVE_INFINITY),
+            );
+        }
+
+        return mapped;
+    }, [shops, userCoords, sort]);
+
+    const selectedMapShop =
+        shopsWithDistance.find((shop) => shop.slug === selectedMapSlug) ||
+        shopsWithDistance[0] ||
+        null;
 
     const hasActiveFilters = Boolean(
         search ||
@@ -191,16 +255,23 @@ export default function Explore({
                             className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
                         >
                             <Navigation className="h-3.5 w-3.5" />
-                            {geoBusy ? 'Mencari…' : 'Terdekat'}
+                            {geoBusy ? 'Mencari…' : userCoords ? 'Terdekat (GPS)' : 'Terdekat'}
                         </button>
                     </div>
                 </div>
+            </section>
 
-                {geoMessage ? (
-                    <p className="mt-2 text-[11px] font-medium text-brand" role="status">
-                        {geoMessage}
-                    </p>
-                ) : null}
+            {/* Banner GPS */}
+            <section className="section mt-4" aria-label="Status lokasi GPS">
+                <GpsBanner
+                    coords={userCoords}
+                    status={gpsStatus}
+                    busy={geoBusy}
+                    message={geoMessage}
+                    onActivate={handleLocate}
+                    onRefresh={handleLocate}
+                    onDisable={handleDisableGps}
+                />
             </section>
 
             {/* Pencarian & filter */}
@@ -334,7 +405,7 @@ export default function Explore({
                                     className="field h-11 min-h-11 appearance-none pr-8"
                                 >
                                     <option value="relevan">Paling relevan</option>
-                                    <option value="terdekat">Terdekat</option>
+                                    <option value="terdekat">{userCoords ? 'Terdekat (GPS)' : 'Terdekat'}</option>
                                     <option value="rating">Rating tertinggi</option>
                                     <option value="promo">Sedang promo</option>
                                     <option value="terbaru">Paling baru</option>
@@ -426,49 +497,78 @@ export default function Explore({
                 <section className="section mt-4" aria-label="Peta UMKM">
                     <div className="grid gap-3 md:grid-cols-[1.15fr_0.85fr] md:items-start">
                         <MapEmbed
-                            embedUrl={shops[0]?.maps_embed_src}
-                            lat={shops[0]?.lat}
-                            lng={shops[0]?.lng}
-                            query={[shops[0]?.shop_name, shops[0]?.city].filter(Boolean).join(' ')}
-                            routeUrl={shops[0]?.maps_url}
-                            shopName={shops[0]?.shop_name || 'Belum ada UMKM'}
+                            key={selectedMapShop?.slug || 'explore-default'}
+                            embedUrl={selectedMapShop?.maps_embed_src}
+                            lat={selectedMapShop?.lat}
+                            lng={selectedMapShop?.lng}
+                            query={[selectedMapShop?.shop_name, selectedMapShop?.city].filter(Boolean).join(' ')}
+                            routeUrl={selectedMapShop?.maps_url}
+                            userCoords={userCoords}
+                            shopName={selectedMapShop?.shop_name || 'Belum ada UMKM'}
                             area={
                                 selectedCity
-                                    ? `Toko teratas di ${selectedCity}`
-                                    : 'Toko teratas dari hasil filter'
+                                    ? `Toko di ${selectedCity}`
+                                    : selectedMapShop?.area || 'Toko dari hasil filter'
                             }
-                            title="Peta UMKM hasil filter"
+                            title={
+                                selectedMapShop
+                                    ? `Peta lokasi ${selectedMapShop.shop_name}`
+                                    : 'Peta UMKM hasil filter'
+                            }
                             className="rounded-2xl"
                         />
                         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-                            {shops.slice(0, 5).map((shop) => (
-                                <li key={shop.slug} className="flex items-center gap-3 px-4 py-3">
-                                    <div className="min-w-0 flex-1">
-                                        <a
-                                            href={shop.url}
-                                            className="block truncate text-sm font-semibold text-ink hover:text-brand"
-                                        >
-                                            {shop.shop_name}
-                                        </a>
-                                        <p className="mt-0.5 truncate text-[11px] text-muted">
-                                            {shop.area}
-                                            {shop.distance_km !== null && shop.distance_km !== undefined
-                                                ? ` · ${shop.distance_km} km`
-                                                : ''}
-                                        </p>
-                                    </div>
-                                    <a
-                                        href={shop.maps_url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`Buka rute ke ${shop.shop_name}`}
-                                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-brand/30 hover:bg-brand-soft hover:text-brand"
+                            {shopsWithDistance.slice(0, 5).map((shop) => {
+                                const isSelected = selectedMapShop?.slug === shop.slug;
+                                const distText = formatDistance(shop.computedDistanceKm);
+                                const shopRouteUrl = buildMapsRouteUrl({
+                                    lat: shop.lat,
+                                    lng: shop.lng,
+                                    query: [shop.shop_name, shop.city].filter(Boolean).join(' '),
+                                    userCoords,
+                                });
+
+                                return (
+                                    <li
+                                        key={shop.slug}
+                                        className={`flex items-center gap-3 px-4 py-3 transition-colors ${
+                                            isSelected ? 'bg-brand-soft/50' : ''
+                                        }`}
                                     >
-                                        <Navigation className="h-4 w-4" />
-                                    </a>
-                                </li>
-                            ))}
-                            {shops.length === 0 ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelectedMapSlug(shop.slug)}
+                                            className="min-w-0 flex-1 text-left"
+                                        >
+                                            <span className="block truncate text-sm font-semibold text-ink hover:text-brand">
+                                                {shop.shop_name}
+                                            </span>
+                                            <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-muted">
+                                                <span className="truncate">{shop.area}</span>
+                                                {distText ? (
+                                                    <span className="shrink-0 rounded-full bg-brand-soft px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-brand">
+                                                        {distText}
+                                                    </span>
+                                                ) : null}
+                                            </p>
+                                        </button>
+                                        <a
+                                            href={shopRouteUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={
+                                                userCoords
+                                                    ? `Rute dari lokasimu ke ${shop.shop_name}`
+                                                    : `Buka rute ke ${shop.shop_name}`
+                                            }
+                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-brand/30 hover:bg-brand-soft hover:text-brand"
+                                        >
+                                            <Navigation className="h-4 w-4" />
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                            {shopsWithDistance.length === 0 ? (
                                 <li className="px-4 py-6 text-center text-xs text-muted">
                                     Belum ada toko untuk dipetakan.
                                 </li>
@@ -479,7 +579,7 @@ export default function Explore({
             ) : null}
 
             <section className="section mt-5 pb-16 sm:mt-6 md:pb-24">
-                {shops.length === 0 ? (
+                {shopsWithDistance.length === 0 ? (
                     <div className="rounded-2xl border border-dashed border-line-strong bg-white px-6 py-14 text-center">
                         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand">
                             <Store className="h-5 w-5" />
@@ -500,10 +600,11 @@ export default function Explore({
                     <ListSkeleton count={6} />
                 ) : (
                     <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-                        {shops.map((shop, index) => (
+                        {shopsWithDistance.map((shop, index) => (
                             <Reveal key={shop.slug} delay={Math.min(index, 5) * 60} className="h-full min-w-0">
                                 <ShopCard
                                     shop={shop}
+                                    distanceKm={shop.computedDistanceKm}
                                     showDescription
                                     isFavorite={has(shop.slug)}
                                     onToggleFavorite={toggle}

@@ -46,6 +46,7 @@ Route::get('/lacak-pesanan', [PublicPagesController::class, 'trackOrder'])
     ->name('order.track');
 Route::get('/tentang', [PublicPagesController::class, 'about'])->name('about');
 Route::get('/bantuan', [FaqController::class, 'index'])->name('faq');
+Route::redirect('/faq', '/bantuan', 301);
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/favorit', [DirectoryController::class, 'favorites'])->name('favorites');
 Route::get('/toko/{umkm:slug}', [StorefrontController::class, 'show'])->name('storefront');
@@ -117,6 +118,7 @@ Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function ()
     Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
     Route::get('/pengaturan/kartu-qr', [SettingsController::class, 'qrCard'])->name('settings.qr');
+    Route::redirect('/kartu-qr', '/dashboard/pengaturan/kartu-qr', 301);
 
     Route::get('/poster-studio', [PosterStudioController::class, 'index'])->name('poster.index');
     Route::post('/poster-studio/generate', [PosterStudioController::class, 'generate'])
@@ -129,7 +131,9 @@ Route::middleware(['auth', 'role:umkm'])->prefix('dashboard')->group(function ()
     Route::get('/poster', [DashboardExtrasController::class, 'posters'])->name('dashboard.posters');
     Route::get('/panduan', [DashboardExtrasController::class, 'guide'])->name('dashboard.guide');
     Route::get('/asisten', [AiAssistantController::class, 'index'])->name('dashboard.assistant');
-    Route::post('/asisten/tanya', [AiAssistantController::class, 'ask'])->name('dashboard.assistant.ask');
+    Route::post('/asisten/tanya', [AiAssistantController::class, 'ask'])
+        ->middleware('throttle:20,5,ai-assistant')
+        ->name('dashboard.assistant.ask');
 });
 
 Route::middleware('auth')->group(function () {

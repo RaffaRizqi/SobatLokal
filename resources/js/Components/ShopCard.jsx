@@ -1,5 +1,6 @@
-import { ArrowRight, Heart, MapPin, Star } from 'lucide-react';
+import { ArrowRight, Heart, MapPin, Navigation, Star } from 'lucide-react';
 import { rupiah } from '../lib/format';
+import { formatDistance } from '../lib/geolocation';
 import { useLiveOpenStatus } from '../lib/openHours';
 
 function ratingLabel(rating) {
@@ -17,6 +18,7 @@ function ratingLabel(rating) {
  */
 export default function ShopCard({
     shop,
+    distanceKm = null,
     isFavorite = false,
     onToggleFavorite,
     className = '',
@@ -27,6 +29,8 @@ export default function ShopCard({
     const promo = shop.promo;
     const location = shop.city || shop.area;
     const openNow = useLiveOpenStatus(shop.open_hours, Boolean(shop.is_open));
+    const resolvedDistanceKm = distanceKm ?? shop.distance_km;
+    const distanceLabel = formatDistance(resolvedDistanceKm);
 
     return (
         <article
@@ -103,15 +107,11 @@ export default function ShopCard({
                                     </span>
                                 </>
                             ) : null}
-                            {shop.distance_km !== null && shop.distance_km !== undefined ? (
-                                <>
-                                    <span aria-hidden="true" className="text-line-strong">
-                                        ·
-                                    </span>
-                                    <span className="shrink-0 font-medium text-ink-soft">
-                                        {Number(shop.distance_km).toFixed(1).replace('.', ',')} km
-                                    </span>
-                                </>
+                            {distanceLabel ? (
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-semibold tabular-nums text-brand">
+                                    <Navigation className="h-2.5 w-2.5" />
+                                    {distanceLabel}
+                                </span>
                             ) : null}
                         </p>
                     </div>

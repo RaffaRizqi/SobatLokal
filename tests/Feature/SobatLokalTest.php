@@ -15,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -2637,5 +2638,103 @@ class SobatLokalTest extends TestCase
 
         $this->assertSame('ai', $captions['source']);
         $this->assertSame('Halo! Kopi hangat siap dipesan.', $captions['whatsapp']);
+    }
+
+    public function test_ai_assistant_rate_limit_blocks_excessive_requests(): void
+    {
+        [$owner] = $this->makeShop(['shop_name' => 'Warung Throttle AI']);
+
+        $isolatedServer = ['REMOTE_ADDR' => '10.88.0.1'];
+        for ($i = 1; $i <= 20; $i++) {
+            $this->withServerVariables($isolatedServer)
+                ->actingAs($owner)
+                ->postJson(route('dashboard.assistant.ask'), [
+                    'question' => 'Bagaimana omzet hari ini ke-'.$i.'?',
+                ])
+                ->assertOk();
+        }
+
+        $this->withServerVariables($isolatedServer)
+            ->actingAs($owner)
+            ->postJson(route('dashboard.assistant.ask'), [
+                'question' => 'Permintaan ke-21 harus kena batas laju.',
+            ])
+            ->assertStatus(429);
+    }
+
+    public function test_average_rating_does_not_trigger_n_plus_one_when_with_avg_is_loaded(): void
+    {
+        [, $shop] = $this->makeShop(['shop_name' => 'Toko Nol Ulasan']);
+
+        $loaded = UmkmProfile::query()
+            ->withAvg('reviews', 'rating')
+            ->findOrFail($shop->id);
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $rating = $loaded->averageRating();
+        $queries = DB::getQueryLog();
+        DB::disableQueryLog();
+
+        $this->assertNull($rating);
+        $this->assertCount(0, $queries);
+    }
+
+    public function test_route_aliases_and_kasir_password_min_length(): void
+    {
+        $this->get('/faq')->assertRedirect('/bantuan');
+        $this->get('/dashboard/kartu-qr')->assertRedirect('/masuk');
+
+        [$owner] = $this->makeShop(['shop_name' => 'Toko Alias QR']);
+
+        $this->actingAs($owner)
+            ->get('/dashboard/kartu-qr')
+            ->assertRedirect('/dashboard/pengaturan/kartu-qr');
+
+        $this->from(route('settings.edit'))
+            ->actingAs($owner)
+            ->post(route('kasir-accounts.store'), [
+                'name' => 'Kasir Pendek',
+                'email' => 'kasir.pendek@contoh.test',
+                'password' => '123456',
+            ])
+            ->assertSessionHasErrors('password');
+    }
+
+    public function test_umkm_demo_seeder_covers_all_indonesian_regions_with_valid_coordinates(): void
+    {
+        $this->seed(\Database\Seeders\UmkmDemoSeeder::class);
+
+        $shops = UmkmProfile::all();
+        $this->assertGreaterThanOrEqual(30, $shops->count());
+
+        foreach ($shops as $shop) {
+            $this->assertNotNull($shop->lat, "UMKM {$shop->shop_name} missing lat");
+            $this->assertNotNull($shop->lng, "UMKM {$shop->shop_name} missing lng");
+            $this->assertGreaterThanOrEqual(-11.5, (float) $shop->lat, "Invalid lat for {$shop->shop_name}");
+            $this->assertLessThanOrEqual(6.5, (float) $shop->lat, "Invalid lat for {$shop->shop_name}");
+            $this->assertGreaterThanOrEqual(94.5, (float) $shop->lng, "Invalid lng for {$shop->shop_name}");
+            $this->assertLessThanOrEqual(141.5, (float) $shop->lng, "Invalid lng for {$shop->shop_name}");
+        }
+
+        $provinces = $shops->pluck('province')->filter()->unique()->values()->all();
+
+        $regions = [
+            'Sumatra' => ['Aceh', 'Sumatera Utara', 'Sumatera Barat', 'Riau', 'Kepulauan Riau', 'Jambi', 'Sumatera Selatan', 'Bengkulu', 'Kepulauan Bangka Belitung', 'Lampung'],
+            'Jawa' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur'],
+            'Bali/Nusa Tenggara' => ['Bali', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur'],
+            'Kalimantan' => ['Kalimantan Barat', 'Kalimantan Tengah', 'Kalimantan Selatan', 'Kalimantan Timur', 'Kalimantan Utara'],
+            'Sulawesi' => ['Sulawesi Utara', 'Sulawesi Tengah', 'Sulawesi Selatan', 'Sulawesi Tenggara', 'Gorontalo', 'Sulawesi Barat'],
+            'Maluku/Papua' => ['Maluku', 'Maluku Utara', 'Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Selatan', 'Papua Tengah', 'Papua Pegunungan'],
+        ];
+
+        foreach ($regions as $region => $expectedProvinces) {
+            $matched = array_intersect($expectedProvinces, $provinces);
+            $this->assertNotEmpty($matched, "Region {$region} has no seeded UMKM");
+        }
+
+        $kopiSudutGang = $shops->firstWhere('slug', 'kopi-sudut-gang');
+        $this->assertNotNull($kopiSudutGang);
+        $this->assertSame('Jawa Barat', $kopiSudutGang->province);
     }
 }

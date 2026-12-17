@@ -20,12 +20,20 @@ export function buildMapsEmbedSrc({ embedUrl, lat, lng, query }) {
     return `https://www.google.com/maps?q=${encodeURIComponent(query || 'Indonesia')}&z=15&output=embed`;
 }
 
-export function buildMapsRouteUrl({ lat, lng, query }) {
+export function buildMapsRouteUrl({ lat, lng, query, userCoords = null }) {
     const hasCoords = lat !== null && lat !== undefined && lat !== '' &&
         lng !== null && lng !== undefined && lng !== '';
+    const hasOrigin = userCoords &&
+        userCoords.lat !== null && userCoords.lat !== undefined && userCoords.lat !== '' &&
+        userCoords.lng !== null && userCoords.lng !== undefined && userCoords.lng !== '';
+    const originParam = hasOrigin ? `&origin=${userCoords.lat},${userCoords.lng}` : '';
 
     if (hasCoords) {
-        return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+        return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${lat},${lng}`;
+    }
+
+    if (hasOrigin && query) {
+        return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent(query)}`;
     }
 
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query || 'Indonesia')}`;
@@ -45,15 +53,27 @@ export default function MapEmbed({
     query,
     title,
     routeUrl,
+    userCoords = null,
     shopName,
     area,
     mode = 'clickToLoad',
     aspectClassName = 'aspect-[16/10] md:aspect-[16/9]',
     className = '',
-    linkLabel = 'Buka di Google Maps',
+    linkLabel,
     compact = false,
 }) {
-    const effectiveRouteUrl = routeUrl || buildMapsRouteUrl({ lat, lng, query });
+    const hasUserOrigin = Boolean(
+        userCoords &&
+            userCoords.lat !== null &&
+            userCoords.lat !== undefined &&
+            userCoords.lng !== null &&
+            userCoords.lng !== undefined,
+    );
+    const effectiveRouteUrl = hasUserOrigin
+        ? buildMapsRouteUrl({ lat, lng, query, userCoords })
+        : routeUrl || buildMapsRouteUrl({ lat, lng, query });
+    const resolvedLinkLabel =
+        linkLabel || (hasUserOrigin ? 'Rute dari lokasimu' : 'Buka di Google Maps');
     const src = buildMapsEmbedSrc({ embedUrl, lat, lng, query });
     const [loaded, setLoaded] = useState(mode === 'eager');
 
@@ -82,7 +102,7 @@ export default function MapEmbed({
                         className="absolute bottom-2 right-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-white/95 px-3 text-xs font-semibold text-ink shadow-sm backdrop-blur transition-colors hover:text-brand"
                     >
                         <Navigation className="h-3.5 w-3.5" />
-                        {compact ? 'Rute' : linkLabel}
+                        {compact ? 'Rute' : resolvedLinkLabel}
                     </a>
                 </>
             ) : (
@@ -127,7 +147,7 @@ export default function MapEmbed({
                             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-brand hover:underline"
                         >
                             <ExternalLink className="h-3.5 w-3.5" />
-                            {linkLabel}
+                            {resolvedLinkLabel}
                         </a>
                     </div>
                 </div>

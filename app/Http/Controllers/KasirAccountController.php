@@ -15,14 +15,14 @@ class KasirAccountController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:6', 'max:100'],
+            'password' => ['required', 'string', 'min:8', 'max:100'],
         ], [
             'name.required' => 'Nama kasir wajib diisi.',
             'email.required' => 'Email kasir wajib diisi.',
             'email.email' => 'Format email kasir tidak valid.',
             'email.unique' => 'Email ini sudah dipakai akun lain.',
             'password.required' => 'Kata sandi kasir wajib diisi.',
-            'password.min' => 'Kata sandi kasir minimal 6 karakter.',
+            'password.min' => 'Kata sandi kasir minimal 8 karakter.',
         ], [
             'name' => 'nama kasir',
             'email' => 'email kasir',
