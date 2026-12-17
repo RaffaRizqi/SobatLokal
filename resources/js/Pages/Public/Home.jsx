@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import AppLayout from '../../Components/AppLayout';
 import GpsBanner from '../../Components/GpsBanner';
-import MapEmbed, { buildMapsRouteUrl } from '../../Components/MapEmbed';
+import LeafletMap from '../../Components/LeafletMap';
+import { buildMapsRouteUrl } from '../../Components/MapEmbed';
 import PromoCard from '../../Components/PromoCard';
 import ShopCard from '../../Components/ShopCard';
 import { useFavorites } from '../../lib/favorites';
@@ -270,6 +271,32 @@ export default function Home({
     }, [shops, userCoords, sort]);
 
     const directoryShops = shopsWithDistance.slice(0, 6);
+    const mapMarkers = useMemo(
+        () =>
+            shopsWithDistance
+                .filter(
+                    (shop) =>
+                        shop.lat !== null &&
+                        shop.lat !== undefined &&
+                        shop.lat !== '' &&
+                        shop.lng !== null &&
+                        shop.lng !== undefined &&
+                        shop.lng !== '' &&
+                        Number.isFinite(Number(shop.lat)) &&
+                        Number.isFinite(Number(shop.lng)),
+                )
+                .map((shop) => ({
+                    slug: shop.slug,
+                    shop_name: shop.shop_name,
+                    area: shop.area,
+                    category_label: shop.category_label,
+                    lat: Number(shop.lat),
+                    lng: Number(shop.lng),
+                    distanceKm: shop.computedDistanceKm,
+                    storefront_url: shop.url || `/toko/${shop.slug}`,
+                })),
+        [shopsWithDistance],
+    );
     const selectedMapShop =
         shopsWithDistance.find((shop) => shop.slug === selectedMapSlug) ||
         shopsWithDistance[0] ||
@@ -611,28 +638,40 @@ export default function Home({
                                 </span>
                             </div>
 
-                            <div className="mx-4 mb-1 sm:mx-5">
-                                <MapEmbed
-                                    key={selectedMapShop?.slug || 'default'}
-                                    embedUrl={selectedMapShop?.maps_embed_src}
-                                    lat={selectedMapShop?.lat}
-                                    lng={selectedMapShop?.lng}
-                                    query={[selectedMapShop?.shop_name, selectedMapShop?.city].filter(Boolean).join(' ')}
-                                    routeUrl={selectedMapShop?.maps_url}
+                            <div className="relative mx-4 mb-1 overflow-hidden rounded-xl border border-line sm:mx-5">
+                                <LeafletMap
+                                    markers={mapMarkers}
+                                    selectedSlug={selectedMapShop?.slug ?? null}
+                                    onSelect={(marker) => {
+                                        if (marker?.slug) {
+                                            setSelectedMapSlug(marker.slug);
+                                        }
+                                    }}
                                     userCoords={userCoords}
-                                    shopName={selectedMapShop?.shop_name || (selectedCity ? `UMKM di ${selectedCity}` : 'UMKM sekitar')}
-                                    area={
-                                        selectedCity
-                                            ? `Toko pilihan di ${selectedCity}`
-                                            : selectedMapShop?.area || 'Peta memuat lokasi toko pilihan'
-                                    }
-                                    title={
-                                        selectedMapShop
-                                            ? `Peta lokasi ${selectedMapShop.shop_name}`
-                                            : 'Peta UMKM sekitar'
-                                    }
-                                    className="rounded-xl"
+                                    aspectClassName="aspect-[16/10] md:aspect-[16/9]"
                                 />
+                                {selectedMapShop ? (
+                                    <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-10">
+                                        <a
+                                            href={buildMapsRouteUrl({
+                                                lat: selectedMapShop.lat,
+                                                lng: selectedMapShop.lng,
+                                                query: [selectedMapShop.shop_name, selectedMapShop.city]
+                                                    .filter(Boolean)
+                                                    .join(' '),
+                                                userCoords,
+                                            })}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-line bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-ink shadow-sm transition-colors hover:border-brand/30 hover:text-brand"
+                                        >
+                                            <Navigation className="h-3.5 w-3.5 text-brand" />
+                                            <span>
+                                                {userCoords ? 'Rute dari lokasimu' : 'Buka di Google Maps'}
+                                            </span>
+                                        </a>
+                                    </div>
+                                ) : null}
                             </div>
 
                             <div className="px-4 pt-3 sm:px-5">

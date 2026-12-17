@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import DashboardLayout from '../../Components/DashboardLayout';
 import ImageDropzone from '../../Components/ImageDropzone';
-import MapEmbed from '../../Components/MapEmbed';
+import LeafletMap from '../../Components/LeafletMap';
 import { rupiah } from '../../lib/format';
 
 const DEFAULT_SECTION_ORDER = ['katalog', 'poster', 'ulasan', 'lokasi'];
@@ -117,6 +117,19 @@ export default function Settings({
     });
 
     const errorList = Object.values(errors).flat().filter(Boolean);
+
+    const parsedLat = Number(data.lat);
+    const parsedLng = Number(data.lng);
+    const hasPickerCoords =
+        data.lat !== '' &&
+        data.lat !== null &&
+        data.lat !== undefined &&
+        data.lng !== '' &&
+        data.lng !== null &&
+        data.lng !== undefined &&
+        Number.isFinite(parsedLat) &&
+        Number.isFinite(parsedLng);
+    const pickerCenter = hasPickerCoords ? { lat: parsedLat, lng: parsedLng } : null;
 
     const handleGeolocate = () => {
         if (!navigator.geolocation) {
@@ -660,20 +673,26 @@ export default function Settings({
                         </div>
 
                         <div className="mt-4">
-                            <p className="label">Pratinjau peta</p>
-                            <MapEmbed
-                                embedUrl={data.maps_embed_url || undefined}
-                                lat={data.lat}
-                                lng={data.lng}
-                                query={[data.shop_name, data.city, data.province].filter(Boolean).join(' ')}
-                                shopName={data.shop_name}
-                                area={data.address || 'Isi alamat atau koordinat agar peta menampilkan lokasi toko.'}
-                                title="Pratinjau peta lokasi toko"
-                                className="rounded-xl"
-                            />
+                            <p className="label">Pilih titik lokasi di peta</p>
+                            <div className="overflow-hidden rounded-xl border border-line">
+                                <LeafletMap
+                                    center={pickerCenter}
+                                    zoom={hasPickerCoords ? 15 : 5}
+                                    selectable
+                                    onPick={({ lat: pickedLat, lng: pickedLng }) => {
+                                        setData((prev) => ({
+                                            ...prev,
+                                            lat: Number(pickedLat).toFixed(6),
+                                            lng: Number(pickedLng).toFixed(6),
+                                        }));
+                                        setGeoMessage('Koordinat diperbarui dari peta.');
+                                    }}
+                                    aspectClassName="aspect-[16/10] md:aspect-[16/9]"
+                                />
+                            </div>
                             <p className="hint">
-                                Pratinjau mengikuti koordinat/tautan yang sedang diisi. Simpan untuk
-                                memperbarui peta di etalase.
+                                Klik di peta atau geser pin merah untuk mengatur koordinat toko
+                                secara langsung, lalu simpan untuk memperbarui peta di etalase.
                             </p>
                         </div>
                     </div>

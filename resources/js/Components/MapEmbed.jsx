@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, MapPin, Navigation } from 'lucide-react';
+import LeafletMap from '@/Components/LeafletMap';
 
 /**
  * Menyusun URL embed Google Maps tanpa API key.
@@ -78,7 +79,16 @@ export default function MapEmbed({
     const [loaded, setLoaded] = useState(mode === 'eager');
 
     const hasCoords = lat !== null && lat !== undefined && lat !== '' &&
-        lng !== null && lng !== undefined && lng !== '';
+        lng !== null && lng !== undefined && lng !== '' &&
+        Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+    const isGenericFallbackEmbed =
+        typeof embedUrl === 'string' &&
+        /^https?:\/\/(?:www\.|maps\.)?google\.[^/]+\/maps\?(?=.*output=embed)(?=.*q=)/i.test(
+            embedUrl.trim(),
+        );
+    const useLeaflet = hasCoords && (!embedUrl || isGenericFallbackEmbed);
+    const numericLat = hasCoords ? Number(lat) : null;
+    const numericLng = hasCoords ? Number(lng) : null;
 
     return (
         <div
@@ -86,20 +96,39 @@ export default function MapEmbed({
         >
             {loaded ? (
                 <>
-                    <iframe
-                        src={src}
-                        title={title || `Peta lokasi ${shopName || 'UMKM'}`}
-                        className="h-full w-full"
-                        style={{ border: 0, colorScheme: 'light' }}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        allowFullScreen
-                    />
+                    {useLeaflet ? (
+                        <LeafletMap
+                            center={{ lat: numericLat, lng: numericLng }}
+                            zoom={16}
+                            markers={[
+                                {
+                                    slug: 'store-location',
+                                    shop_name: shopName || title || 'Lokasi Toko',
+                                    area: area || '',
+                                    lat: numericLat,
+                                    lng: numericLng,
+                                },
+                            ]}
+                            selectedSlug="store-location"
+                            userCoords={userCoords}
+                            aspectClassName="h-full w-full"
+                        />
+                    ) : (
+                        <iframe
+                            src={src}
+                            title={title || `Peta lokasi ${shopName || 'UMKM'}`}
+                            className="h-full w-full"
+                            style={{ border: 0, colorScheme: 'light' }}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            allowFullScreen
+                        />
+                    )}
                     <a
                         href={effectiveRouteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="absolute bottom-2 right-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-white/95 px-3 text-xs font-semibold text-ink shadow-sm backdrop-blur transition-colors hover:text-brand"
+                        className="absolute top-2 right-2 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-white/95 px-3 text-xs font-semibold text-ink shadow-sm backdrop-blur transition-colors hover:text-brand"
                     >
                         <Navigation className="h-3.5 w-3.5" />
                         {compact ? 'Rute' : resolvedLinkLabel}
