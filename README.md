@@ -14,7 +14,7 @@ SobatLokal adalah aplikasi web yang membantu pembeli menemukan UMKM lokal, melih
 
 - **Tautan Web (Hosting Publik):** https://sobatlokal.biz.id
 - **Repository GitHub:** https://github.com/RaffaRizqi/SobatLokal
-- **Video Demo (Google Drive):** *Tambahkan tautan Google Drive (akses Viewer) sebelum pengumpulan.*
+- **Video Demo (Google Drive):** https://drive.google.com/file/d/1YZcOiBWxO0ZsUySyZ3AAX1KPdrCUL_8f/view?usp=sharing
 
 > Batas akhir pengumpulan karya babak penyisihan: **18 Desember 2026 pukul 23.59 WIB**.
 
